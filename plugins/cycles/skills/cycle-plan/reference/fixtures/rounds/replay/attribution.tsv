@@ -1,0 +1,106 @@
+1	F1.1	BLOCKER	1	unknown	Phase 1 A2–A6, service-tier proof
+1	F1.2	BLOCKER	3	unknown	Phase 3 compatibility window and host switch
+1	F1.3	BLOCKER	4	unknown	Phase 4.1 router-floor commit
+1	F1.4	BLOCKER	5	unknown	Phase 5 C6, M3–M4 merge evidence
+1	F1.5	BLOCKER	5	unknown	Phase 5 C3/C6, reserved deletion
+1	F1.6	BLOCKER	5	unknown	Phase 5 C6, audit selection and persistence
+1	F1.7	BLOCKER	6	unknown	Phase 6 D7, authority to split material findings
+1	F1.8	MAJOR	7	unknown	Phase 7 E2, transcript access
+1	F1.9	BLOCKER	7	unknown	Phase 7 E5, takeover of a live set
+1	F1.10	BLOCKER	8	unknown	Phase 8 F5, spec-cycle bootstrap
+1	F1.11	BLOCKER	9	unknown	Phase 9 pilot delivery
+1	F1.12	MAJOR	2	unknown	Phase 2 B6 and phase 4, Codex digest verification
+1	F1.13	MAJOR	2	unknown	Phase 2 B1–B5, scope of local admission
+1	F1.14	MAJOR	6	unknown	Phase 6 D5, one-shot stall handling
+1	F1.15	MAJOR	decisions	unknown	Provisional reversal costs, D-NXR-13 and D-NXR-22
+2	F2.1	BLOCKER	5	unknown	Phase 5 C6, standing merge request
+2	F2.2	BLOCKER	7	unknown	Phase 7 E5, ownership of captures and RESUME
+2	F2.3	BLOCKER	5	unknown	Phase 5 C6, audit enrolment before external merge
+2	F2.4	BLOCKER	2	unknown	Phases 2–3, compatibility window W4
+2	F2.5	BLOCKER	4	unknown	Phase 4.1, per-commit Set C
+2	F2.6	BLOCKER	4	unknown	Phase 4.5, event evidence after verdict publication
+2	F2.7	BLOCKER	9	unknown	Phase 9, #135 evidence filing
+2	F2.8	BLOCKER	6	unknown	Phase 6 D4–D5, closure input to the persistence stop
+2	F2.9	MAJOR	2	unknown	Phase 2 B5 and phase 4, directory-scoped legacy proof
+2	F2.10	MAJOR	2	unknown	Phase 2 B1a, meaning of a baseline prediction
+2	F2.11	MAJOR	3	unknown	Phase 3 H2, outstanding 2.3.1 sets after the router re-pin
+2	F2.12	MAJOR	8	unknown	Phase 8 F5, spec set recognition and writable workdirs
+2	F2.13	MAJOR	decisions	unknown	D-NXR-14 reversal cost
+2	F2.14	MAJOR	decisions	unknown	D-NXR-18 reversal cost
+3	F3.1	BLOCKER	5	unknown	Phase 5 C6, tested merge destination
+3	F3.2	BLOCKER	5	unknown	Phase 5 C6, passing record for `merge-body`
+3	F3.3	BLOCKER	2	unknown	Phase 2 criterion 9, compatibility rehearsal
+3	F3.4	BLOCKER	5	unknown	Phase 5 C6, recovery before the PR number is recorded
+3	F3.5	BLOCKER	5	unknown	Phase 5 C7, record-only PR authority
+3	F3.6	BLOCKER	5	unknown	Phases 5 and 9, #135 after a human merge
+3	F3.7	BLOCKER	4	unknown	Phase 4.5, receipt format and producer identity
+3	F3.8	BLOCKER	4	unknown	Phase 4.5, replay corpus entry point
+3	F3.9	BLOCKER	7	unknown	Phase 7 E5, capture comparison evidence
+3	F3.10	MAJOR	7	unknown	Phase 7 E5, in-flight completion after takeover
+3	F3.11	MAJOR	3	unknown	Phases 3 and 9, H0 inventory
+3	F3.12	MAJOR	6	unknown	Phase 6 D4, supervisor-only closure input
+3	F3.13	MAJOR	2	unknown	Phase 2 B1–B2, Claude web help admissions
+4	F4.1	BLOCKER	5	unknown	Phase 5 C6 and phase 9 collection merge authority
+4	F4.2	BLOCKER	5	unknown	Phase 5 C6 numberless audit recovery
+4	F4.3	BLOCKER	5	unknown	Phase 5 C7 record-only PR hash verification
+4	F4.4	BLOCKER	5	unknown	Phases 5 and 9 merge receipt selection
+4	F4.5	BLOCKER	9	unknown	Phase 9 #135 whole-PR verification
+4	F4.6	MAJOR	3	unknown	Phase 3 H0 inventory for research-off sets
+4	F4.7	BLOCKER	7	unknown	Phase 7 E5 registered-process completion
+4	F4.8	BLOCKER	5	unknown	Phase 5 and phase 6 dependencies on item 7.2
+4	F4.9	BLOCKER	6	unknown	Phase 6 reviewer selection and BLOCKER closure
+4	F4.10	MAJOR	4	unknown	Phase 4.5 public research-wrapper fixture
+4	F4.11	MAJOR	decisions	unknown	D-NXR-32 reversal cost
+5	F5.1	BLOCKER	5	unknown	Phase 5 C6 destination authority
+5	F5.2	BLOCKER	9	unknown	Phase 9 #135 whole-PR comparison base
+5	F5.3	BLOCKER	5	unknown	Phase 5 C7 authentication of the record PR’s audit report
+5	F5.4	BLOCKER	5	unknown	Phase 5 C7 ledger encoding for whole-file hashes
+5	F5.5	BLOCKER	5	unknown	Phase 5 C7 external receipt before any review
+5	F5.6	BLOCKER	decisions	unknown	D-NXR-15 compatibility of commissioned merges
+5	F5.7	BLOCKER	5	unknown	Phase 5 C6 recovery when no PR was created
+5	F5.8	MAJOR	5	unknown	Phase 5 C6 evidence retained by `pr-head-list`
+6	F6.1	BLOCKER	5	unknown	Phase 5 C7 and phase 9 #135 comparison base
+6	F6.2	BLOCKER	5	unknown	Phase 5 C6 audit recovery across PRs
+6	F6.3	BLOCKER	5	unknown	Phase 5 C7 ledger encoding for the review body
+6	F6.4	BLOCKER	5	unknown	Phase 5 C7 producing set for source-PR review files
+6	F6.5	MAJOR	5	unknown	Phase 5.6 verification of head-discovery receipts
+6	F6.6	MAJOR	decisions	unknown	D-NXR-31 option (c)
+7	F7.1	BLOCKER	5	unknown	Phase 5 C6 pre-send ledger
+7	F7.2	BLOCKER	5	unknown	Phase 5 C7 and phase 9 merge evidence for #135
+7	F7.3	BLOCKER	5	unknown	Phase 5 C6 head-discovery request scope
+7	F7.4	BLOCKER	5	unknown	Phase 5 C6 head-discovery receipt integrity
+7	F7.5	BLOCKER	5	unknown	Phase 5 C7 completeness of a record-only PR
+7	F7.6	BLOCKER	5	unknown	Phase 5 C7 producer binding after a lost create response
+7	F7.7	BLOCKER	9	unknown	Phase 9 acceptance of a recovered #135 audit
+7	F7.8	MAJOR	5	unknown	Phase 5 C7 interrupted evidence publication
+7	F7.9	MAJOR	5	unknown	Phase 5 C6 diff supplied to a recovered audit
+8	F8.1	BLOCKER	5	unknown	Phase 5 C6 commissioned merge after a hold
+8	F8.2	BLOCKER	5	unknown	Phase 5 C6 recording a quick-audit result
+8	F8.3	BLOCKER	5	unknown	Phase 5 C7 external receipt after a human-merge stop
+8	F8.4	BLOCKER	5	unknown	Phase 5 C7 completeness of source-set filings
+8	F8.5	BLOCKER	5	unknown	Phase 5 C6 delivery of a recovered audit
+8	F8.6	BLOCKER	5	unknown	Phase 5 acceptance case `addendum_number_through_filing`
+8	F8.7	MAJOR	5	unknown	Phase 5 C7 interrupted `file_round.sh` publication
+8	F8.8	MAJOR	9	unknown	Phase 9 verification of merge authority
+9	F9.1	BLOCKER	5	unknown	Phase 5 C6 commissioned overrides
+9	F9.2	BLOCKER	5	unknown	Phases 5 and 9 pilot audit rate
+9	F9.3	BLOCKER	5	unknown	Phase 5 C7 completeness before publication
+9	F9.4	BLOCKER	5	unknown	Phase 5.6 filing in profiles without `Tracks`
+9	F9.5	BLOCKER	5	unknown	Phase 5 C6 source binding for in-PR records
+9	F9.6	MAJOR	5	unknown	Phase 5 C7 receipt creation after audit recovery
+9	F9.7	MAJOR	5	unknown	Phase 5 C6 evidence for a commissioned send
+9	F9.8	MAJOR	9	unknown	Phase 9 proof of a recovered audit’s delivery
+9	F9.9	MAJOR	9	unknown	Phase 9 attribution of the actual merge
+9	F9.10	MAJOR	decisions	unknown	D-NXR-29 reversal cost
+10	F10.1	BLOCKER	5	unknown	C6 release exception
+10	F10.2	BLOCKER	5	unknown	C6 commissioned M7 holds
+10	F10.3	BLOCKER	5	unknown	C6 authority-line parsing
+10	F10.4	BLOCKER	5	unknown	C6 commissioned source omission
+10	F10.5	BLOCKER	5	unknown	C7 filing of quick rounds
+10	F10.6	BLOCKER	5	unknown	C7 phase adjudication lifecycle
+10	F10.7	BLOCKER	5	unknown	C7 reconciliation of owed filings
+10	F10.8	BLOCKER	5	unknown	Phase 5 commissioned collection-branch corpus
+10	F10.9	BLOCKER	5	unknown	C6 filing PR recovery after a lost create response
+10	F10.10	MAJOR	5	unknown	C6 shared audit-record updates
+10	F10.11	MAJOR	5	unknown	C6 and phase 9 filing destination evidence
+10	F10.12	MAJOR	9	unknown	Phase 9 choice of merger evidence

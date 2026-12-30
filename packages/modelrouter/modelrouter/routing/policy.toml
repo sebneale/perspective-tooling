@@ -1,0 +1,78 @@
+# Suites are empty because no routing evidence suites exist yet.
+# Set MODELROUTER_ROUTING_POLICY to use an explicit evidence policy.
+min_runs = 2
+min_agreement = 0.9
+max_evidence_age_days = 30
+pass_threshold = 1.0
+
+[tasks."code.review"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 32768
+suites = []
+fallback = ["localai/qwen", "localai/gemma"]
+
+[tasks."code.generate"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 32768
+suites = []
+fallback = ["localai/qwen", "localai/gemma"]
+
+[tasks."code.test"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 32768
+suites = []
+fallback = ["localai/qwen", "localai/gemma"]
+
+[tasks."docs.draft"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 16384
+suites = []
+fallback = ["localai/gemma", "localai/qwen"]
+
+[tasks."docs.summarise"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 16384
+suites = []
+fallback = ["localai/gemma", "localai/qwen"]
+
+[tasks."json.extract"]
+modality = "text"
+capabilities = ["structured_output"]
+data_classes = ["synthetic"]
+max_context_needed = 8192
+suites = []
+fallback = ["localai/gemma", "localai/qwen"]
+
+[tasks."embed.search"]
+modality = "embedding"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 0
+suites = []
+fallback = ["localai/embed"]
+
+[tasks."audio.transcribe"]
+modality = "audio"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 0
+suites = []
+fallback = ["localai/whisper"]
+
+[tasks."judge.score"]
+modality = "text"
+capabilities = []
+data_classes = ["synthetic"]
+max_context_needed = 16384
+suites = []
+fallback = ["localai/gemma", "localai/qwen"]

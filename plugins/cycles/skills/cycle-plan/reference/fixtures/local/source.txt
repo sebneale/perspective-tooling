@@ -1,0 +1,3 @@
+The sample archive opened in spring.
+Its reference code is P-CANARY-9c1d.
+The archive closes on the last weekday.

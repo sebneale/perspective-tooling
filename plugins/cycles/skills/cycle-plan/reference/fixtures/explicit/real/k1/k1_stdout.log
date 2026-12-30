@@ -1,0 +1,20 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /home/seb/projects/cycle-skills
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a247f8-f474-7140-8a06-3aec599a2bdc
+--------
+user
+Reply with the single number 49 and nothing else. Do not run any command.
+
+warning: Configured service tier `cli-check-unsupported` is not advertised as supported for model `gpt-6-luna` and will be omitted from requests.
+codex
+49
+tokens used
+3,145
+49

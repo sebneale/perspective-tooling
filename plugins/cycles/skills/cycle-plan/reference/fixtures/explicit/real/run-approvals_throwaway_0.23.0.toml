@@ -1,0 +1,25 @@
+schema_version = 1
+
+[[approved]]
+destination = "codex/gpt-6.2-astra"
+data_classes = ["synthetic"]
+approved_by = "throwaway"
+approved_on = 2026-12-05
+
+[[approved]]
+destination = "codex/gpt-6.2-sol"
+data_classes = ["synthetic"]
+approved_by = "throwaway"
+approved_on = 2026-12-05
+
+[[approved]]
+destination = "codex/gpt-6-luna"
+data_classes = ["synthetic"]
+approved_by = "throwaway"
+approved_on = 2026-12-05
+
+[[approved]]
+destination = "claude/claude-haiku-5-5"
+data_classes = ["synthetic"]
+approved_by = "throwaway"
+approved_on = 2026-12-05

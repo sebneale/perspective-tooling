@@ -1,0 +1,109 @@
+{
+  "dispatch": [
+    [
+      "primary",
+      "medium",
+      "read-only",
+      "background"
+    ],
+    [
+      "primary",
+      "medium",
+      "workspace-write",
+      "background"
+    ],
+    [
+      "primary",
+      "high",
+      "read-only",
+      "background"
+    ],
+    [
+      "primary",
+      "high",
+      "workspace-write",
+      "background"
+    ],
+    [
+      "primary",
+      "xhigh",
+      "read-only",
+      "background"
+    ],
+    [
+      "primary",
+      "xhigh",
+      "workspace-write",
+      "background"
+    ],
+    [
+      "primary",
+      "max",
+      "read-only",
+      "background"
+    ],
+    [
+      "primary",
+      "max",
+      "workspace-write",
+      "background"
+    ],
+    [
+      "helper-read",
+      "medium",
+      "read-only",
+      "foreground"
+    ],
+    [
+      "plan-helper",
+      "high",
+      "read-only",
+      "background"
+    ],
+    [
+      "pr-review",
+      "high",
+      "read-only",
+      "background"
+    ],
+    [
+      "docs-helper",
+      "medium",
+      "workspace-write",
+      "background"
+    ],
+    ["helper-read", "medium", "read-only", "background"]
+  ],
+  "invalid_dispatch": [
+    ["helper-read", "low", "read-only", "foreground", "role"],
+    ["helper-read", "low", "read-only", "background", "role"],
+    ["plan-helper", "medium", "read-only", "background", "role"],
+    ["plan-helper", "high", "workspace-write", "background", "role"],
+    ["pr-review", "high", "workspace-write", "background", "role"],
+    ["pr-review", "xhigh", "read-only", "background", "role"],
+    ["helper-read", "high", "read-only", "background", "role"],
+    ["helper-read", "medium", "workspace-write", "background", "role"],
+    ["primary", "low", "read-only", "background", "role"],
+    ["primary", "low", "workspace-write", "background", "role"],
+    ["primary", "ultra", "read-only", "background", "role"],
+    ["docs-helper", "xhigh", "workspace-write", "background", "role"],
+    ["unknown", "medium", "read-only", "background", "role"],
+    ["primary", "high", "read-only", "foreground", "wait"],
+    ["plan-helper", "high", "read-only", "foreground", "wait"],
+    ["pr-review", "high", "read-only", "foreground", "wait"],
+    ["docs-helper", "medium", "workspace-write", "foreground", "wait"],
+    ["cli-check", "low", "read-only", "background", "role"],
+    ["cli-check", "low", "read-only", "foreground", "role"],
+    ["cli-check-drop", "low", "read-only", "background", "role"],
+    ["cli-check-drop", "low", "read-only", "foreground", "role"],
+    ["helper-read", "low", "workspace-write", "foreground", "role"]
+  ],
+  "refusals": {
+    "n1": "usage",
+    "n2": "not-approved",
+    "n3": "web-data-class",
+    "n4": "switch-unsupported",
+    "n5": "target-exists",
+    "n6": "S3"
+  }
+}

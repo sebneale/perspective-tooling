@@ -1,0 +1,1 @@
+{"addresses":{"example.org":["8.8.8.8"]},"responses":{"https://example.org/robots.txt":{"status":404},"https://example.org/paper":{"status":200,"type":"text/html","file":"page.html"}}}

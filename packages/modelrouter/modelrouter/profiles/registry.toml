@@ -1,0 +1,145 @@
+[[profiles]]
+name = "localai/qwen"
+served_name = "qwen3.8-27b"
+endpoint = { localai = "qwen" }
+modalities = ["text"]
+context_window = 131072
+thinking = "toggle"
+
+[profiles.capabilities]
+structured_output = true
+json_mode = true
+thinking = true
+reasoning_trace = true
+attachments = false
+tool_calls = false
+logprobs = false
+
+[profiles.provenance]
+checkpoint = "qwen3.8-27b"
+server_kind = "vllm"
+declared_at = "2026-10-10"
+source = "declared"
+
+[profiles.eligibility]
+served_on_host = true
+freeze_status = "served"
+data_classes_allowed = ["synthetic"]
+agentic_only = true
+remote_authorised = false
+
+[profiles.verified]
+at = "2026-10-13T06:26:09.290712+00:00"
+wrapper_version = "0.18.1"
+models_reply_sha256 = "cb8bc8cdfe3b236b3806ce8673179b1b04c553eb0c13942f3b024324855fee47"
+report_sha256 = "614f468e74e65a19d2030a33859134b99ebfd35cdc7d7c02b2fadd1d147e80c7"
+
+[[profiles]]
+name = "localai/gemma"
+served_name = "gemma4:26b-a4b-it"
+endpoint = { localai = "gemma" }
+modalities = ["image", "text"]
+context_window = 131072
+thinking = "toggle"
+
+[profiles.capabilities]
+structured_output = true
+json_mode = true
+thinking = true
+reasoning_trace = true
+attachments = true
+tool_calls = false
+logprobs = false
+
+[profiles.provenance]
+checkpoint = "gemma4:26b-a4b-it"
+server_kind = "vllm"
+declared_at = "2026-10-10"
+source = "declared"
+
+[profiles.eligibility]
+served_on_host = true
+freeze_status = "served"
+data_classes_allowed = ["synthetic"]
+agentic_only = true
+remote_authorised = false
+
+[profiles.verified]
+at = "2026-10-13T06:26:10.678037+00:00"
+wrapper_version = "0.18.1"
+models_reply_sha256 = "a15e8dc563b6f0a7ec684effc4cca16d573c4b66009c008e12e7bcbf1bc153d9"
+report_sha256 = "0e0c79fd29fb7356d8ed3a840638c3061a4b63fa3e5822fa7101c449b416e046"
+
+[[profiles]]
+name = "localai/whisper"
+served_name = "whisper-large-v3-turbo"
+endpoint = { localai = "whisper" }
+modalities = ["audio"]
+thinking = "none"
+
+[profiles.capabilities]
+structured_output = false
+json_mode = false
+thinking = false
+reasoning_trace = false
+attachments = false
+tool_calls = false
+logprobs = false
+
+[profiles.provenance]
+checkpoint = "whisper-large-v3-turbo"
+server_kind = "vllm"
+declared_at = "2026-10-10"
+source = "declared"
+
+[profiles.eligibility]
+served_on_host = true
+freeze_status = "served"
+data_classes_allowed = ["synthetic"]
+agentic_only = true
+remote_authorised = false
+
+[profiles.verified]
+at = "2026-10-13T06:26:11.266095+00:00"
+wrapper_version = "0.18.1"
+models_reply_sha256 = "09bf4e00e0110298d9a7c6a741a1dd7fbbec49f2b16a357bf4499db932d6ea19"
+report_sha256 = "8b6550b13276447810fadc9ba9cfdc41285c2bd0d42eda910cfd210c05eab132"
+
+[[profiles]]
+name = "localai/embed"
+served_name = "embeddinggemma:300m"
+endpoint = { localai = "embed" }
+modalities = ["embedding"]
+thinking = "none"
+
+[profiles.capabilities]
+structured_output = false
+json_mode = false
+thinking = false
+reasoning_trace = false
+attachments = false
+tool_calls = false
+logprobs = false
+
+[profiles.provenance]
+checkpoint = "embeddinggemma:300m"
+server_kind = "vllm"
+declared_at = "2026-10-10"
+source = "declared"
+
+[profiles.eligibility]
+served_on_host = true
+freeze_status = "served"
+data_classes_allowed = ["synthetic"]
+agentic_only = true
+remote_authorised = false
+
+[profiles.behaviour.embedding]
+family = "embeddinggemma"
+dim = 768
+
+[profiles.verified]
+at = "2026-10-13T06:26:11.385078+00:00"
+wrapper_version = "0.18.1"
+models_reply_sha256 = "c5da26fa6f6fe46abfef0af4f95e47af6b9d06092c744e8d41fbd6a92400a1ff"
+report_sha256 = "86a4e3cf347d369397c55e95cdc268864a79de527fc81eb49478da25eeb5071f"

@@ -1,0 +1,9 @@
+{"type":"object","required":["answers"],"additionalProperties":false,
+ "properties":{"answers":{"type":"array","items":{"type":"object","additionalProperties":false,
+   "required":["question","status","claim","anchors"],
+   "properties":{"question":{"type":"string"},
+     "status":{"type":"string","enum":["found","not_present"]},
+     "claim":{"type":"string"},
+     "anchors":{"type":"array","items":{"type":"object","additionalProperties":false,
+       "required":["path","line","quote"],
+       "properties":{"path":{"type":"string"},"line":{"type":"integer","minimum":1},"quote":{"type":"string","minLength":1}}}}}}}}}

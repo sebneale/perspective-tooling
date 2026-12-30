@@ -1,0 +1,7 @@
+{"type":"object","required":["verdict","classes","findings"],"additionalProperties":false,
+ "properties":{"verdict":{"type":"string","enum":["clear","sensitive"]},
+  "classes":{"type":"array","items":{"type":"string","enum":["pii","client","corporate","secret"]}},
+  "findings":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["kind","line","count"],
+    "properties":{"kind":{"type":"string","enum":["person_name","postal_address","email","phone","national_id","financial_account","client_identifier","corporate_marker","credential"]},
+      "line":{"type":"integer","minimum":1},"count":{"type":"integer","minimum":1}}}}}}

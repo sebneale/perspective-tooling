@@ -1,0 +1,317 @@
+{
+  "schema": "run-configs-2",
+  "cells": [
+    {
+      "cell": "codex/gpt-6.3-astra/medium/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "medium",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "b8a772c3304701bdc4c968da1188fc6cb585b2dbcdcee7d54397a9000ad9e4eb",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/high/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "high",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "2d7e25fb4a4d297e1bda488c2169fa0d5beaed389ccba805d6c8b767496cb432",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/xhigh/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "xhigh",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "1d154c935d0b32e84bed647d2897f4cd6042d27e1a31dc0de61344d5326b0db9",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/max/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "max",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "4ed9c5b37fb7ed9f7cacc2b7334cbfe049a38f264a4a913c7c5eb455dca64a52",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/medium/workspace-write/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "medium",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "workspace-write",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "3fdb543d7430009905556a9da038ade41827c7255d729dd730a1082f49997ea6",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/high/workspace-write/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "high",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "workspace-write",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "acb707b40c363de30833a251d6d5af12a9149d802a3b3d8e47bf4c9fe9f18e2a",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/xhigh/workspace-write/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "xhigh",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "workspace-write",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "2ee774c4c657b137f0f0123a30f11b332c8b6be414ffc935b84fbfb8dfc1b24d",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.3-astra/max/workspace-write/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "max",
+            "endpoint": null,
+            "model": "gpt-6.3-astra",
+            "sandbox": "workspace-write",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "d4579c5d5638c1737208dcb72c57b191404f832e3c271ec5a61ba299f53c3e7f",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6-luna/low/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "low",
+            "endpoint": null,
+            "model": "gpt-6-luna",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "65a9912ad66379ffa842b19507ae48dd6c70862dec101ef6a537a134e11cb1fc",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.2-sol/medium/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "medium",
+            "endpoint": null,
+            "model": "gpt-6.2-sol",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "0e53cbb2b8239e774ae90f3db2cfb82bbfd4a60a4a014b1a93955e81c14a4ecb",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.2-sol/high/read-only/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "high",
+            "endpoint": null,
+            "model": "gpt-6.2-sol",
+            "sandbox": "read-only",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "b90393d91d0999bf51dd3184f5d7db882b1e9d3cfbf160e9f7280c0cce98b696",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    },
+    {
+      "cell": "codex/gpt-6.2-sol/medium/workspace-write/caller/none/priority",
+      "pins": "codex-strict-1",
+      "variants": {
+        "codex-run/2": {
+          "fields": {
+            "argv_template": "codex-run/2",
+            "binding_sha256": null,
+            "blocked_tools": [],
+            "effort": "medium",
+            "endpoint": null,
+            "model": "gpt-6.2-sol",
+            "sandbox": "workspace-write",
+            "service_tier": "priority",
+            "tool": "codex",
+            "tool_version": "0.178.0",
+            "transport": "cli",
+            "v": 1,
+            "web": "none",
+            "workdir_policy": "caller"
+          },
+          "sha256": "b1b3243f4fceb09f9a73bc2f2b3460888fb068b601e9ce7d7caa29d89b3cd0d6",
+          "source": "docs/audits/2026-12-19_modelrouter_0_26_0_cycles_2_4_0_implementation_plan_execution_phase4_live_capture.md; digests.txt sha256 e769318241d2805aa506aac8c4baf6b993186fcd3dbfe343554f83de464386bb"
+        }
+      }
+    }
+  ]
+}

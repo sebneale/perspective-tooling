@@ -1,0 +1,1 @@
+{"schema":1,"schema_version":1,"kind":"run-result","run_id":"3408946eeffceae55c2b0b0de29d9beb","outcome":"refused","exit_code":2,"child_exit":null,"refusal":"switch-unsupported","tool":"codex","tool_version":null,"model":"gpt-6-luna","effort":"low","config_sha256":null,"output":null,"receipt":null,"checks":null,"allowance":null}

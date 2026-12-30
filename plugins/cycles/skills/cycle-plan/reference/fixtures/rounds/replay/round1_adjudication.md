@@ -1,0 +1,15 @@
+F1.1 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=1 — manifest.tsv round 1, F1.1, ruling.
+F1.2 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=3 — manifest.tsv round 1, F1.2, ruling.
+F1.3 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=4 — manifest.tsv round 1, F1.3, ruling.
+F1.4 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=5 — manifest.tsv round 1, F1.4, ruling.
+F1.5 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=5 — manifest.tsv round 1, F1.5, ruling.
+F1.6 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=5 — manifest.tsv round 1, F1.6, ruling.
+F1.7 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=6 — manifest.tsv round 1, F1.7, ruling.
+F1.8 — SUSTAINED-AS-MODIFIED — severity=MAJOR cost=CHEAP disposition=fix locus=7 — manifest.tsv round 1, F1.8, ruling.
+F1.9 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=7 — manifest.tsv round 1, F1.9, ruling.
+F1.10 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=8 — manifest.tsv round 1, F1.10, ruling.
+F1.11 — SUSTAINED — severity=BLOCKER cost=CHEAP disposition=fix locus=9 — manifest.tsv round 1, F1.11, ruling.
+F1.12 — SUSTAINED — severity=MAJOR cost=CHEAP disposition=fix locus=2 — manifest.tsv round 1, F1.12, ruling.
+F1.13 — SUSTAINED — severity=MAJOR cost=CHEAP disposition=fix locus=2 — manifest.tsv round 1, F1.13, ruling.
+F1.14 — SUSTAINED — severity=MAJOR cost=CHEAP disposition=fix locus=6 — manifest.tsv round 1, F1.14, ruling.
+F1.15 — SUSTAINED — severity=MAJOR cost=CHEAP disposition=fix locus=decisions — manifest.tsv round 1, F1.15, ruling.

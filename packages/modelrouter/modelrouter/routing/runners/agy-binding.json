@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "agy_version": [
+    "1.5.24"
+  ],
+  "captures": {
+    "run2/s01_version.stdout": "127354903ecb3cf37a903a248052fbae36b175a16ab8f2f2e4eb27c5a9397b65",
+    "run2/s02_help.stderr": "2261f0f1d9b6a61920e0546d108e56e200e2d5c973e0895738f31b4d4e0ef35f",
+    "run2/s03a_help.stderr": "1900b38b303a620b25c15b47fdf0fc745e267f5deab455749947735800c46386",
+    "run2/s03b_help.stderr": "37e1cf3ac9803708ae183703c2267bf6ca67ef4ee14c52fd3941e834de1d2cb7",
+    "run2/s04_u0.stdout": "9e18c0032b30529aa9be0dfeee53930d94b09b69215a234a7fa54bdc2691a6d2",
+    "run2/s06_u1.stdout": "2697eb8816cc4557ed8087c44608046fc86fc12a08deeac8e7c6b790e33b1faa",
+    "run2/s07_models.stdout": "3ba463adb97d67c2f811eb8e25179ce0b1144983f0165fd0431dd80c4c25dd13",
+    "run2/s07_models.stderr": "53f588bc9a928f4a66908deacaca57dddc7e7ce177a0cc3586b5a501be26e1e8",
+    "run2/s09_u2.stdout": "dbc71b6d56cfdbebfc5d63c5da947b27ec946d7f4f31a2a76f37e352cf5bba16"
+  },
+  "argv": {
+    "template": "agy-plan/1",
+    "tokens": [
+      "--print",
+      "--mode",
+      "plan",
+      "--model",
+      "{model}",
+      "--output-format",
+      "stream-json",
+      "--input-format",
+      "stream-json"
+    ],
+    "effort": "unsupported",
+    "workdir": "unsupported"
+  },
+  "prompt_delivery": "stdin",
+  "answer": "event",
+  "events": "unbound",
+  "tools": {},
+  "web": "unsupported",
+  "blocks": "unsupported",
+  "models": {
+    "argv": [
+      "models"
+    ],
+    "parser": "agy-models-tsv/1"
+  },
+  "usage": {
+    "argv": [
+      "usage"
+    ],
+    "parser": "agy-usage-tsv/1",
+    "windows": {
+      "gemini-weekly": {
+        "group": "Gemini Models",
+        "label": "Weekly Limit Remaining",
+        "unit": "percent",
+        "display_step": "unsupported",
+        "rounding": "unsupported"
+      },
+      "gemini-5h": {
+        "group": "Gemini Models",
+        "label": "Five Hour Limit Remaining",
+        "unit": "percent",
+        "display_step": "unsupported",
+        "rounding": "unsupported"
+      },
+      "claude-gpt-weekly": {
+        "group": "Claude and GPT models",
+        "label": "Weekly Limit Remaining",
+        "unit": "percent",
+        "display_step": "unsupported",
+        "rounding": "unsupported"
+      },
+      "claude-gpt-5h": {
+        "group": "Claude and GPT models",
+        "label": "Five Hour Limit Remaining",
+        "unit": "percent",
+        "display_step": "unsupported",
+        "rounding": "unsupported"
+      }
+    }
+  },
+  "measured": {
+    "models": {
+      "model_start": "indeterminate",
+      "elapsed_ms": 1791,
+      "readings": {
+        "gemini-weekly": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "gemini-5h": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "claude-gpt-weekly": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "claude-gpt-5h": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      "captures": [
+        "run2/s06_u1.stdout",
+        "run2/s07_models.stdout",
+        "run2/s09_u2.stdout"
+      ],
+      "allowance": {
+        "gemini-weekly": "indeterminate",
+        "gemini-5h": "indeterminate",
+        "claude-gpt-weekly": "indeterminate",
+        "claude-gpt-5h": "indeterminate"
+      },
+      "interval_ms": 780563
+    },
+    "usage": {
+      "model_start": "indeterminate",
+      "elapsed_ms": 3261,
+      "readings": {
+        "gemini-weekly": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "gemini-5h": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "claude-gpt-weekly": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        },
+        "claude-gpt-5h": {
+          "precision": 0,
+          "raw": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      "captures": [
+        "run2/s04_u0.stdout",
+        "run2/s06_u1.stdout"
+      ],
+      "allowance": {
+        "gemini-weekly": "indeterminate",
+        "gemini-5h": "indeterminate",
+        "claude-gpt-weekly": "indeterminate",
+        "claude-gpt-5h": "indeterminate"
+      },
+      "interval_ms": 780824
+    }
+  }
+}

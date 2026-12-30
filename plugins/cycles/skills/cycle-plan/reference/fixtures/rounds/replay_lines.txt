@@ -1,0 +1,30 @@
+ROUNDSTAT round round=1 newB=10 newM=5 newm=0 reopened=0 t=15 bm=15 recur=none persist=none rs=abee753d9d92
+STALL no pass=none stop=none
+CHURN no stop=none
+ROUNDSTAT round round=2 newB=8 newM=6 newm=0 reopened=9 t=23 bm=23 recur=none persist=F1.2,F1.3,F1.4,F1.6,F1.9,F1.11,F1.12,F1.13,F1.14 rs=b673673ded94
+STALL yes why=not-falling ids=F1.2,F1.3,F1.4,F1.6,F1.9,F1.11,F1.12,F1.13,F1.14 pass=due stop=due
+CHURN no stop=none
+ROUNDSTAT round round=3 newB=9 newM=4 newm=0 reopened=13 t=26 bm=26 recur=F1.2,F1.4,F1.6,F1.9,F1.11,F1.12,F1.13 persist=F1.2+12 rs=98fc7d9a588e
+STALL yes why=not-falling,recurring ids=F1.2,F1.4,F1.6,F1.9,F1.11,F1.12,F1.13,F2.1,F2.3,F2.6,F2.7,F2.8,F2.11 pass=due stop=due
+CHURN no stop=none
+ROUNDSTAT round round=4 newB=8 newM=3 newm=0 reopened=17 t=28 bm=28 recur=F1.4,F1.6,F1.9,F1.11,F2.3,F2.6,F2.7,F2.8,F2.11 persist=F1.4+16 rs=181fc5feeb37
+STALL yes why=not-falling,recurring ids=F1.4,F1.6,F1.9,F1.11,F2.3,F2.6,F2.7,F2.8,F2.11,F3.1,F3.4,F3.5,F3.6,F3.8,F3.10,F3.11,F3.12 pass=due stop=due
+CHURN no stop=none
+ROUNDSTAT round round=5 newB=7 newM=1 newm=0 reopened=13 t=21 bm=21 recur=F1.4,F1.6,F1.11,F2.3,F2.7,F3.1,F3.4,F3.5,F3.6 persist=F1.4+12 rs=9e8ba63f4fae
+STALL yes why=recurring ids=F1.4,F1.6,F1.11,F2.3,F2.7,F3.1,F3.4,F3.5,F3.6,F4.2,F4.3,F4.4,F4.5 pass=due stop=due
+CHURN no stop=none
+ROUNDSTAT round round=6 newB=4 newM=2 newm=0 reopened=14 t=20 bm=20 recur=F1.6,F1.11,F2.3,F2.7,F3.4,F3.5,F3.6,F4.2,F4.3,F4.5 persist=F1.6+13 rs=0978c4e89c83
+STALL yes why=recurring ids=F1.6,F1.11,F2.3,F2.7,F3.4,F3.5,F3.6,F4.2,F4.3,F4.5,F5.2,F5.3,F5.4,F5.8 pass=due stop=due
+CHURN yes loci=5 rounds=5,6 stop=due
+ROUNDSTAT round round=7 newB=7 newM=2 newm=0 reopened=10 t=19 bm=19 recur=F1.6,F1.11,F2.3,F2.7,F3.4,F3.5,F3.6,F4.2 persist=F1.6+9 rs=473141ffd4bb
+STALL yes why=recurring ids=F1.6,F1.11,F2.3,F2.7,F3.4,F3.5,F3.6,F4.2,F6.1,F6.4 pass=due stop=due
+CHURN yes loci=5 rounds=6,7 stop=due
+ROUNDSTAT round round=8 newB=6 newM=2 newm=0 reopened=9 t=17 bm=17 recur=F1.6,F1.11,F2.7,F3.6 persist=F1.6+8 rs=ebd2846d494e
+STALL yes why=recurring ids=F1.6,F1.11,F2.7,F3.6,F7.2,F7.5,F7.6,F7.7,F7.8 pass=due stop=due
+CHURN yes loci=5 rounds=7,8 stop=due
+ROUNDSTAT round round=9 newB=5 newM=5 newm=0 reopened=5 t=15 bm=15 recur=F1.6,F1.11,F2.7,F7.5 persist=F1.6,F1.11,F2.7,F7.5,F8.1 rs=c7c6a8a9cd22
+STALL yes why=recurring ids=F1.6,F1.11,F2.7,F7.5,F8.1 pass=due stop=due
+CHURN yes loci=5 rounds=8,9 stop=due
+ROUNDSTAT round round=10 newB=9 newM=3 newm=0 reopened=12 t=24 bm=24 recur=F1.6,F1.11,F2.7,F7.5,F8.1 persist=F1.6+11 rs=0d9375b80531
+STALL yes why=not-falling,recurring ids=F1.6,F1.11,F2.7,F7.5,F8.1,F9.1,F9.3,F9.5,F9.6,F9.7,F9.8,F9.9 pass=due stop=due
+CHURN yes loci=5 rounds=9,10 stop=due

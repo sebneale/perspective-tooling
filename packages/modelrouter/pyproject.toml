@@ -1,0 +1,182 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modelrouter"
+# Derived from `modelrouter/_version.py` (see [tool.hatch.version] below) so
+# the importable `__version__` and the distribution metadata cannot disagree.
+dynamic = ["version"]
+description = "Backend-agnostic generation, embedding and routing wrappers for llama.cpp, vLLM, Gemini, and OpenAI."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+maintainers = [
+  { name = "Sebastian G. Neale" },
+]
+keywords = [
+  "llm",
+  "embeddings",
+  "generation",
+  "llama.cpp",
+  "vllm",
+  "gemini",
+  "openai",
+  "inference",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+
+# Core package has no mandatory runtime dependencies.
+dependencies = []
+
+[project.scripts]
+modelrouter = "modelrouter.cli:main"
+
+[project.optional-dependencies]
+# vLLM is reached as an OpenAI-compatible HTTP server (`vllm serve`); the
+# backend reuses the openai SDK purely as a typed client. No vllm/torch/CUDA
+# packages are pulled in — the model runs in the separate serve process.
+vllm = [
+  "openai>=3.0.0",
+]
+llama_cpp = []
+gemini = [
+  "google-genai>=1.68",
+]
+openai = [
+  "openai>=3.0.0",
+]
+anthropic = ["anthropic>=1.13.0"]
+# PyAV and soundfile are needed only for splitting long audio before
+# transcription. Transcription below the split threshold, health probing
+# and `import modelrouter` work without this extra.
+audio = [
+  "av>=16.0.0",
+  "soundfile>=0.13.1",
+]
+# Opt-in post-hoc schema-shape validation for the `*_json` helpers
+# (`validate=True`); backend-agnostic, so it is a feature extra rather than
+# a backend extra. Without it, `validate=True` raises ConfigurationError
+# with an install hint naming this extra.
+schema = [
+  "jsonschema>=4.25",
+]
+# No documentation-build extra: docs are plain markdown under docs/.
+test = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+]
+dev = [
+  "mypy>=1.0",
+  "ruff==0.17.7",  # exact pin: each ruff release can add rules that fail the lint gate
+  "build>=1.0.0",
+  "pipdeptree>=2.0.0",
+  # NOTE: no aiohttp stub package — aiohttp ships inline types (py.typed);
+  # a `types-aiohttp` pin previously here was a dead PyPI name (404) that
+  # broke `pip install -e .[dev]` on fresh environments.
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  # Backend SDKs so `mypy modelrouter` can resolve the optional-import shims
+  # in the Gemini, OpenAI, Anthropic and vLLM backends and in transcription. Without these
+  # a fresh `pip install -e .[dev]` cannot reproduce the zero-error mypy gate.
+  "google-genai>=1.68",
+  "openai>=3.0.0",
+  "anthropic>=1.13.0",
+  # jsonschema (the `schema` extra) has inline hints but no py.typed marker;
+  # the typeshed stubs make the lazy import in generation/base.py resolve
+  # under the same zero-error mypy gate.
+  "jsonschema>=4.25",
+  "types-jsonschema>=4.25",
+]
+
+[project.urls]
+Repository = "https://github.com/sebneale/perspective-tooling"
+
+# ---- Hatch build config ----
+
+# The version literal in `modelrouter/_version.py` is the single source of
+# truth; hatch reads it at build time. Bump it there, not here.
+[tool.hatch.version]
+path = "modelrouter/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["modelrouter"]
+artifacts = [
+  "modelrouter/routing/runners/agy-binding.json",
+  "modelrouter/py.typed",
+  "modelrouter/generation/grammars/*.gbnf",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "modelrouter",
+  "README.md",
+  "CHANGES.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+# ---- Ruff ----
+
+[tool.ruff]
+extend-include = ["tests/routing/window_fakes/codex", "tests/routing/window_fakes/claude"]
+line-length = 120
+target-version = "py314"
+# No lint exclusions: the six dated probe/diagnostic scripts were not imported
+# (see docs/import/modelwrappers_exclusions.md).
+# `ruff check modelrouter/ tests/` is the canonical clean command.
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+# ---- Mypy ----
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_configs = true
+
+# ---- Pytest ----
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+# skills/local-inference/tests is not listed on purpose. tests/routing/test_retirement_baseline.py
+# requires that this run loads nothing from that skill, and collecting its suites imports it.
+# Run them as a separate process.
+testpaths = ["tests"]
+python_files = ["*.py"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  "error::RuntimeWarning",
+  "error::pytest.PytestUnraisableExceptionWarning",
+]
+markers = [
+  "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+]
+
+# ---- Coverage ----
+
+# Used only by tools/coverage_floor.sh (`coverage run -m pytest`, then `coverage report`). The
+# plain `pytest` run does not measure coverage: there is no plugin and nothing in `addopts`.
+# `coverage` is installed beside the extras, like httpx; the `dev` extra is pinned by a test.
+# `fail_under` is the floor for the combined line and branch total of that run. Set it a
+# little under the measured total, and raise it when the total rises.
+[tool.coverage.run]
+source = ["modelrouter"]
+branch = true
+
+[tool.coverage.report]
+precision = 2
+skip_covered = true
+fail_under = 95.50

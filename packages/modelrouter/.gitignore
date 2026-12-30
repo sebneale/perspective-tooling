@@ -1,0 +1,44 @@
+# Python bytecode / cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+.venv/
+env/
+
+# Build artifacts
+build/
+*.egg-info/
+
+# Test / coverage outputs
+.coverage
+htmlcov/
+
+# Logs / scratch
+*.log
+.test.env.local
+
+# IDE / editor state
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# OS / filesystem junk
+.DS_Store
+
+# Large / generated / model/data artifacts
+output/
+checkpoints/
+runs/
+data/
+*.pt
+*.bin
+*.safetensors
+*.pkl
+*.jsonl
+*.csv
+# No committed CSV exports in this repo; the blanket *.csv ignore above stands.
+/data.7z

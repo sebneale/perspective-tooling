@@ -1,0 +1,19 @@
+#!/bin/sh
+# RESEARCH_FIXTURE_ROOT sets the term home and RESEARCH_FIXTURE_PYTHON selects the interpreter.
+# research_lane.sh invokes this file as: anchor_python -B <research_lane.py> <args>.
+set -eu
+[ "$1" = -B ]
+shift
+exec "$RESEARCH_FIXTURE_PYTHON" -P -B - "$@" <<'PY'
+import os
+from pathlib import Path
+import sys
+
+sys.argv = sys.argv[1:]
+sys.path.insert(0, str(Path(sys.argv[0]).parent))
+import research_lane
+
+root = Path(os.environ['RESEARCH_FIXTURE_ROOT'])
+research_lane.home_dir = lambda: root
+sys.exit(research_lane.main(sys.argv[1:]))
+PY

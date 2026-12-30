@@ -1,0 +1,24 @@
+#!/bin/sh
+# RESEARCH_FIXTURE_ROOT sets the term home and RESEARCH_FIXTURE_PYTHON selects the interpreter.
+# RESEARCH_FIXTURE_CELL names the cell configuration file this shim passes to research_lane.main.
+# research_lane.sh invokes this file as: trusted_python -B <research_lane.py> <args>.
+set -eu
+[ "$1" = -B ]
+shift
+exec "$RESEARCH_FIXTURE_PYTHON" -P -B - "$@" <<'PY'
+import json
+import os
+from pathlib import Path
+import sys
+
+sys.argv = sys.argv[1:]
+sys.path.insert(0, str(Path(sys.argv[0]).parent))
+import explicit_run
+import research_lane
+
+root = Path(os.environ['RESEARCH_FIXTURE_ROOT'])
+research_lane.home_dir = lambda: root
+config = json.loads(Path(os.environ['RESEARCH_FIXTURE_CELL']).read_bytes())
+accessor = explicit_run.Accessor(research_lane.versions(),config)
+sys.exit(research_lane.main(sys.argv[1:],accessor))
+PY

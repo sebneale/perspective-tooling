@@ -1,0 +1,58 @@
+schema_version = 1
+
+[tiers.extract-cheap]
+rank = 1
+chain = [
+  { kind = "agent", runner = "claude", model = "claude-haiku-5-5", family = "anthropic", effort = "low", efforts = ["low", "medium"], launch = ["harness", "cli"] },
+  { kind = "call", profile = "localai/gemma", task_class = "json.extract", family = "google" },
+]
+
+[tiers.synthesise-mid]
+rank = 2
+chain = [
+  { kind = "agent", runner = "codex", model = "gpt-6.2-sol", family = "openai", effort = "medium", efforts = ["medium", "high"], service_tier = "priority" },
+  { kind = "agent", runner = "claude", model = "claude-sonnet-5-6", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+  { kind = "call", profile = "localai/gemma", task_class = "docs.draft", family = "google" },
+]
+
+[tiers.implement-agentic]
+rank = 3
+chain = [
+  { kind = "agent", runner = "codex", model = "gpt-6.3-astra", family = "openai", effort = "medium", efforts = ["medium", "high", "xhigh", "max"], service_tier = "priority" },
+  { kind = "agent", runner = "claude", model = "claude-sonnet-5-6", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+]
+
+[tiers.review-frontier]
+rank = 4
+chain = [
+  { kind = "agent", runner = "codex", model = "gpt-6.3-astra", family = "openai", effort = "high", efforts = ["high", "xhigh", "max"], service_tier = "priority" },
+  { kind = "agent", runner = "claude", model = "claude-fable-5-2", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+  { kind = "agent", runner = "claude", model = "claude-opus-5-6", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+]
+
+[tiers.design-frontier]
+rank = 4
+chain = [
+  { kind = "agent", runner = "claude", model = "claude-fable-5-2", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+  { kind = "agent", runner = "codex", model = "gpt-6.3-astra", family = "openai", effort = "high", efforts = ["high", "xhigh", "max"], service_tier = "priority" },
+  { kind = "agent", runner = "claude", model = "claude-opus-5-6", family = "anthropic", effort = "high", efforts = ["high"], launch = ["harness", "cli"] },
+]
+
+[gates.plan-review]
+min_tier = "review-frontier"
+independent = true
+
+[gates.implementation-review]
+min_tier = "review-frontier"
+independent = true
+
+[gates.routine-review]
+min_tier = "synthesise-mid"
+independent = true
+
+[data_classes.synthetic]
+locality = "any"
+
+[cooldown]
+default_s = 1800
+max_s = 21600

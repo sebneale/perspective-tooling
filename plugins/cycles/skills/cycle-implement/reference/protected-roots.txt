@@ -1,0 +1,4 @@
+# No default protected-root policy is supplied by the generic skill.
+# Resolve PROTECTED_ROOTS from the selected hub profile. capture.sh requires
+# that explicit file and a CYCLE_REPO_MAP; missing rows are errors, not passes.
+# Format: repository-id relative-root-or-glob ... ; '-' explicitly means none.

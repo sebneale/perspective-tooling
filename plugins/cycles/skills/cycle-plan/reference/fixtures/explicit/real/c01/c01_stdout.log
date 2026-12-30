@@ -1,0 +1,19 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /home/seb/projects/cycle-skills
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a247f8-446c-72c1-8b2c-6c0dedacf0ca
+--------
+user
+Reply with the single number 49 and nothing else. Do not run any command.
+
+codex
+49
+tokens used
+2,901
+49

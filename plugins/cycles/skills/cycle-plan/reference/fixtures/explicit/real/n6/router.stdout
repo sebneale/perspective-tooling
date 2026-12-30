@@ -1,0 +1,1 @@
+{"schema":1,"schema_version":1,"kind":"run-result","run_id":"3b97bb56ff6c7c39a1a5cc516ffd381f","outcome":"refused","exit_code":2,"child_exit":null,"refusal":"S3","tool":"codex","tool_version":null,"model":"gpt-6.2-astra","effort":"medium","config_sha256":null,"output":null,"receipt":null,"checks":null,"allowance":null}
