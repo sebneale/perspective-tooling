@@ -6,7 +6,7 @@
 Version `0.29.0` uses the Apache License 2.0.
 Its two façades are `LLM` for generation and `Embedder` for embeddings;
 audio transcription and health probing are also offered as module utilities.
-The descriptions below include the Phase 2 capabilities, Phase 3 advisory routing, Phase 4 skill review harness, Phase 5 streaming, performance measurement, comparison and opt-in profile selection, and guarded ai-server wake.
+It can also route a request by kind of job, run command line agents, compare and measure models, and wake a local AI server.
 
 - Hosting models and scheduling GPUs are outside the package's scope.
 - Inference façades do not retain prompts and completions beyond a call;
@@ -365,7 +365,7 @@ CLI run has been made with them. The
 [tier routing contract](docs/dev/2026-11-28_tier_routing_contract.md) is the
 reference for callers.
 
-### Explicit runs (offline-tested; P1–P5 proved)
+### Explicit runs
 
 Use `python -P -m modelrouter run` to execute one caller-selected destination.
 Read the output and receipt digests from its result line. Use `run status` or
@@ -373,24 +373,11 @@ Read the output and receipt digests from its result line. Use `run status` or
 Web-enabled runs require a data class of `public` or `synthetic`, and callers
 must treat their output as untrusted data.
 
-For 0.23.0, only P1 (Codex) and P3 (Claude) exercised `modelrouter run` live,
-both with web off. P2 proved Codex web search in a manual CLI run using the
-exact argv for that cell plus `--json`. P4 and P5 proved Claude search and
-fetch in manual Claude Code 2.1.336 CLI runs with `stream-json`, using
-`claude-haiku-5-5` at low effort. In 0.23.0, Claude admits `search` and
-`search+fetch` only on Claude Code 2.1.336 in read-only throwaway workdirs,
-including tool-block narrowings. From 0.24.0, Claude also
-admits both modes on Claude Code 2.1.339, proved through `modelrouter run`
-(G-PROVE-339). From 0.24.1, it also admits 2.1.340
-(G-PROVE-340). From 0.26.0, it also admits 2.1.351 (G-PROVE-351), and Codex
-admits 0.178.0 with `--web none` or `--web search`. Both versions were proved
-through `modelrouter run`.
-From 0.26.1, Claude Code 2.1.354 is validated for tier runs and for explicit
-web runs after live proof.
-From 0.27.0, Claude Code 2.1.355 is validated for tier runs and for explicit
-web runs after live proof. Its help text is identical to 2.1.354's.
-From 0.28.1, Claude Code 2.1.358 is validated for tier runs and for explicit
-web runs after live proof. Its help text is identical to 2.1.355's.
+Command line versions are admitted after a live test:
+
+- Claude Code 2.1.336, 2.1.339, 2.1.340, 2.1.351, 2.1.354, 2.1.355 and 2.1.358
+  for web search and fetch, in read-only throwaway workdirs.
+- Codex 0.178.0 with `--web none` or `--web search`.
 
 From 0.26.1, modelrouter checks that `codex-code-mode-host` can start before
 an explicit or tier Codex run. Codex needs this program to run tools.
@@ -465,24 +452,24 @@ Containment is best-effort protection against accidental leakage or runaway
 use, not hostile-code prevention or network isolation. See the
 [evals guide](docs/evals/README.md).
 
-The Phase 4 skill review harness provides offline-tested library APIs in
+The skill review harness provides offline-tested library APIs in
 `modelrouter.evals` and `modelrouter.evals.skills`, with no new CLI subcommand.
 [Subprocess tasks](docs/evals/README.md#subprocess-tasks) support profile-free
 runs without model calls. [Skill packages and scenarios](docs/evals/README.md#skill-packages-and-scenarios)
 cover read-only package inventories and scenario declarations.
 [Stored plugin-eval results](docs/evals/README.md#stored-plugin-eval-results)
-accept only the synthetic schema; G-5 remains open for real-schema validation.
+accept only the synthetic schema; the real schema is not validated yet.
 [Before/after reports](docs/evals/README.md#beforeafter-reports) compare stored
-results and package changes in memory; adoption remains the maintainer's.
+results and package changes in memory; the decision stays yours.
 [Bounded plugin-eval launch](docs/evals/README.md#bounded-plugin-eval-launch)
 is a library API tested only with a fake CLI. A real launch requires explicit
-opt-in, a positive cost cap and an explicit retention choice; G-15 live
-preflight remains open. No live run is claimed here.
+opt-in, a positive cost cap and an explicit retention choice. No live run
+has been made.
 The pinned owner suites in [First suites](docs/evals/README.md#first-suites)
 copy a hash-verified bundle only into a caller-supplied scratch directory.
 The harness installs no skill and implies no bundle adoption.
 
-Phase 5 adds [Streaming and runner timing](docs/evals/README.md#streaming-and-runner-timing):
+The package has [Streaming and runner timing](docs/evals/README.md#streaming-and-runner-timing):
 `StreamDelta`, `StreamingLLMBackend`, and `LLM.stream_detailed` /
 `LLM.astream_detailed`, with Anthropic, vLLM, OpenAI Responses and Gemini
 implementations in the library. The runner's profile adapter admits `vllm` and
@@ -505,13 +492,8 @@ profile from stored advice and allow patterns without a target call, raising
 `NoEligibleProfile` when none matches. Use `modelrouter.routing.route` to execute a request.
 [Advisory routing](docs/evals/README.md#advisory-routing) also reports TTFT as
 information only, never a ranking input.
-[Phase 5 evidence limits](docs/evals/README.md#phase-5-evidence-limits) apply:
-no live stream check has run, MAINTAINER-GATE-P5-STREAM-LIVE-CHECK is not passed,
-G-18 served vLLM usage-only delivery remains open, and streaming SDK floors
-are unverified. Synthetic tests supply no empirical TTFT, latency or throughput
-figure. Streaming supplies no remote authority: live Anthropic streams remain
-under MAINTAINER-GATE-P2-ANTHROPIC-LIVE or the named remote-run gate; performance live
-use remains under MAINTAINER-GATE-P5-PERFORMANCE-LIVE.
+Streaming is tested offline only. No live stream check and no live
+performance measurement has been made.
 
 ### Guarded ai-server wake
 

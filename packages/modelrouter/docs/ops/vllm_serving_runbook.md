@@ -1,5 +1,8 @@
 # vLLM serving runbook
 
+> Paths under `tests/`, `evals/`, `docs/audits/` and `docs/import/` belong to the development
+> repository and are not in this copy. `MAINTAINER-GATE` names mark live tests that need approval.
+
 **Date:** 2026-07-24 · **Scope:** operating a `vllm serve` OpenAI-compatible server that the
 modelrouter vLLM backends (generation + embeddings) talk to — stand-up, sizing, and the
 per-upgrade re-validation duty.

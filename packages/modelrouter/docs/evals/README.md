@@ -1,5 +1,8 @@
 # Evaluation runner
 
+> Paths under `tests/`, `evals/`, `docs/audits/` and `docs/import/` belong to the development
+> repository and are not in this copy. `MAINTAINER-GATE` names mark live tests that need approval.
+
 Status on 2026-12-28: dormant. No command, skill or route uses this package in
 production. It is kept because it may later decide which open model is good
 enough for a task. The fixed root `/data/modelrouter-evals`

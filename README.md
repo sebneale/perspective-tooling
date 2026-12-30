@@ -5,6 +5,12 @@ Two tools for working with AI models on software projects:
 - **modelrouter 0.29.0** ([packages/modelrouter](packages/modelrouter/README.md)): a Python package that sends a request to the right model. It works with local servers (vLLM, llama.cpp), the Claude, OpenAI and Gemini APIs, and command-line agents such as Codex and Claude Code. It checks approvals first and records what was used.
 - **cycles 2.10.0** ([plugins/cycles](plugins/cycles)): a Claude Code plugin with skills for writing a spec, planning, building and reviewing a change. A second model, such as Codex, reviews the work of the first.
 
+## Documentation
+
+- [How it works](docs/overview.md): both tools in a few pages, with diagrams
+- [Using the cycles plugin](docs/cycles.md)
+- [Using modelrouter](packages/modelrouter/README.md)
+
 ## Install
 
 modelrouter needs Python 3.14 or later:
@@ -20,7 +26,7 @@ claude plugin marketplace add sebneale/perspective-tooling
 claude plugin install cycles@cycle-skills --scope project
 ```
 
-The cycles need modelrouter, the Codex command-line tool and a profile file in your project. The profile is described in [hub-context.md](plugins/cycles/skills/cycle-plan/reference/hub-context.md).
+The cycles need modelrouter, the Codex command-line tool and a profile file in your project. The [cycles guide](docs/cycles.md) shows how to set them up.
 
 The addresses for local model servers in modelrouter (`192.0.2.10`) are placeholders. Set your own.
 
