@@ -3,7 +3,6 @@ name: cycle-implement
 description: >-
   Execute explicitly commissioned phases of an approved plan on its recorded branch with Opus supervision, isolated implementation and independent review. Close out tasks, issues, risks, further work, existing docs and trackers, and publish or record pending PR delivery with CI evidence; never expand into follow-up work automatically.
 model: claude-opus-5-6
-effort: high
 argument-hint: "<governing plan> [root=<git-root>] [profile=<path>] [branch=<recorded-name>] [phases=...] [supervisor=medium|high|xhigh|max] [codex=medium|high|xhigh|max] [reviewer=high|xhigh|max] [helper=auto|off] [next=<path>] [track=quick|standard|full]"
 when_to_use: User explicitly commissions execution of named phases of an approved plan.
 disable-model-invocation: false
@@ -21,13 +20,13 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Implementation cycle — execution, independent review and close-out
 Before preflight, stop on an unknown track value with exactly `track must be quick, standard or full. Nothing was started.` With no `track=` on a fresh commission, recommend and ask under tracks.md before framing. With frozen `CYCLE_TRACK_MIN`, follow [tracks.md](../cycle-plan/reference/tracks.md) to apply its item acceptance and no-plan hand-off. Otherwise follow the skill's existing procedure unchanged.
 
-Follow [stops.md](../cycle-checkpoint/reference/stops.md) for command output, pickup and text limits. At `BUDGET handoff`, checkpoint at the next safe boundary, publish NEXT with `Stop: offer`, give its one Paste line and continue this turn without notifying. At a genuine stop publish NEXT, call PushNotification (ledger `NOTIFY unavailable` if missing), print Decisions and Paste, then release last. Before framing, refuse medium unless the commissioned track and frozen CYCLE_TRACK_MIN are both quick. See claude-roles.md for the one-line refusal and track-raise hold.
+Follow [stops.md](../cycle-checkpoint/reference/stops.md) for command output, pickup and text limits. At `BUDGET handoff`, checkpoint at the next safe boundary, publish NEXT with `Stop: offer`, give its one Paste line and continue this turn without notifying. At a genuine stop publish NEXT, call PushNotification (ledger `NOTIFY unavailable` if missing), print Decisions and Paste, then release last.
 After compaction: complete `cycle-checkpoint resume` and re-invoke this skill via the Skill tool once for the same set; if already reloaded for this recovery, verify pins and continue.
 
 One Opus supervisor decomposes an approved plan, one pinned implementer creates each serialized change set in an isolated worktree, and a separate Sonnet (documentation) or Opus (everything else) worker reviews each item; Fable reviews no item (D-FIR-1) and makes one bug check per phase that held a specialist item (D-FIR-3). The supervisor admits only directly verified work. A worker report is evidence, never verification. Every terminal outcome includes task, issue, risk, further-work and documentation close-out; documentation is brought current here, not by a later cycle-docs run (D-CSC-5).
@@ -39,7 +38,7 @@ Claim a new set with `checkpoint.sh claim "$S"` without `--next`, even when the 
 ## Workspace binding and resolved pins
 Resolve [hub-context.md](../cycle-plan/reference/hub-context.md) first: the workspace profile supplies repository identity, paths, approval ownership, protected boundaries and local procedures. `root=` selects a hub or standalone repo; `hub=` remains an alias. Editing these instructions does not itself commission an implementation cycle. Shared CLI commands: [codex-invocation.md](../cycle-plan/reference/codex-invocation.md); Claude launch/resume checks: [claude-roles.md](../cycle-plan/reference/claude-roles.md).
 
-- Astra implementation defaults to `codex=medium`; Opus supervision and all review workers default to `high`; the Sonnet documentation worker pins `high`. Resolve explicit `supervisor=`, `codex=` and `reviewer=` overrides in the commission. Higher efforts only when requested; no `ultra` or silent substitution. Sol has the bounded exceptions below. A supervisor override never changes a worker's pin.
+- Astra implementation defaults to `codex=medium`; Opus supervision defaults to `medium`; all review workers default to `high`; the Sonnet documentation worker pins `high`. Resolve explicit `supervisor=`, `codex=` and `reviewer=` overrides in the commission. Higher efforts only when requested; no `ultra` or silent substitution. Sol has the bounded exceptions below. A supervisor override never changes a worker's pin.
 - Except for standard supervisor acceptance in tracks.md, each item receives one independent review of `CHANGE-SET` and `ASSESSMENT` after Opus's direct checks pass; closure rounds follow only while a sustained BLOCKER or MAJOR stays open, up to four rounds per item (D-QT-3, 2026-09-23). Select the reviewer under [worker-routing.md](../cycle-plan/reference/worker-routing.md). No extra Codex cross-review unless the plan requires it. Fable reviews no item unless the approver's commission names it as that item's reviewer (worker-routing.md, D-FIR-1); no Fable confirmation follows a valid item review. The implementer never commits; Opus commits accepted items and applies them to canonical through Step 2.8.
 - Approval defaults to `never`. Containment includes protected read/write policies, isolated worktrees, serialized items, target captures at every boundary, all-repository captures at cycle open/close and persisted-session forensic evidence on suspicion. No bypass sandbox or inferred host repair.
 

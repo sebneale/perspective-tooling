@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from contextlib import suppress
 from dataclasses import dataclass
+from importlib import import_module
 from ipaddress import IPv4Address, IPv6Address, ip_address
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
@@ -69,6 +71,19 @@ def approved(target: Target) -> bool:
         return address == IPv6Address('::1')
     except ValueError:
         return False
+
+
+def load_client(profile: ModelProfile) -> None:
+    """Import the client library now, so that its first import takes no time from a readiness limit.
+
+    A library that cannot be imported is left to the check itself, which reports it.
+    """
+    backend = profile.endpoint.backend
+    with suppress(Exception):
+        if backend == 'vllm':
+            import_module('httpx2')
+        elif backend in ('openai', 'anthropic'):
+            import_module('modelrouter.generation._' + backend)
 
 
 class EndpointConnector:

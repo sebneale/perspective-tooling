@@ -334,7 +334,7 @@ class _Observer:
 
 
 # Parse the whole challenge, including quoted commas and escaped quotes.
-_TOKEN = r"[!#$%&'*+.^_`|~0-9A-Za-z-]+"
+_TOKEN = r"[!#$%&'*+.^_`|~0-9A-Za-z-]+"  # noqa: S105 (a pattern)
 _PARAM = re.compile(rf' *({_TOKEN}) *= *(?:"((?:[^"\\]|\\.)*)"|({_TOKEN})) *')
 
 
@@ -376,7 +376,7 @@ class _Digest:
         def quote(text: str) -> str:
             return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
-        req = urllib.request.Request(url)
+        req = urllib.request.Request(url)  # noqa: S310 (the plug address of the wake file)
         self.count += 1
         nc = f"{self.count:08x}"
         ha1 = digest(f"admin:{self.realm}:{password}")
@@ -833,7 +833,8 @@ class _HTTPObservation:
         url = _service(service)[0] + path
         headers = {"Authorization": f"Bearer {bearer}"} if bearer and urlsplit(url).scheme == "https" else {}
         try:
-            with self.opener.open(urllib.request.Request(url, headers=headers), timeout=self.timeout) as response:
+            request = urllib.request.Request(url, headers=headers)  # noqa: S310 (a fixed service address)
+            with self.opener.open(request, timeout=self.timeout) as response:
                 return int(response.status)
         except urllib.error.HTTPError as exc:
             try:

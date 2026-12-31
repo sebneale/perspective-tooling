@@ -3,16 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import random
 import time
 from collections.abc import Mapping, Sequence
 from typing import Any, ClassVar
 
 from modelrouter.exceptions import (
-    AuthenticationError,
     BackendError,
     BackendNotAvailable,
-    BackendTimeout,
     ConfigurationError,
     ModelWrappersError,
     _NonRetriableBackendError,
@@ -24,25 +23,16 @@ from modelrouter.utils._secrets import (
     scrub_exception_chain,
     validate_api_key,
 )
-from modelrouter.utils._transport import build_http_client, close_http_client
+from modelrouter.utils._transport import OPENAI_API_URL, build_http_client, close_http_client, map_sdk_error
 
 from .base import EmbeddingBackend, FloatVec
 
 OpenAI: Any
 AsyncOpenAI: Any
-APIConnectionError: Any
-APIStatusError: Any
-APITimeoutError: Any
 try:
-    from openai import (
-        APIConnectionError,
-        APIStatusError,
-        APITimeoutError,
-        AsyncOpenAI,
-        OpenAI,
-    )
+    from openai import AsyncOpenAI, OpenAI
 except ImportError:
-    OpenAI = AsyncOpenAI = APIConnectionError = APIStatusError = APITimeoutError = None
+    OpenAI = AsyncOpenAI = None
     HAS_OPENAI = False
 else:
     HAS_OPENAI = True
@@ -51,35 +41,8 @@ logger = module_logger(__name__)
 __all__ = ("OpenAIEmbeddingBackend",)
 
 
-def _is_instance(exc: BaseException, klass: Any) -> bool:
-    return isinstance(klass, type) and isinstance(exc, klass)
-
-
-def _map_sdk_exception(exc: BaseException, *, async_path: bool = False) -> ModelWrappersError:
-    label = "OpenAI async SDK" if async_path else "OpenAI SDK"
-    message = f"{label} request failed: {type(exc).__name__}"
-    if isinstance(exc, TimeoutError):
-        return BackendTimeout(message)
-    if _is_instance(exc, APITimeoutError):
-        return BackendTimeout(message)
-    if _is_instance(exc, APIConnectionError):
-        return BackendNotAvailable(message)
-    status = getattr(exc, "status_code", None)
-    if isinstance(status, int):
-        if status in (401, 403):
-            return AuthenticationError(message, status_code=status)
-        if 300 <= status < 400:
-            return BackendNotAvailable("Redirect refused", status_code=status)
-        if status in (408, 504):
-            return BackendTimeout(message)
-        if status == 429 or 500 <= status <= 599:
-            return BackendError(message)
-        return _NonRetriableBackendError(message)
-    if _is_instance(exc, APIStatusError):
-        return BackendError(message)
-    if any(part in type(exc).__name__ for part in ("Connection", "Network", "Transport", "Resolve", "DNS")):
-        return BackendNotAvailable(message)
-    return BackendError(message)
+def _map_sdk_exception(exc: BaseException, *, api_key: str | None = None) -> ModelWrappersError:
+    return map_sdk_error(exc, api_key=api_key)
 
 
 class OpenAIEmbeddingBackend(EmbeddingBackend):
@@ -89,7 +52,8 @@ class OpenAIEmbeddingBackend(EmbeddingBackend):
         self, *, api_key: str, model: str, base_url: str | None = None,
         timeout_seconds: float | None = 60.0, request_retries: int | None = 1,
         request_retry_backoff: float | None = 0.5, dimensions: int | None = None,
-        verbose: bool = True, proxies: Mapping[str, str] | str | None = None, **unknown_kwargs: Any,
+        verbose: bool = True, proxies: Mapping[str, str] | str | None = None,
+        ca_file: str | os.PathLike[str] | None = None, **unknown_kwargs: Any,
     ) -> None:
         self._sync_clients: list[Any] = []
         self._async_clients: list[tuple[Any, asyncio.AbstractEventLoop | None]] = []
@@ -127,11 +91,13 @@ class OpenAIEmbeddingBackend(EmbeddingBackend):
         self._dimensions = dimensions
         self._verbose = verbose
         self._proxies = proxies
+        self._ca_file = ca_file
         self._client_loop: asyncio.AbstractEventLoop | None = None
         self._client_closed = False
-        self._client_kwargs: dict[str, Any] = {"api_key": key, "max_retries": 0}
-        if base_url:
-            self._client_kwargs["base_url"] = base_url
+        # Without an address the SDK would read OPENAI_BASE_URL.
+        self._client_kwargs: dict[str, Any] = {
+            "api_key": key, "max_retries": 0, "base_url": base_url or OPENAI_API_URL,
+        }
         if timeout is not None:
             self._client_kwargs["timeout"] = timeout
         try:
@@ -152,7 +118,7 @@ class OpenAIEmbeddingBackend(EmbeddingBackend):
             raise mapped from exc
 
     def _new_client(self, *, async_: bool) -> Any:
-        transport = build_http_client(timeout=self.timeout, proxies=self._proxies, async_=async_)
+        transport = build_http_client(timeout=self.timeout, proxies=self._proxies, async_=async_, ca_file=self._ca_file)
         try:
             return (AsyncOpenAI if async_ else OpenAI)(**self._client_kwargs, http_client=transport)
         except Exception:
@@ -275,10 +241,7 @@ class OpenAIEmbeddingBackend(EmbeddingBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_kwargs["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_kwargs["api_key"]) from exc
             except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                 raise
             except BackendError:
@@ -302,10 +265,7 @@ class OpenAIEmbeddingBackend(EmbeddingBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc, async_path=True)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_kwargs["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_kwargs["api_key"]) from exc
             except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                 raise
             except BackendError:

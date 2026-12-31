@@ -3,7 +3,6 @@ name: cycle-plan
 description: >-
   Produce an implementation plan with Opus coordination, Sol assembly, bounded Fable design, independent Codex review and Sol evidence helpers; carry undecided matters on their recommended defaults to one end-of-cycle decision digest. Prepare the cycle branch, review/adjudication record and draft PR under workspace policy; never implement the plan or start cycle-implement.
 model: claude-opus-5-6
-effort: high
 argument-hint: "<what to plan> [spec=<absolute path>] [root=<git-root>] [profile=<path>] [branch=<new-name>] [base=<ref>] [rounds=N] [supervisor=medium|high|xhigh|max] [primary=high|xhigh|max] [codex=high|xhigh|max] [helper=auto|off] [research=off|on] [next=<path>] [track=quick|standard|full]"
 when_to_use: User asks to create or harden an implementation plan.
 disable-model-invocation: false
@@ -20,14 +19,14 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Plan cycle — implementation plan, review and adjudication
 
 Before preflight, stop on an unknown track value with exactly `track must be quick, standard or full. Nothing was started.` With no `track=` on a fresh commission, recommend and ask under tracks.md before framing. With frozen `CYCLE_TRACK_MIN`, follow [tracks.md](reference/tracks.md) to choose the planning procedure at framing. Otherwise follow the skill's existing procedure unchanged.
 
-Follow [stops.md](../cycle-checkpoint/reference/stops.md) for command output, pickup and text limits. At `BUDGET handoff`, checkpoint at the next safe boundary, publish NEXT with `Stop: offer`, give its one Paste line and continue this turn without notifying. At a genuine stop publish NEXT, call PushNotification (ledger `NOTIFY unavailable` if missing), print Decisions and Paste, then release last. Before framing, refuse medium unless the commissioned track and frozen CYCLE_TRACK_MIN are both quick. See claude-roles.md for the one-line refusal and track-raise hold.
+Follow [stops.md](../cycle-checkpoint/reference/stops.md) for command output, pickup and text limits. At `BUDGET handoff`, checkpoint at the next safe boundary, publish NEXT with `Stop: offer`, give its one Paste line and continue this turn without notifying. At a genuine stop publish NEXT, call PushNotification (ledger `NOTIFY unavailable` if missing), print Decisions and Paste, then release last.
 After compaction: complete `cycle-checkpoint resume` and re-invoke this skill via the Skill tool once for the same set; if already reloaded for this recovery, verify pins and continue.
 
 Opus frames, coordinates and delegates settled drafting to the Sol `plan-helper` (Sonnet `plan-worker` fallback); Fable supplies substantive design sections when needed. Astra reviews the complete plan independently. Opus adjudicates with evidence, applies corrections and files the result. Up to five bounded rounds by default (round 1 full, later rounds closure-focused; D-MIX-8); every valid review is filed verbatim. Undecided design matters are carried as provisional decisions on their recommended default and listed at the end in the two-group digest: EXPENSIVE entries for ruling, CHEAP defaults for information (D-MIX-10; D-QT-5 still asks BLOCKER-resolving choices at once). This skill always produces an **implementation plan**. Design and requirements material belongs inside that plan as needed. It never invokes `cycle-implement`, executes a phase or offers approval by implication; implementation requires a separate explicit commission.
@@ -42,7 +41,7 @@ Resolve [reference/hub-context.md](reference/hub-context.md) first. The selected
 
 | Role | Pin and responsibility | Rules |
 |---|---|---|
-| Supervisor | new launches use `claude-opus-5-6`. This release accepts `claude-opus-5-6`, `claude-opus-5-5`; `supervisor=high`; framing, gates, adjudication and commits | [claude-roles.md](reference/claude-roles.md) |
+| Supervisor | new launches use `claude-opus-5-6`. This release accepts `claude-opus-5-6`, `claude-opus-5-5`; `supervisor=medium`; framing, gates, adjudication and commits | [claude-roles.md](reference/claude-roles.md) |
 | Drafting workers | Sol `plan-helper` / `gpt-6.2-sol` `high` for settled drafting (fallback `plan-worker` / `claude-sonnet-5-6`); `plan-drafter` / `claude-fable-5-2` for substantive design; `primary=high` | [worker-routing.md](reference/worker-routing.md), [sol-helper.md](reference/sol-helper.md) |
 | Reviewer | `gpt-6.3-astra`, read-only, non-interactive, `codex=high`; independent complete-plan review | [claude-roles.md](reference/claude-roles.md) |
 | Routine helper | `gpt-6.2-sol` `medium` extraction, evidence and synthesis, read-only; `helper=auto|off` | [sol-helper.md](reference/sol-helper.md) |

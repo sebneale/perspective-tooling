@@ -386,7 +386,7 @@ def fixture_permissions(work_dir: Path) -> Iterator[None]:
                     info = os.stat('fixtures', dir_fd=with_fd, follow_symlinks=False)
                     if not stat.S_ISDIR(info.st_mode) or info.st_uid != restore_uid:
                         return
-                    os.chmod('fixtures', 0o755, dir_fd=with_fd, follow_symlinks=False)
+                    os.chmod('fixtures', 0o755, dir_fd=with_fd, follow_symlinks=False)  # noqa: S103
                 fd = os.open('fixtures', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=with_fd)
             except OSError as error:
                 if error.errno in (errno.ENOENT, errno.ENOTDIR, errno.ELOOP):
@@ -451,6 +451,6 @@ def remove_work_tree(path: Path) -> None:
     except PermissionError:
         # Repair directories only, rooted here and without following links.
         # Retry the whole operation: rmtree callbacks omit os.open's flags.
-        os.chmod(path, 0o755, follow_symlinks=False)
+        os.chmod(path, 0o755, follow_symlinks=False)  # noqa: S103
         _chmod_tree(os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW), 0o755)
         shutil.rmtree(path)

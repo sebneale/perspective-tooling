@@ -63,7 +63,7 @@ cp_field_value() {
     Identity) [[ "$value" == "${CP_SET##*/}" ]] || { cp_invalid 'Identity: set basename mismatch'; return 1; } ;;
     Root) cp_path "$value" && [[ "$value" == /* && ( "$scope" == text || -d "$value" ) ]] || { cp_invalid 'Root: absolute directory required'; return 1; } ;;
     Pins)
-      [[ "$value" =~ ^supervisor=[A-Za-z0-9._-]+/(high|xhigh|max)\ expected_CLAUDE_EFFORT=(high|xhigh|max)$ ]] || {
+      [[ "$value" =~ ^supervisor=[A-Za-z0-9._-]+/(medium|high|xhigh|max)\ expected_CLAUDE_EFFORT=(medium|high|xhigh|max)$ ]] || {
         cp_invalid 'Pins: expected supervisor=model/tier expected_CLAUDE_EFFORT=tier'; return 1;
       }
       [[ "${BASH_REMATCH[1]}" == "${BASH_REMATCH[2]}" ]] || { cp_invalid 'Pins: tier mismatch'; return 1; } ;;

@@ -16,8 +16,8 @@ review to select workers; effort selection alone does not change their roles.
 
 | Role | Registered agent / entry point | Model | Default effort |
 |---|---|---|---|
-| Supervisor of cycle-spec, cycle-plan and cycle-implement, and of `complex`-tier cycle-review | the cycle skill | new launches use `claude-opus-5-6`. This release accepts `claude-opus-5-6`, `claude-opus-5-5` | `high` |
-| Supervisor of `docs-only` and `routine`-tier cycle-review (D-CSC-4, 2026-09-18; session-selected since 1.4.1) | `cycle-review` (`model: inherit`) | recommend `claude-sonnet-5-6` for new launches. This release accepts `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-sonnet-5-5`, `claude-opus-5-5` | `high` |
+| Supervisor of cycle-spec, cycle-plan and cycle-implement, and of `complex`-tier cycle-review | the cycle skill | new launches use `claude-opus-5-6`. This release accepts `claude-opus-5-6`, `claude-opus-5-5` | `medium` |
+| Supervisor of `docs-only` and `routine`-tier cycle-review (D-CSC-4, 2026-09-18; session-selected since 1.4.1) | `cycle-review` (`model: inherit`) | recommend `claude-sonnet-5-6` for new launches. This release accepts `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-sonnet-5-5`, `claude-opus-5-5` | `medium` |
 | Evidence pack for cycle-review when the Sol lane is unavailable | `evidence-collector` | `claude-haiku-5-5` | `medium` |
 | Small supervisor lookups; extraction when Codex is unavailable; Sol `medium` handles batches and synthesis | `source-reader` | `claude-haiku-5-5` | `low` |
 | Claim checks for a cycle-docs sweep | `doc-verifier` | `claude-sonnet-5-6` | `high` |
@@ -30,7 +30,21 @@ review to select workers; effort selection alone does not change their roles.
 
 Codex uses `gpt-6.3-astra` at `high` by default for spec and plan second opinions and
 `medium` for implementation. Claude drafting/design and review workers use `high`.
-Only cycle-plan and cycle-implement accept `supervisor=`. Default supervisor effort is high on every track. Before framing, allow `supervisor=medium` only when the commissioned track and frozen `CYCLE_TRACK_MIN` are both quick. Otherwise refuse medium before framing with one line: `supervisor=medium requires the effective quick track and frozen CYCLE_TRACK_MIN.` Never allow low. Record the resolved effort in `Pins:`. Quick is off in this release, so medium has no effect yet. Higher efforts require an explicit request for the affected role.
+The default supervisor effort is `medium` in cycle-spec, cycle-plan,
+cycle-implement and cycle-review, on every track. cycle-docs and
+cycle-checkpoint have no default: they run at the effort of the session.
+Use `high`, `xhigh` or `max` only when the approver asks for it. In cycle-plan
+and cycle-implement that is `supervisor=`. cycle-spec and cycle-review have no
+such argument: there the approver says it in a message of the session, not on
+the command line, before the set exists or in answer to the effort hold. Copy
+that message verbatim into `commission.md`, or into a numbered addendum once the
+commission is frozen. It counts for this set only, and a new set needs it
+again. Never allow low. Record the resolved effort in `Pins:`, which carries it
+through resume. An existing set keeps the effort in its `Pins:` unless the
+approver changes it in such an addendum; the owning cycle then updates `Pins:`
+and continues. The supervisor's effort never changes a drafting worker's or
+reviewer's effort. Higher efforts require an explicit request for the affected
+role.
 [sol-helper.md](sol-helper.md) adds `gpt-6.2-sol` at `medium` for extraction,
 synthesis and settled documentation, `high`
 for settled spec or plan assembly (`plan-helper`) and eligible routine PR review
@@ -45,7 +59,11 @@ The local lane is a CLI helper under [local-lane.md](local-lane.md), not a Claud
 
 ## Launch and resume
 
-- With medium pinned, if framing finds a higher floor or the track later rises above quick, hold: `set /effort high, then continue`. No hand-off or notification. Once matched, update `Pins:` and continue.
+- If `$CLAUDE_EFFORT` differs from the resolved supervisor effort, hold: `set /effort <effort>, then continue`. No hand-off or notification. A higher track does not change the effort.
+  The four cycle skills set no `effort` of their own. Such a line lasts only
+  for the rest of the turn that invokes the skill, so it would come back at
+  every re-invocation and hold a set that is pinned higher each time. The
+  session's `/effort` stays, so one correction is enough.
 - The supervisor reads the loaded model and `$CLAUDE_EFFORT` at preflight
   and resume. The loaded model is the model ID the harness states in the
   supervisor's own system prompt; a context-window suffix such as `[1m]`
@@ -55,7 +73,7 @@ The local lane is a CLI helper under [local-lane.md](local-lane.md), not a Claud
   turn only, never about the supervisor. Before a tier-gate model hold, print
   `source=supervisor system prompt; observed=<verbatim ID>; base=<ID without
   suffix>; required=<accepted base IDs in order>`. Apply the suffix rule to both generations. An accepted base passes the tier check (D-QT-2,
-  2026-09-23). Skill `model` and `effort` overrides last only for the invoking
+  2026-09-23). A skill's `model` override lasts only for the invoking
   turn. `cycle-review` pins no model (`model: inherit`, 1.4.1): a pinned
   Sonnet override made every `complex` review fail its own Opus gate, since
   re-invoking re-applied the pin, so its supervisor is whatever `/model` the

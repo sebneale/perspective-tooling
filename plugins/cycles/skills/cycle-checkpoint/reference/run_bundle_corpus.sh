@@ -119,6 +119,30 @@ before=$(fingerprint "$M")
 expect 0 'BUNDLE OK 10 files manifest=[0-9a-f]*' 'a second manifest written outside the bundle' check --manifest "$T/outside2.sha256" --write "$M"
 [[ "$before" == "$(fingerprint "$M")" ]] || bad 'writing a manifest outside the bundle changed the tree'; ok
 
+# --- Checker: the default effort of the supervisor (lint) ---
+ROLES=skills/cycle-plan/reference/claude-roles.md
+printf '| Supervisor of plans | the cycle skill | `m` | `medium` |\n| Supervisor of reviews | the cycle skill | `m` | `medium` |\n| Reviewer | `r` | `m` | `high` |\n' > "$T/roles.md"
+copy "$V1" "$T/lint"; cp -- "$T/roles.md" "$T/lint/$ROLES"
+for skill in cycle-spec:none cycle-plan:'`supervisor=medium`' cycle-implement:'Opus supervision defaults to `medium`' cycle-review:'echo "$CLAUDE_EFFORT"'; do
+  mkdir -p "$T/lint/skills/${skill%%:*}"
+  printf -- '---\nname: %s\ndescription: Fixture skill.\n---\n%s\n' "${skill%%:*}" "${skill#*:}" > "$T/lint/skills/${skill%%:*}/SKILL.md"
+done
+# lint_case <hits> <label> <file> <sed expression>: one change to a bundle that is right
+lint_case() {
+  local want="$1" label="$2" file="$3" rc=1; copy "$T/lint" "$M"
+  sed -i "$4" "$M/$file"; rewrite "$M"; [[ "$want" != 0 ]] || rc=0
+  expect "$rc" "BUNDLE OK 13 files manifest=[0-9a-f]* lint=$want" "$label" check --lint "$M"
+}
+lint_case 0 'supervisor default at medium' "$ROLES" ''
+lint_case 1 'a supervisor row at high' "$ROLES" '2s/`medium`/`high`/'
+lint_case 1 'a missing supervisor row' "$ROLES" 2d
+lint_case 1 'a plan skill that names high' skills/cycle-plan/SKILL.md 's/=medium/=high/'
+lint_case 1 'an implementation skill that names high' skills/cycle-implement/SKILL.md 's/`medium`/`high`/'
+lint_case 1 'a review skill without the effort check' skills/cycle-review/SKILL.md 's/.CLAUDE_EFFORT//'
+for skill in cycle-spec cycle-plan cycle-implement cycle-review; do
+  lint_case 1 "$skill with its own effort" "skills/$skill/SKILL.md" '3a effort: medium'
+done
+
 # --- Checker: the plugin's own wiring (plugin.json and hooks.json) ---
 [[ $(cut -c67- "$V1/$LIST") == $'.claude-plugin/plugin.json\nhooks/hooks.json' ]] || bad 'wiring list contents'; ok
 grep -q "  $LIST\$" "$MANIFEST1" || bad 'the manifest does not cover the wiring list'; ok

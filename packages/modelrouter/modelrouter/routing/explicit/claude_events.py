@@ -11,6 +11,10 @@ from ..tier_receipt import Row
 from .events import LINE_LIMIT, _unique_fields
 from .switches import _KNOWN
 
+# Receipt name and the name in the `usage` object of a Claude result record.
+_TOKENS = dict(input='input_tokens', cache_creation='cache_creation_input_tokens',
+               cache_read='cache_read_input_tokens', output='output_tokens')
+
 
 class ClaudeEvents:
     file_prompt = False
@@ -30,6 +34,7 @@ class ClaudeEvents:
         self.size = self.event_count = 0
         self.sealed = self.finished = self.archive_matches = self.overlong = False
         self.answer: bytes | None = None
+        self.tokens: dict[str, int | None] | None = None
 
         self._pending = bytearray()
         self._pending_parsed = self._seal_attempted = False
@@ -125,6 +130,12 @@ class ClaudeEvents:
         denials = row.get('permission_denials')
         if isinstance(denials, list):
             self._denials = len(denials)
+        usage = row.get('usage')
+        if isinstance(usage, dict):
+            # A count that the tool did not report stays None. It is not zero.
+            counts = {name: usage.get(key) for name, key in _TOKENS.items()}
+            self.tokens = {name: count if type(count) is int and count >= 0 else None
+                           for name, count in counts.items()}
         answer = row.get('result')
         if (self._denials is not None and row.get('subtype') == 'success' and row.get('is_error') is False
                 and isinstance(answer, str) and answer):

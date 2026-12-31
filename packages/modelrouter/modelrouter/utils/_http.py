@@ -126,7 +126,8 @@ def post_json(
                 finally:
                     connection._lock.release()
             if pooled is None:
-                with urlopen(Request(url, data=body, headers=headers), timeout=timeout) as response:
+                # noqa reason: the caller of this helper chooses the address.
+                with urlopen(Request(url, data=body, headers=headers), timeout=timeout) as response:  # noqa: S310
                     raw = response.read().decode("utf-8", errors="replace")
                     status = getattr(response, "status", 200)
                     reason = getattr(response, "reason", "")

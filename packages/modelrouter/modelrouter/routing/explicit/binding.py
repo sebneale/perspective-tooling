@@ -58,7 +58,8 @@ def _option(value: object) -> bool:
 def _model_slot(tokens: list[str]) -> bool:
     if sum(token.count('{model}') for token in tokens) != 1:
         return False
-    flags = [i for i, token in enumerate(tokens) if token == '--model' or token.startswith('--model=')]
+    flags = [i for i, token in enumerate(tokens)
+             if token == '--model' or token.startswith('--model=')]  # noqa: S105 (a program argument)
     if len(flags) != 1:
         return False
     index = flags[0]

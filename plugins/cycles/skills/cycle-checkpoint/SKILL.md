@@ -12,7 +12,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/reference/check_bundle.sh *)"
 metadata:
   bundle: cycles
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Cycle checkpoint

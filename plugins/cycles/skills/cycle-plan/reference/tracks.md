@@ -1,6 +1,6 @@
 # Delivery tracks
 
-For supervisor effort use [claude-roles.md](claude-roles.md). Before framing, medium requires both the commissioned track and the frozen minimum to be quick. With medium pinned, a higher floor at framing or a later raise from quick triggers the hold `set /effort high, then continue`. Update Pins after the change.
+For supervisor effort use [claude-roles.md](claude-roles.md). It does not depend on the track.
 
 Before preflight, validate any explicit `track=quick|standard|full`. For any other value stop with exactly `track must be quick, standard or full. Nothing was started.`
 

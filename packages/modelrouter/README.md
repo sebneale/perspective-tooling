@@ -3,7 +3,7 @@
 ## Purpose and boundaries
 
 `modelrouter` is both the distribution name and the Python import name.
-Version `0.29.0` uses the Apache License 2.0.
+Its licence is the [Apache License 2.0](LICENSE).
 Its two façades are `LLM` for generation and `Embedder` for embeddings;
 audio transcription and health probing are also offered as module utilities.
 It can also route a request by kind of job, run command line agents, compare and measure models, and wake a local AI server.
@@ -23,8 +23,8 @@ the backends and features you intend to use. It is installed from this repositor
 | --- | --- |
 | `vllm` | `openai>=3.0.0`, used only as a typed client for an OpenAI-compatible HTTP server; no vllm, torch or CUDA packages. |
 | `openai` | `openai>=3.0.0` for the OpenAI backend. |
-| `anthropic` | `anthropic>=1.13.0` for optional Anthropic generation only. |
-| `gemini` | `google-genai>=1.68` for the Gemini backend. |
+| `anthropic` | `anthropic>=1.16.0` for Anthropic generation and for `modelrouter security-review`. |
+| `gemini` | `google-genai>=3.0.0` for the Gemini backend. |
 | `llama_cpp` | An empty dependency list for the llama.cpp backend. |
 | `schema` | `jsonschema>=4.25` for backend-independent, post-hoc JSON-schema checks in the `*_json` helpers with `validate=True`. |
 | `audio` | PyAV (`av>=16.0.0`) and `soundfile>=0.13.1` for splitting long audio before transcription. |
@@ -47,13 +47,56 @@ threshold and health probing work without the `audio` extra. Installing
 `modelrouter.audio.split_available()` reports whether splitting can run.
 Importing the package root does not require `audio`.
 
-## Upgrading to 0.29.0
+## Upgrading to 0.30.0
 
 Check the points below before you install. Then:
 
-- From 0.28.x, install 0.29.0. No approvals or profiles file changes.
-- From 0.27.x or older, follow [Upgrading to 0.28.0](#upgrading-to-0280). Its
-  step 2 installs 0.29.0.
+- From 0.29.0, install 0.30.0. No approvals or profiles file changes.
+- From 0.28.x, also check the points of
+  [Upgrading to 0.29.0](#upgrading-to-0290) first.
+- From 0.27.x or older, also check the points of
+  [Upgrading to 0.29.0](#upgrading-to-0290) first. Then follow
+  [Upgrading to 0.28.0](#upgrading-to-0280). Its step 2 installs 0.30.0.
+
+1. **Gemini.** The `gemini` extra needs `google-genai` 3.0.0 or later. The
+   Gemini clients ignore proxies, `SSL_CERT_FILE` and `SSL_CERT_DIR` from the
+   environment and refuse redirects. Pass `proxies=` and `ca_file=` instead.
+   They always use the public Gemini API: `GOOGLE_GEMINI_BASE_URL` and the
+   settings for Vertex AI have no effect.
+2. **OpenAI address.** The OpenAI clients no longer read `OPENAI_BASE_URL`. If
+   you use it, pass its value as `base_url=`. Otherwise your requests and your
+   key go to the public OpenAI API.
+3. **Certificates.** With `ca_file=`, no client reads `SSL_CERT_FILE` or
+   `SSL_CERT_DIR` any more. `wait_for_server` ignores them without `ca_file=`
+   too. Put such certificates into the `ca_file=` file. The exceptions on
+   Windows are under [Explicit CA trust](#explicit-ca-trust).
+4. **Error handling.** The text of an OpenAI or Gemini error is general now.
+   Read `status_code` and `server_message` instead of searching the text. A
+   rejected request raises `RequestRejected`, which is still a `BackendError`.
+   For status 401 or 403, Gemini raises `AuthenticationError`, which is still a
+   `ConfigurationError`. A connection that breaks during the answer raises
+   `BackendError`, no longer `BackendNotAvailable`, and is tried again. A stream
+   that has already returned a part of the answer is not tried again.
+5. **Anthropic library.** The `anthropic` extra needs `anthropic` 1.16.0 or
+   later.
+6. **Security review.** The new command `modelrouter security-review` sends
+   nothing until you add a profile, an approval row and a key. Without them it
+   ends with a local report and receipt that say so. See
+   [Security review of one change](#security-review-of-one-change).
+
+To roll back to 0.29.0 or 0.28.x, install it again. No file has to be restored.
+Also undo what you changed in your code and environment for points 1 and 3: a
+client of an older version that does not know `proxies=` or `ca_file=` only logs
+a warning and ignores it, and an `Endpoint` refuses such a `ca_file`. Restore
+your earlier error handling for point 4 too: older versions do not set these
+fields or raise these exceptions for every client.
+To roll back to an older version, follow the end of
+[Upgrading to 0.28.0](#upgrading-to-0280).
+
+## Upgrading to 0.29.0
+
+These points apply when you come from 0.28.x or older. No approvals or profiles
+file changes from 0.28.x.
 
 1. **Tier runs.** `modelrouter tier run` no longer passes your environment to
    the program it starts. An agent program that needs an API key, `CODEX_HOME`
@@ -68,8 +111,8 @@ Check the points below before you install. Then:
    clients, pass `proxies=` instead. `wait_for_server` has no such option and
    needs a direct connection. The OpenAI clients also ignore `SSL_CERT_FILE`
    and `SSL_CERT_DIR`. For text generation, pass `ca_file=` instead. The OpenAI
-   embedding client has no `ca_file`, so it cannot reach a server whose
-   certificate only those variables made trusted.
+   embedding client accepts `ca_file=` from 0.30.0. In 0.29.0 it cannot reach
+   a server whose certificate only those variables made trusted.
 4. **Claude through the Messages API.** For Claude 4.7 and later, replace a
    numeric thinking budget with `ThinkingConfig(effort=...)`. If you set no
    effort, the model's own default applies, which can differ between models.
@@ -95,7 +138,7 @@ back to an older version, follow the end of
    the built-in ai-server origins. Explicit HTTP runs to those destinations
    refuse with `not-approved` and record `origin not covered` in the receipt's
    `approval.detail`.
-2. Install 0.29.0 in a plain virtual environment using the pins above.
+2. Install 0.30.0 in a plain virtual environment using the pins above.
    Check that the cycles launcher uses the upgraded interpreter before
    editing the file.
 3. Copy `~/.config/modelrouter/run-approvals.toml` to a backup beside it.
@@ -423,6 +466,59 @@ rejects explicit temperature and schema. Embed and rank require a vLLM
 embedding profile. See the [explicit run contract](docs/dev/2026-12-03_explicit_run_contract.md#8-explicit-http-admission)
 for required paths, capabilities, limits and receipt fields.
 
+### Security review of one change
+
+On Linux or WSL, install `modelrouter[anthropic]` and use Git 2.34 or later.
+The command calls the Claude API directly. It needs no personal sign-in.
+Both models require 30 days of retention. An unusual key can be sent.
+Check the [exclusions and limits](docs/security_review.md) before sending
+any code. Include every data class in the change and eligible context.
+
+Add this profile to `~/.config/modelrouter/profiles.toml`. Replace the
+placeholder with the absolute path of your private API key file.
+
+```toml
+[[profiles]]
+name = "anthropic/claude-fable-5-2"
+served_name = "claude-fable-5-2"
+modalities = ["text"]
+context_window = 1000000
+thinking = "effort"
+capabilities = {}
+endpoint = { base_url = "https://api.anthropic.com", model = "claude-fable-5-2", backend = "anthropic", key_file = "<path of your key file>", key_origins = ["https://api.anthropic.com"] }
+provenance = { checkpoint = "claude-fable-5-2", server_kind = "anthropic", declared_at = "2026-12-29", source = "declared" }
+eligibility = { served_on_host = false, freeze_status = "not-served", data_classes_allowed = ["synthetic"], agentic_only = true, remote_authorised = true }
+```
+
+The schema requires `synthetic` here. It grants no permission. Explicit
+HTTP admission checks your declared classes plus `unscreened` against one
+approval row for this destination and origin. Record actual approval in
+`~/.config/modelrouter/run-approvals.toml`. Use the approved classes,
+approver and date in place of the examples. Keep one schema header.
+
+```toml
+schema_version = 2
+
+[[approved]]
+destination = "http/anthropic/claude-fable-5-2"
+origins = ["https://api.anthropic.com"]
+data_classes = ["sample", "unscreened"]
+approved_by = "example"
+approved_on = 2026-12-29
+```
+
+For a change containing only the example class and eligible context of
+that same class, review the last commit with
+
+```sh
+modelrouter security-review --base HEAD~1 --data-class sample
+```
+
+The defaults are 60 calls and USD 10. The calculation uses request bytes
+and an output maximum before each send, then API token counts and dated
+package prices. The bill can differ. Read the local report for omissions
+even on `reviewed` (exit 0). Treat `not-reviewed` as incomplete.
+
 ### Offline-tested evals
 
 Use `python -m modelrouter.evals` with `run`, `verify`, `replay`, `rescore`,
@@ -597,7 +693,7 @@ instead of overriding the Endpoint.
 
 | Mapping | Supported routing and failures |
 | --- | --- |
-| `generation_kwargs()` / `embedding_kwargs()` | vLLM/OpenAI receive URL, model, key, timeout and retries. Both vLLM mappings and OpenAI generation accept CA. OpenAI/Gemini require `key_file` or `key_env`. Gemini uses the fixed public Gemini API origin and takes model, key, timeout and retries without a URL. Configured CA for OpenAI embeddings, Gemini or llama.cpp, or a configured key for llama.cpp, raises `ConfigurationError`. |
+| `generation_kwargs()` / `embedding_kwargs()` | vLLM/OpenAI receive URL, model, key, timeout and retries. All of them accept CA. OpenAI/Gemini require `key_file` or `key_env`. Gemini uses the fixed public Gemini API origin and takes model, key, CA, timeout and retries without a URL. A configured CA or key for llama.cpp raises `ConfigurationError`. |
 | llama.cpp generation/embedding | Model becomes local `model_id`; URL is metadata only. Mappings omit key, CA and retries and still need caller-supplied `gen_bin` / `embed_bin`. |
 | Anthropic generation | Requires `key_file` or `key_env` and forwards URL, model, key, CA, timeout and retries. Embedding mapping fails before key reading. There is no Anthropic preset. |
 | `health_kwargs()` / `readiness_kwargs()` / `transcriber_kwargs()` | vLLM/OpenAI only; forward key and CA even for OpenAI. Gemini/llama.cpp/Anthropic fail before key reading. Readiness omits model. |
@@ -804,15 +900,17 @@ The following entry points accept the keyword-only parameter
   it through `LLM(backend="anthropic", ..., ca_file=...)` and uses the shared
   HTTP builder.
 - OpenAI generation through `LLM(backend="openai", ..., ca_file=...)`
-  passes it to `OpenAIBackend.__init__`. The OpenAI embedding mapping
-  still refuses `ca_file`.
+  passes it to `OpenAIBackend.__init__`. From 0.30.0, OpenAI embeddings
+  through `Embedder(backend="openai", ..., ca_file=...)` accept it too.
+- From 0.30.0, Gemini generation and embeddings, through `LLM` and
+  `Embedder` with `backend="gemini"`.
 - `Transcriber.__init__` in `modelrouter.audio`.
 - `probe_health` in `modelrouter.utils.health`.
 - `wait_for_server` in `modelrouter.utils.readiness`.
 - The existing internal HTTP builder.
 
 Other parameters and defaults are unchanged. Omitting `ca_file` or passing
-`None` preserves the prior behaviour. This parameter adds no root or utility
+`None` adds no certificates. This parameter adds no root or utility
 export, exception class, core dependency or installation extra. The root now
 exports forty-four names: the capability increment adds fifteen for
 Endpoint/helpers, profiles/composition/verification and public splitting;
@@ -837,13 +935,17 @@ llm = LLM(
 )
 ```
 
-The certificate file extends system-default trust. A context starts with
-normal stdlib defaults and then loads the file, keeping certificate and
-hostname verification. That context is used by the shared HTTP client and
-every explicit synchronous or asynchronous proxy mount; readiness passes
-it to every urllib `/v1/models` poll and retry. Without a configured CA,
-HTTP calls receive no added `verify` option and urllib calls receive no
-`context` keyword. Explicit proxies, redirect refusal and timeouts on the
+The certificate file extends system-default trust. A context starts with the
+certificates of the system and then loads the file, keeping certificate and
+hostname verification. From 0.30.0 it leaves out `SSL_CERT_FILE` and
+`SSL_CERT_DIR` for every entry point in this section; put such certificates
+into the file. On Windows both variables still count next to `ca_file`. That
+context is used by the shared HTTP client and every explicit synchronous or
+asynchronous proxy mount; readiness passes it to every urllib `/v1/models`
+poll and retry. Without a configured CA, HTTP calls receive no added
+`verify` option. From 0.30.0, `wait_for_server` then trusts the
+certificates of the system only, as the HTTP clients do. On Windows it still
+reads both variables. Explicit proxies, redirect refusal and timeouts on the
 shared HTTP transport remain unchanged.
 
 `ca_file` accepts CA certificates or a non-CA server (leaf) certificate issued by a CA.

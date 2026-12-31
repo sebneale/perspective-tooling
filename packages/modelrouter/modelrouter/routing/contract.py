@@ -254,7 +254,7 @@ def check(tool: str, argv: Sequence[str] | None, helps: Mapping[str, bytes | Non
                 changed[token] = decl.block
         else:
             continue
-        problem = ('[PROMPT]' if token == '-' else token, kind)
+        problem = ('[PROMPT]' if token == '-' else token, kind)  # noqa: S105 (a program argument)
         if problem not in problems:
             problems.append(problem)
     flags, file_digest = _locally_admitted(tool, web, changed, admissions_reader)

@@ -629,10 +629,18 @@ path, including on a later refusal. Both files use exclusive publication.
 | `artifact_roots`, `prompt`, `paths` | Prompt digest and byte count. Paths cover `output`, `log`, `exit_file`, `events`, `run_record`. HTTP leaves child log and exit paths null. |
 | `approvals`, `approval` | Store metadata (`present`, `sha256`, `usable`, `reason`, `source`) and match decision (`checked`, `result`, `detail`). |
 | `data_classes`, `ordinary`, `limits`, `approval.basis`, `launch.transmissions` | HTTP admission and send evidence. See [section 8](#8-explicit-http-admission). |
-| `launch` | `transport`, redacted `argv`, `argv_sha256`, `argv_template`, `pid`, `exit_code`, `signal`, `started_at`, `elapsed_ms`, `call`. CLI launches also include sorted `env_names`. HTTP uses call evidence in place of child metadata. |
+| `launch` | `transport`, redacted `argv`, `argv_sha256`, `argv_template`, `pid`, `exit_code`, `signal`, `started_at`, `elapsed_ms`, `call`. CLI launches also include sorted `env_names`. From 0.30.0, Claude launches also include `tokens`, described below. HTTP uses call evidence in place of child metadata. |
 | `outcome`, `refusal`, `error`, `checks`, `check_line`, `bwrap`, `tool_evidence`, `allowance`, `output` | Refusal records `code` and `stage`. Checks record `id`, `status`, `detail`. Claude reports `self-report-mismatch` with `error.field`. Without web, `tool_evidence.child_bytes` and `tool_evidence.child_sha256` cover the child bytes read, and E1, E2 and V1 do not apply. For Claude web cells, see [0.24.0 events](#0240-claude-web-events). Output carries the artifact reference. |
 | `plugins`, `warnings` | Claude records builtin plugin names from the first record. Explicit CLI runs record warning codes outside `config.fields`. |
 | `events` | Nullable archive verification metadata. See [Claude web events](#0240-claude-web-events) and [Codex web events](#from-0260-codex-web-events). |
+
+**From 0.30.0.** `launch.tokens` of a Claude launch holds the counts from the
+`usage` object of Claude's result record: `input`, `cache_creation`,
+`cache_read` and `output`. A count that Claude did not report, or that is not a
+non-negative integer, is null. `tokens` itself is null when the stream has no
+such object. A missing count never changes the outcome. According to the
+documentation of Claude Code, the counts leave out subagents and other models
+that it calls itself. That has not been checked on a real run.
 
 **From 0.25.0.** After the V5 version probe and before any version decision, explicit Claude
 and Codex runs invoke `<tool> --help` on the resolved executable. Codex also runs `codex exec --help`.

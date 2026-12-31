@@ -179,6 +179,12 @@ printf '%s\n' "${original/@S\/round1a1_exit/@S\/missing\/exit}" > "$S/state.md"
 run_result 1 FAIL 'missing exit parent' "$CP" write "$S"
 printf '%s\n' "${original/expected_CLAUDE_EFFORT=high/expected_CLAUDE_EFFORT=max}" > "$S/state.md"
 run_result 1 'FAIL Pins: tier mismatch' 'inconsistent pin' "$CP" write "$S"
+printf '%s\n' "${original/claude-opus-5\/high expected_CLAUDE_EFFORT=high/claude-opus-5-6\/medium expected_CLAUDE_EFFORT=medium}" > "$S/state.md"
+grep -q '/medium expected_CLAUDE_EFFORT=medium' "$S/state.md" || bad 'medium pin fixture'
+run_result 0 CHECKPOINT 'medium pin' "$CP" write "$S"
+query_result 0 'supervisor=claude-opus-5-6/medium expected_CLAUDE_EFFORT=medium' get "$S" Pins
+printf '%s\n' "${original/claude-opus-5\/high expected_CLAUDE_EFFORT=high/claude-opus-5-6\/low expected_CLAUDE_EFFORT=low}" > "$S/state.md"
+run_result 1 'FAIL Pins: expected supervisor=model/tier' 'low pin' "$CP" write "$S"
 printf '%s\n' "${original/stage=launched/stage=CHECKPOINT}" > "$S/state.md"
 run_result 1 FAIL 'invented stage' "$CP" write "$S"
 printf '%s\n' "${original/Monitors: monitor1=@S\/round1a1_exit:codex/Monitors: none}" > "$S/state.md"

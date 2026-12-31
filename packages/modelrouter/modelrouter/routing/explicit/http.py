@@ -18,7 +18,7 @@ from modelrouter.utils._wake_transport import disable_replay, with_current_conte
 
 from .. import keys, runners, tier_paths, tier_receipt, tier_run
 from .._workers import Expired, Workers
-from ..connector import Connector, EndpointConnector, Target
+from ..connector import Connector, EndpointConnector, Target, load_client
 from ..estimate import estimate_embeddings
 from ..inference_admission import Admission
 from ..origins import parse_origin
@@ -535,6 +535,10 @@ class HTTP:
     @staticmethod
     def _wake(connection: Connector, profile: ModelProfile, target: Target, key: str | None,
               service: str | None, trust: TrustResolver | None, attempt: _Attempt, wake: Row) -> None:
+        def load() -> None:
+            attempt.bound()
+            attempt.run(partial(load_client, profile))
+
         def healthy(*, can_wake: bool = False) -> bool:
             try:
                 timeout = attempt.bound(profile.endpoint.readiness_timeout_seconds)
@@ -554,11 +558,13 @@ class HTTP:
             raise errors.BackendNotAvailable('unhealthy', status_code=status)
 
         if service is None:
+            load()
             healthy()
             return
         start = time.monotonic()
         wake['result'] = 'failed'
         try:
+            load()
             if healthy(can_wake=True):
                 wake['result'] = 'not_needed'
                 return

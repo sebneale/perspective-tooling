@@ -188,7 +188,8 @@ def codex_argv(req: RunRequest) -> list[str]:
             or req.effort not in _EFFORTS):
         raise RunnerRefused('invalid-codex-option')
     plan = _plan('codex', req)
-    workdir = [str(req.workdir) if token == '<dir>' else token for token in plan.workdir_tokens]
+    workdir = [str(req.workdir) if token == '<dir>' else token  # noqa: S105 (a program argument)
+               for token in plan.workdir_tokens]
     return ['codex', '-a', 'never', 'exec', '--strict-config', *workdir, *plan.sandbox_tokens, '-m', req.model,
             '-c', f'model_reasoning_effort="{req.effort}"', *plan.tier_tokens, '-c', 'approval_policy="never"',
             *plan.tool_tokens, '-c', 'mcp_servers={}', '-o', str(req.output), '--color', 'never', '-']

@@ -229,6 +229,17 @@ def main():
             result = subprocess.run(['grep', '-nwE', pattern, str(root / r)], capture_output=True)
             if result.returncode not in (0, 1): raise ValueError('grep failed')
             hits += len(result.stdout.splitlines())
+        # The default effort of the supervisor: both rows of the role table and each skill that names or checks it.
+        # No cycle skill sets its own effort.
+        roles = root / 'skills/cycle-plan/reference/claude-roles.md'
+        if roles.is_file():
+            rows = [l for l in roles.read_text().splitlines() if l.startswith('| Supervisor of ')]
+            hits += int(len(rows) != 2) + sum(not l.endswith('| `medium` |') for l in rows)
+            need = {'cycle-spec': '', 'cycle-plan': '`supervisor=medium`',
+                    'cycle-implement': 'Opus supervision defaults to `medium`', 'cycle-review': '"$CLAUDE_EFFORT"'}
+            for p in skillfiles:
+                if p.parent.name in need:
+                    hits += int('effort' in parsed[p]) + int(need[p.parent.name] not in p.read_text())
         out += f' lint={hits}'
         rc |= int(hits > 0)
     if budget:

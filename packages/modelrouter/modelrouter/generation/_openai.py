@@ -10,10 +10,8 @@ from collections.abc import AsyncIterator, Iterator, Mapping
 from typing import Any, ClassVar
 
 from modelrouter.exceptions import (
-    AuthenticationError,
     BackendError,
     BackendNotAvailable,
-    BackendTimeout,
     ConfigurationError,
     MalformedResponse,
     ModelWrappersError,
@@ -21,7 +19,6 @@ from modelrouter.exceptions import (
     _NonRetriableBackendError,
 )
 from modelrouter.utils._async import bounded_map
-from modelrouter.utils._errors import bounded_excerpt
 from modelrouter.utils._secrets import (
     attach_log_filters,
     module_logger,
@@ -29,7 +26,7 @@ from modelrouter.utils._secrets import (
     scrub_exception_chain,
     validate_api_key,
 )
-from modelrouter.utils._transport import _retry_after_s, build_http_client, close_http_client, map_sdk_error
+from modelrouter.utils._transport import OPENAI_API_URL, build_http_client, close_http_client, map_sdk_error
 from modelrouter.utils.media import Attachment, as_data_url
 
 from ._model_capabilities import OPENAI_REASONING_EFFORTS
@@ -56,48 +53,19 @@ _FACADE_DEFAULT_TOP_P = 0.95
 
 OpenAI: Any
 AsyncOpenAI: Any
-APIConnectionError: Any
-APIStatusError: Any
-APITimeoutError: Any
 APIError: Any
 try:
-    from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncOpenAI, OpenAI
+    from openai import APIError, AsyncOpenAI, OpenAI
 except ImportError:
-    OpenAI = AsyncOpenAI = APIConnectionError = APIStatusError = APITimeoutError = None
+    OpenAI = AsyncOpenAI = None
     APIError = None
     HAS_OPENAI = False
 else:
     HAS_OPENAI = True
 
 
-def _is_instance(exc: BaseException, klass: Any) -> bool:
-    return isinstance(klass, type) and isinstance(exc, klass)
-
-
-def _map_sdk_exception(exc: BaseException, *, async_path: bool = False) -> ModelWrappersError:
-    label = "OpenAI async SDK" if async_path else "OpenAI SDK"
-    message = f"{label} request failed: {type(exc).__name__}: {bounded_excerpt(exc)}"
-    if isinstance(exc, (asyncio.TimeoutError, TimeoutError)) or _is_instance(exc, APITimeoutError):
-        return BackendTimeout(message)
-    if _is_instance(exc, APIConnectionError):
-        return BackendNotAvailable(message)
-    status = getattr(exc, "status_code", None)
-    if isinstance(status, int):
-        if 300 <= status < 400:
-            return BackendNotAvailable("Redirect refused", status_code=status)
-        if status in (401, 403):
-            return AuthenticationError(f"{label} authentication failed: {status}", status_code=status)
-        retry_after = _retry_after_s(exc)
-        if status in (408, 504):
-            return BackendTimeout(message, status_code=status, retry_after_s=retry_after)
-        if status == 429 or 500 <= status <= 599:
-            return BackendError(message, status_code=status, retry_after_s=retry_after)
-        return _NonRetriableBackendError(message, status_code=status, retry_after_s=retry_after)
-    if _is_instance(exc, APIStatusError):
-        return BackendError(message)
-    if any(fragment in type(exc).__name__ for fragment in ("Connection", "Network", "Transport", "Resolve", "DNS")):
-        return BackendNotAvailable(message)
-    return BackendError(message)
+def _map_sdk_exception(exc: BaseException, *, api_key: str | None = None) -> ModelWrappersError:
+    return map_sdk_error(exc, api_key=api_key)
 
 
 def _map_finish_reason(status: Any, incomplete_reason: Any) -> FinishReason:
@@ -224,9 +192,10 @@ class OpenAIBackend(LLMBackend):
         self.retries, self.backoff = retries, backoff
         self._max_concurrency = concurrency
         self._schema = dict(response_schema) if response_schema is not None else None
-        self._client_options: dict[str, Any] = {"api_key": key, "max_retries": 0}
-        if base_url:
-            self._client_options["base_url"] = base_url
+        # Without an address the SDK would read OPENAI_BASE_URL.
+        self._client_options: dict[str, Any] = {
+            "api_key": key, "max_retries": 0, "base_url": base_url or OPENAI_API_URL,
+        }
         if timeout is not None:
             self._client_options["timeout"] = timeout
         try:
@@ -507,10 +476,7 @@ class OpenAIBackend(LLMBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_options["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
             except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                 raise
             except BackendError:
@@ -570,10 +536,7 @@ class OpenAIBackend(LLMBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc, async_path=True)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_options["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
             except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                 raise
             except BackendError:
@@ -610,10 +573,7 @@ class OpenAIBackend(LLMBackend):
                     except ModelWrappersError:
                         raise
                     except Exception as exc:
-                        mapped = _map_sdk_exception(exc)
-                        mapped.__cause__ = exc
-                        scrub_exception_chain(mapped, self._client_options["api_key"])
-                        raise mapped from exc
+                        raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
                 except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                     raise
                 except BackendError:
@@ -651,10 +611,7 @@ class OpenAIBackend(LLMBackend):
                     except ModelWrappersError:
                         raise
                     except Exception as exc:
-                        mapped = _map_sdk_exception(exc, async_path=True)
-                        mapped.__cause__ = exc
-                        scrub_exception_chain(mapped, self._client_options["api_key"])
-                        raise mapped from exc
+                        raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
                 except (ConfigurationError, BackendNotAvailable, _NonRetriableBackendError):
                     raise
                 except BackendError:

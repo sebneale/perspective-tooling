@@ -110,6 +110,7 @@ class Launch(TypedDict):
     started_at: str
     elapsed_ms: int
     call: Row | None
+    tokens: NotRequired[dict[str, int | None] | None]
     transmissions: NotRequired[list[Row]]
 
 

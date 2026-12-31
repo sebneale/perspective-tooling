@@ -235,6 +235,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             from .routing.admit import command as admit
 
             return admit(args[1:])
+        if args[:1] == ['security-review']:
+            from .secreview.command import command
+
+            return command(args[1:])
         if args[:2] == ['check', 'codex']:
             from .routing import checks
 
@@ -274,9 +278,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         import os
 
         # Prevent interpreter shutdown from retrying a buffered pipe write.
-        try:
-            with open(os.devnull, 'wb') as sink:
-                os.dup2(sink.fileno(), sys.stdout.fileno())
-        except (OSError, ValueError):
-            pass
+        for stream in filter(None, (sys.stdout, sys.stderr)):
+            try:
+                with open(os.devnull, 'wb') as sink:
+                    os.dup2(sink.fileno(), stream.fileno())
+            except (OSError, ValueError):
+                pass
         return 141

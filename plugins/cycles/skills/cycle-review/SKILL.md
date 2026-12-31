@@ -3,7 +3,6 @@ name: cycle-review
 description: >-
   Review one named PR against its commissioned purpose at a tier set by its diff (docs-only, routine, complex), run bounded fix rounds for sustained findings, and merge by default once every gate passes. Runs on the session model: Sonnet or Opus for docs-only/routine (Sol evidence, Haiku fallback; Sol review of routine PRs whose items passed Claude review); complex requires Opus and gets Fable review. Never deploys, closes an unmerged PR or spawns follow-on cycles.
 model: inherit
-effort: high
 argument-hint: "<PR URL> [root=<git-root>] [profile=<path>] [action=merge|review] [tier=docs-only|routine|complex] [reviewer=high|xhigh|max] [next=<path>] [track=quick|standard|full]"
 when_to_use: User asks to review or merge a named PR.
 disable-model-invocation: false
@@ -19,7 +18,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Review cycle
@@ -49,8 +48,8 @@ export PLAN_REF="${CLAUDE_SKILL_DIR}/../cycle-plan/reference" REVIEW_REF="${CLAU
 
 1. Resolve the profile, including the `Explicit run` row syntax before set creation, via [hub-context.md](../cycle-plan/reference/hub-context.md)
    and the PR's server, repo, number, state, draft flag, head, base and merge
-   base ([forge.md](../cycle-plan/reference/forge.md)). Already merged → verify
-   and follow §4.3 to file or report the owed receipt naming the merger (a PR merged with no selected receipt in this set — for example a human merge before or outside the cycle, including after a `VERIFIED` human-merge stop — takes the external path; otherwise this set's own receipts select the mode, whoever merged: [forge.md](../cycle-plan/reference/forge.md), [closeout](reference/closeout.md)); closed unmerged → report, never reopen.
+   base ([forge.md](../cycle-plan/reference/forge.md)). Already merged → make
+   step 3's model and effort checks at `docs-only`, then verify and follow §4.3 to file or report the owed receipt naming the merger (a PR merged with no selected receipt in this set — for example a human merge before or outside the cycle, including after a `VERIFIED` human-merge stop — takes the external path; otherwise this set's own receipts select the mode, whoever merged: [forge.md](../cycle-plan/reference/forge.md), [closeout](reference/closeout.md)); closed unmerged → report, never reopen.
    Classify head/base via `pr-read`, `discover`, `protection-read`: [promotion contract](reference/promotion.md), independent of the profile. Either source (including `source=branch-endpoint`) classifies equally; unavailable/absent is `BLOCKED — classification unavailable`, never ordinary by default.
    Record base `user_can_merge` for `<login>`; false under `action=merge` is a human-merge stop (§4.2), not a framing error; the full review still runs.
    Resolve the fixed fix-worktree path (`$CYCLE_SCRATCH_ROOT/review-cycle/wt/<repo-id>`) and freeze it in `$S/hub_context.md`. A profile-given alternative holds at R-1 (client `why=path`).
@@ -76,6 +75,8 @@ export PLAN_REF="${CLAUDE_SKILL_DIR}/../cycle-plan/reference" REVIEW_REF="${CLAU
    `source=supervisor system prompt; observed=<verbatim ID>; base=<ID without suffix>; required=<accepted base IDs in order>` and stop with
    `set /model claude-opus-5-6, then re-invoke` (or `claude-sonnet-5-6` for the
    cheaper tiers when the session is on another model).
+   Then resolve the supervisor effort under claude-roles.md. `echo "$CLAUDE_EFFORT"` must
+   match it before framing goes on; otherwise hold as described there.
 4. `<V> = YYYY-MM-DD_<repo-id>_pr<number>_<head12>`, `$S = $CYCLE_SCRATCH_ROOT/review-cycle/<V>/`.
    An existing set is a resume/collision, never overwritten. Three sets are new by construction (closeout.md "Filing-only run and discharge", "Set identity and re-review"): a filing-only run, `<V1>_filing<k>`; a re-review after a recorded login or profile change at the same date and head, `<V>_r<k>`; and a ruling run after a review MAJOR ask stop at the same date, head, login and profile, `<V>_ruling<k>`. Write `commission.md`
    (verbatim), `pr.json` and `state.md` with the shared `## RESUME` schema. Write narrative in `$S/notes.md` under `## ` headings naming the phase, item or decision ID it concerns, newest last, with only an optional title line before the first heading. Reserve lines starting with `## ` for section headings. Indent quoted headings and blocks, inside a fence too, so no quoted line starts with `## `.

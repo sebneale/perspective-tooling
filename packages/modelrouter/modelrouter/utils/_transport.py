@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import importlib
 import json
 import math
@@ -10,6 +11,7 @@ import os
 import re
 import ssl
 import stat
+import sys
 from collections.abc import Mapping
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -28,6 +30,8 @@ from modelrouter.exceptions import (
 from modelrouter.utils._errors import bounded_excerpt
 from modelrouter.utils._secrets import redact_secret, scrub_exception_chain
 
+OPENAI_API_URL = "https://api.openai.com/v1"
+
 
 def _httpx() -> ModuleType | None:
     try:
@@ -36,8 +40,19 @@ def _httpx() -> ModuleType | None:
         return None
 
 
+def system_context() -> ssl.SSLContext:
+    """Trust the system's certificates, without the places named by SSL_CERT_FILE and SSL_CERT_DIR."""
+    if sys.platform == "win32":
+        return ssl.create_default_context()  # Only this reads the certificate store of Windows.
+    system = ssl.get_default_verify_paths()
+    context = ssl.create_default_context(capath=system.openssl_capath)
+    with contextlib.suppress(OSError):  # Many systems have only the folder.
+        context.load_verify_locations(cafile=system.openssl_cafile)
+    return context
+
+
 def build_ssl_context(ca_file: str | os.PathLike[str] | None) -> ssl.SSLContext | None:
-    """Add a configured certificate file to the standard library's default trust.
+    """Add a configured certificate file to the system's default trust, without SSL_CERT_FILE and SSL_CERT_DIR.
 
     The file may hold CA certificates or a server certificate. Partial-chain verification in the
     standard-library default context adds a non-CA certificate as an extra trust anchor for itself only;
@@ -59,7 +74,7 @@ def build_ssl_context(ca_file: str | os.PathLike[str] | None) -> ssl.SSLContext 
     try:
         if not stat.S_ISREG(os.stat(path).st_mode):
             raise ConfigurationError(f"ca_file must be a regular file: {path}")
-        context = ssl.create_default_context()
+        context = system_context()
         context.load_verify_locations(cafile=path)
         # Examine the file independently: a CRL alone loads successfully, and
         # an already trusted certificate need not increase the default store.
@@ -194,6 +209,8 @@ def _classify_sdk_error(exc: BaseException, *, api_key: str | None) -> ModelWrap
     name = type(exc).__name__
     httpx = _httpx()
     status = getattr(exc, "status_code", None)
+    if status is None:
+        status = getattr(exc, "code", None)  # The Google SDK keeps the HTTP status there.
     code: int | None = None
     server_message: str | None = None
     category: type[BackendError] | type[BackendNotAvailable] | type[AuthenticationError] = BackendError
@@ -229,6 +246,9 @@ def _classify_sdk_error(exc: BaseException, *, api_key: str | None) -> ModelWrap
             category = BackendNotAvailable
     elif any(word in name for word in ("Connection", "Network", "Transport", "Resolve", "DNS")):
         category = BackendNotAvailable
+    body = getattr(exc, "body", None)
+    if code is None and category is BackendError and isinstance(body, Mapping) and isinstance(body.get("message"), str):
+        server_message = bounded_excerpt(redact_secret(body["message"], api_key))  # An error event inside a stream.
     error = category(message, status_code=code, server_message=server_message)
     if isinstance(error, BackendError):
         error.retry_after_s = _retry_after_s(exc)

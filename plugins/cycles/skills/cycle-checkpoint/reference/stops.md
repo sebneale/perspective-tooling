@@ -85,6 +85,5 @@ Decisions has its own limit above. Print every line from `explicit_run.sh admiss
 - Reviewed plan with an unruled EXPENSIVE entry: finish independent work, checkpoint, publish decision with its question in Decisions, notify, print Decisions and Paste, release and end.
 - Tool missing at a gate: ledger NOTIFY unavailable and finish the stop.
 - Two pickup decisions: claim, restore only if moved, keep newer RESUME if the snapshot is stale, verify RESUME, write, require CURRENT, ask both together, record both answers and hash.
-- Standard with supervisor=medium: refuse before framing. Medium requires quick.
-- Quick raised with medium pinned: hold for “set /effort high, then continue”.
-  Update Pins and continue without hand-off or notification.
+- Session effort differs from the pinned supervisor effort: hold for “set /effort <effort>, then continue”.
+  Continue without hand-off or notification.

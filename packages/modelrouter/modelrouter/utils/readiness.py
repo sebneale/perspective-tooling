@@ -13,7 +13,7 @@ from typing import IO, TYPE_CHECKING, Any
 
 from modelrouter.exceptions import AuthenticationError, BackendError, BackendNotAvailable, ConfigurationError
 from modelrouter.utils._secrets import validate_api_key
-from modelrouter.utils._transport import build_ssl_context
+from modelrouter.utils._transport import build_ssl_context, system_context
 
 if TYPE_CHECKING:
     from modelrouter.generation import LLM
@@ -65,7 +65,8 @@ def _try_endpoint(
     try:
         request: str | urllib_request.Request = url
         if api_key is not None:
-            request = urllib_request.Request(url, headers={"Authorization": f"Bearer {api_key}"})
+            headers = {"Authorization": f"Bearer {api_key}"}
+            request = urllib_request.Request(url, headers=headers)  # noqa: S310 (wait_for_server checks the scheme)
         with _open(request, timeout=request_timeout, context=context) as opened:
             return _model_names(json.loads(opened.read()))
     except urllib_error.HTTPError as exc:
@@ -95,6 +96,8 @@ def wait_for_server(
         raise ConfigurationError("base_url must use an http:// or https:// scheme")
     key = validate_api_key(api_key)
     context = build_ssl_context(ca_file)
+    if context is None and root.startswith("https://"):
+        context = system_context()  # urllib would take trust from SSL_CERT_FILE and SSL_CERT_DIR.
     root = root.rstrip("/").removesuffix("/v1")
     deadline = time.monotonic() + timeout
     remaining = timeout

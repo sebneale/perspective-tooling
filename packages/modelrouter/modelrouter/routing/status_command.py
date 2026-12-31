@@ -5,7 +5,8 @@ import math
 import signal
 import sys
 import threading
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from functools import partial
 from time import monotonic
 from typing import Any, Never
 
@@ -13,11 +14,10 @@ from modelrouter import profiles
 from modelrouter.endpoint import _LOCALAI
 from modelrouter.exceptions import ConfigurationError
 from modelrouter.utils._transport import build_ssl_context
-from modelrouter.utils.health import HealthReport
 
 from . import approvals, data_classes, keys
 from ._ids import secret_shaped
-from .connector import EndpointConnector, Target
+from .connector import EndpointConnector, load_client
 from .gate import decide
 from .inference_admission import missing_api_key
 from .trust import build_resolver
@@ -33,9 +33,8 @@ class _Expired(BaseException):
     """Escape SDK and transport exception handlers without starting another request."""
 
 
-def _probe(connection: EndpointConnector, profile: profiles.ModelProfile, target: Target,
-           key: str | None, timeout: float) -> HealthReport:
-    # Socket timeouts alone do not bound a multi-request health/models check.
+def _limited[T](operation: Callable[[], T], timeout: float) -> T:
+    # Socket timeouts alone bound neither an import nor a multi-request health/models check.
     def expired(*_: object) -> Never:
         raise _Expired
 
@@ -46,7 +45,7 @@ def _probe(connection: EndpointConnector, profile: profiles.ModelProfile, target
     try:
         if timer:
             signal.setitimer(signal.ITIMER_REAL, min(timeout, threading.TIMEOUT_MAX))
-        return connection.probe(profile, target, key=key, timeout=timeout)
+        return operation()
     finally:
         if timer:
             signal.setitimer(signal.ITIMER_REAL, 0)
@@ -98,11 +97,15 @@ def _check(destinations: Sequence[str], classes: Sequence[str], timeout: float,
             if monotonic() >= deadline:
                 raise TimeoutError
             key = connection.read_key(profile, target)
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            _limited(partial(load_client, profile), remaining)
             started = monotonic()
             budget = min(deadline - started, profile.endpoint.readiness_timeout_seconds)
             if budget <= 0:
                 raise TimeoutError
-            report = _probe(connection, profile, target, key, budget)
+            report = _limited(partial(connection.probe, profile, target, key=key, timeout=budget), budget)
             if monotonic() - started >= budget:
                 raise TimeoutError
             row.update(healthy=report.healthy, error=report.error)

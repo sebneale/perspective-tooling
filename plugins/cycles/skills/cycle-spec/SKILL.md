@@ -3,7 +3,6 @@ name: cycle-spec
 description: >-
   Turn a commissioned narrative into a traceable behavioural specification. Assemble observable clauses, review them independently against the narrative, and deliver the spec and its review record on a draft PR.
 model: claude-opus-5-6
-effort: high
 argument-hint: "<narrative path> [root=] [profile=] [depth=light|full] [sources=<path>,…] [name=<feature>] [next=<path>]"
 when_to_use: User asks for a reviewed specification from a requirements narrative.
 disable-model-invocation: false
@@ -21,7 +20,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.10.0"
+  version: "2.11.0"
 ---
 
 # Spec cycle

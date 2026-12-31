@@ -1,5 +1,7 @@
 # Changes
 
-## 0.29.0
+## 0.30.0
 
-This repository holds released versions only. Earlier change notes are not published.
+What changed for you is in [Upgrading to 0.30.0](README.md#upgrading-to-0300).
+
+This repository holds released versions only. Older change notes are not published.

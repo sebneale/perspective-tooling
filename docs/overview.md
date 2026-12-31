@@ -17,7 +17,7 @@ The router chooses a model only when you give it a kind of job. In the other two
 flowchart TD
     A["You name the model<br/>modelrouter run"] --> S
     B["You name the kind of job<br/>modelrouter tier run"] --> P["Router picks from a list:<br/>the first model that is installed,<br/>allowed and not at its limit"]
-    P --> S{"Safety checks<br/>Is this kind of data approved for this destination?<br/>Is the tool version known, are the limits kept?"}
+    P --> S{"Safety checks<br/>Is this kind of data approved for this destination?<br/>Does the tool still work as expected, are the limits kept?"}
     S -- no --> X["Refused, nothing is sent"]
     S -- yes --> C["Codex command line<br/>GPT-6.3 Astra, GPT-6.2 Sol"]
     S -- yes --> D["Claude command line<br/>Fable, Opus, Sonnet, Haiku"]
@@ -34,21 +34,25 @@ When you name a kind of job, the router tries these models in order:
 
 | Kind of job | First choice | Then |
 | --- | --- | --- |
-| Extract facts | Claude Haiku | Gemma on your own server |
+| Extract facts | Claude Haiku | Gemma |
 | Summarise or draft | GPT Sol | Claude Sonnet, then Gemma |
 | Build | GPT Astra | Claude Sonnet |
 | Review | GPT Astra | Claude Fable, then Opus |
 | Design | Claude Fable | GPT Astra, then Opus |
 
-A model at its usage limit is rested, and the router moves on only if the job doesn't change files. For an independent review, it skips models from the same company as the author.
+Gemma runs on your own server. The router uses it only when you allow it for that job (`--local`) and the job is plain text (`--shape text`).
+
+When a model reaches its usage limit, the router rests it, and later jobs skip it. The job that reached the limit moves on to the next model only if it doesn't change files.
+
+For an independent review, it skips models from the same company as the author.
 
 ## How the cycles choose a model
 
-In the cycles, each role has a fixed model, so the same kind of work always goes to the same one. The boxes with a thick border are the independent checks.
+In the cycles, each role has a set model, so the same kind of work goes to the same one. The boxes with a thick border are the independent checks.
 
 ```mermaid
 flowchart TD
-    S["Supervisor: Claude Opus<br/>plans the steps, runs the tests, judges every finding"]
+    S["Supervisor: Claude Opus, or Sonnet for simple reviews<br/>plans the steps, runs the tests, judges every finding"]
     S --> P1
     S --> B1
     S --> R1
@@ -59,11 +63,13 @@ flowchart TD
         B1["Build one part<br/>code: Astra, documents: Sol"] --> B2["Check that part<br/>code: Opus, documents: Sonnet"] --> B3["Check the whole phase<br/>if it had a risky part: Fable"]
     end
     subgraph Review["Review the pull request"]
-        R1["Collect the facts<br/>Sol"] --> R2["Check the change<br/>documents: Sol or Sonnet, routine code: Sol or Opus,<br/>complex or risky: Fable"] --> R3["Fix what was found<br/>code: Astra, documents: Sol<br/>then it is checked again"]
+        R1["Collect the facts<br/>Sol"] --> R2["Check the change<br/>routine code: Sol or Opus,<br/>complex or risky: Fable,<br/>only documents: see below"] --> R3["Fix what was found<br/>code: Astra, documents: Sol<br/>then it is checked again"]
     end
     classDef check stroke-width:4px
     class P2,B2,B3,R2 check
 ```
+
+A pull request that changes only documents is checked by the supervisor. If you set up tracks in your profile, Sol or Sonnet reviews it as well.
 
 Work counts as risky when a mistake would be serious or hard to undo, for example in security, data handling or shared interfaces.
 
@@ -72,7 +78,7 @@ Work counts as risky when a mistake would be serious or hard to undo, for exampl
 | What's missing | modelrouter | Cycles |
 | --- | --- | --- |
 | **Your own AI server** | Uses Claude or GPT for the jobs above. Local search and speech-to-text have no backup. | Work as normal. The server is only an optional helper. |
-| **Codex** | Uses the Claude models for the jobs above, but can't give Claude's own work an independent review. | Don't start. They need a model from a second company to check Claude's work. |
+| **Codex** | Uses the Claude models for the jobs above, but can't give Claude's own work an independent review. | Don't start, except the documentation check (`cycle-docs`). They need a model from a second company to check Claude's work. |
 
 Expect lower quality from a backup. If you name the model yourself, the router doesn't switch to another one.
 

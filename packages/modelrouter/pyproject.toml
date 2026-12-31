@@ -50,12 +50,12 @@ vllm = [
 ]
 llama_cpp = []
 gemini = [
-  "google-genai>=1.68",
+  "google-genai>=3.0.0",
 ]
 openai = [
   "openai>=3.0.0",
 ]
-anthropic = ["anthropic>=1.13.0"]
+anthropic = ["anthropic>=1.16.0"]
 # PyAV and soundfile are needed only for splitting long audio before
 # transcription. Transcription below the split threshold, health probing
 # and `import modelrouter` work without this extra.
@@ -88,9 +88,9 @@ dev = [
   # Backend SDKs so `mypy modelrouter` can resolve the optional-import shims
   # in the Gemini, OpenAI, Anthropic and vLLM backends and in transcription. Without these
   # a fresh `pip install -e .[dev]` cannot reproduce the zero-error mypy gate.
-  "google-genai>=1.68",
+  "google-genai>=3.0.0",
   "openai>=3.0.0",
-  "anthropic>=1.13.0",
+  "anthropic>=1.16.0",
   # jsonschema (the `schema` extra) has inline hints but no py.typed marker;
   # the typeshed stubs make the lazy import in generation/base.py resolve
   # under the same zero-error mypy gate.
@@ -136,7 +136,13 @@ target-version = "py314"
 # `ruff check modelrouter/ tests/` is the canonical clean command.
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "S"]
+# These security rules flag correct code in many places here: narrowing asserts, best-effort cleanup,
+# retry delays, and programs started without a shell. The others have a noqa with a reason where needed.
+ignore = ["S101", "S110", "S311", "S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
 
 # ---- Mypy ----
 

@@ -2,14 +2,15 @@
 
 Two tools for working with AI models on software projects:
 
-- **modelrouter 0.29.0** ([packages/modelrouter](packages/modelrouter/README.md)): a Python package that sends a request to the right model. It works with local servers (vLLM, llama.cpp), the Claude, OpenAI and Gemini APIs, and command-line agents such as Codex and Claude Code. It checks approvals first and records what was used.
-- **cycles 2.10.0** ([plugins/cycles](plugins/cycles)): a Claude Code plugin with skills for writing a spec, planning, building and reviewing a change. A second model, such as Codex, reviews the work of the first.
+- **modelrouter 0.30.0** ([packages/modelrouter](packages/modelrouter/README.md)): a Python package that sends a request to the right model. It works with local servers (vLLM, llama.cpp), the Claude, OpenAI and Gemini APIs, and command-line agents such as Codex and Claude Code. It checks approvals first and records what was used. The command `modelrouter security-review` checks one committed change for security problems with the Claude API.
+- **cycles 2.11.0** ([plugins/cycles](plugins/cycles)): a Claude Code plugin with skills for writing a spec, planning, building and reviewing a change. A second model, such as Codex, reviews the work of the first.
 
 ## Documentation
 
 - [How it works](docs/overview.md): both tools in a few pages, with diagrams
 - [Using the cycles plugin](docs/cycles.md)
 - [Using modelrouter](packages/modelrouter/README.md)
+- [Security review of one change](packages/modelrouter/docs/security_review.md)
 
 ## Install
 

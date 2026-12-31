@@ -374,6 +374,7 @@ def _cli_submit(name: str, req: switches.ExplicitRequest, adapter: runners.Adapt
             if events.verdict != 'clean' or not events.archive_matches:
                 output = None
             if isinstance(events, ClaudeEvents):
+                launch['tokens'] = events.tokens
                 body['warnings'] = ['events-incomplete'] if events.events_incomplete else []
             if (child.pid is not None and version_after is not None
                     and not (req.allowance_min and child.outcome == 'interrupted')):

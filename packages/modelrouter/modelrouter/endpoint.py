@@ -146,8 +146,8 @@ class Endpoint:
             raise ConfigurationError(f"key file empty: {self.key_file.name}")
         return validated
 
-    def _backend_kwargs(self, *, generation: bool) -> dict[str, Any]:
-        accepts_ca = self.backend in ("vllm", "anthropic") or (generation and self.backend == "openai")
+    def _backend_kwargs(self) -> dict[str, Any]:
+        accepts_ca = self.backend != "llama_cpp"
         if not accepts_ca and self.ca_file is not None:
             raise ConfigurationError(f"ca_file is not accepted by backend '{self.backend}'")
         if self.backend == "llama_cpp":
@@ -168,13 +168,13 @@ class Endpoint:
 
     def generation_kwargs(self) -> dict[str, Any]:
         """Project generation keywords, reading the key now without caching it."""
-        return self._backend_kwargs(generation=True)
+        return self._backend_kwargs()
 
     def embedding_kwargs(self) -> dict[str, Any]:
         """Project embedding keywords, reading the key now without caching it."""
         if self.backend == "anthropic":
             raise ConfigurationError("embedding_kwargs(): backend 'anthropic' has no compatible server endpoint")
-        return self._backend_kwargs(generation=False)
+        return self._backend_kwargs()
 
     def _direct_kwargs(self, method: str) -> dict[str, Any]:
         if self.backend not in ("vllm", "openai"):

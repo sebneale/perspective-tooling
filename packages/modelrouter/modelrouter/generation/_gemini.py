@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import random
 import time
 import weakref
@@ -13,7 +14,6 @@ from typing import Any, ClassVar, cast
 from modelrouter.exceptions import (
     BackendError,
     BackendNotAvailable,
-    BackendTimeout,
     ConfigurationError,
     MalformedResponse,
     ModelWrappersError,
@@ -21,7 +21,7 @@ from modelrouter.exceptions import (
     _NonRetriableBackendError,
 )
 from modelrouter.utils._async import bounded_map
-from modelrouter.utils._errors import bounded_excerpt
+from modelrouter.utils._gemini_client import GeminiClient, build_gemini_client
 from modelrouter.utils._secrets import (
     attach_log_filters,
     module_logger,
@@ -29,6 +29,7 @@ from modelrouter.utils._secrets import (
     scrub_exception_chain,
     validate_api_key,
 )
+from modelrouter.utils._transport import map_sdk_error
 from modelrouter.utils.images import _decode_or_raise, sniff_media_type
 from modelrouter.utils.media import Attachment
 
@@ -63,12 +64,6 @@ except ImportError:
 else:
     HAS_GOOGLE_GENAI = True
 
-httpx: Any
-try:
-    import httpx
-except ImportError:
-    httpx = None
-
 _FINISH_REASON_MAP: dict[str, FinishReason] = {
     "STOP": "stop",
     "MAX_TOKENS": "length",
@@ -80,28 +75,8 @@ _FINISH_REASON_MAP: dict[str, FinishReason] = {
 }
 
 
-def _map_sdk_exception(exc: BaseException, *, async_path: bool = False) -> ModelWrappersError:
-    label = "Gemini async SDK" if async_path else "Gemini SDK"
-    message = f"{label}: {type(exc).__name__}: {bounded_excerpt(exc)}"
-    if isinstance(exc, (asyncio.TimeoutError, TimeoutError)):
-        return BackendTimeout(message)
-    if httpx is not None:
-        if isinstance(exc, httpx.TimeoutException):
-            return BackendTimeout(message)
-        if isinstance(exc, httpx.TransportError):
-            return BackendNotAvailable(message)
-    code = getattr(exc, "code", None)
-    if isinstance(code, int):
-        if code in (401, 403):
-            return ConfigurationError(message)
-        if code in (408, 504):
-            return BackendTimeout(message)
-        if code == 429 or 500 <= code <= 599:
-            return BackendError(message)
-        return _NonRetriableBackendError(message)
-    if any(fragment in type(exc).__name__ for fragment in ("Connection", "Network", "Transport", "Resolve", "DNS")):
-        return BackendNotAvailable(message)
-    return BackendError(message)
+def _map_sdk_exception(exc: BaseException, *, api_key: str | None = None) -> ModelWrappersError:
+    return map_sdk_error(exc, api_key=api_key)
 
 
 def _map_finish_reason(fr_name: str | None) -> FinishReason:
@@ -236,10 +211,11 @@ class GeminiBackend(LLMBackend):
         thinking_include_thoughts: bool | None = None, thinking_budget: int | None = None,
         thinking_level: str | None = None, response_mime_type: str | None = None,
         response_schema: dict[str, Any] | None = None, safety_settings: list[dict[str, Any]] | None = None,
-        max_concurrency: int = 16, **unknown_kwargs: Any,
+        max_concurrency: int = 16, proxies: Mapping[str, str] | str | None = None,
+        ca_file: str | os.PathLike[str] | None = None, **unknown_kwargs: Any,
     ) -> None:
-        self._sync_clients: list[Any] = []
-        self._async_clients: list[tuple[Any, asyncio.AbstractEventLoop | None]] = []
+        self._sync_clients: list[GeminiClient] = []
+        self._async_clients: list[tuple[GeminiClient, asyncio.AbstractEventLoop | None]] = []
         if not HAS_GOOGLE_GENAI:
             raise ConfigurationError("Install modelrouter[gemini] to use Gemini")
         if unknown_kwargs:
@@ -269,20 +245,9 @@ class GeminiBackend(LLMBackend):
         self.model, self.timeout = model, timeout
         self.retries, self.backoff = retries, backoff
         self._max_concurrency = concurrency
-        options: dict[str, Any] = {}
-        if version:
-            options["api_version"] = version
-        if timeout is not None:
-            options["timeout"] = int(timeout * 1000)
-        self._client_options = {
-            "api_key": key,
-            "http_options": types.HttpOptions(**options) if options else None,
+        self._client_options: dict[str, Any] = {
+            "api_key": key, "api_version": version, "timeout": timeout, "proxies": proxies, "ca_file": ca_file,
         }
-        self.client = self._construct_client()
-        if not any(client is self.client for client in self._sync_clients):
-            self._sync_clients.append(self.client)
-        if not any(client is self.client for client, _ in self._async_clients):
-            self._async_clients.append((self.client, None))
         self._client_loop: asyncio.AbstractEventLoop | None = None
         self._closed = False
         self._semaphores: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = (
@@ -305,17 +270,22 @@ class GeminiBackend(LLMBackend):
         self._schema = deepcopy(response_schema)
         self._safety = deepcopy(safety_settings)
         self._mime = response_mime_type
+        self.client = self._construct_client()  # Last: nothing after it can fail and leave the clients open.
 
     def _construct_client(self) -> Any:
         try:
-            client = genai.Client(**self._client_options)
+            built = build_gemini_client(genai, types, **self._client_options)
             attach_log_filters()
-            return client
+        except ConfigurationError:
+            raise
         except Exception as exc:
             mapped = ConfigurationError(f"Failed to initialise Gemini client: {type(exc).__name__}")
             mapped.__cause__ = exc
             scrub_exception_chain(mapped, self._client_options["api_key"])
             raise mapped from exc
+        self._sync_clients.append(built)
+        self._async_clients.append((built, None))
+        return built.sdk
 
     def _thinking(self, thinking_config: ThinkingConfig | None, thinking: bool | None) -> Any:
         if thinking_config is None and thinking is None:
@@ -439,13 +409,9 @@ class GeminiBackend(LLMBackend):
         loop = asyncio.get_running_loop()
         if self._client_loop is not None and self._client_loop is not loop:
             self.client = self._construct_client()
-            if not any(client is self.client for client in self._sync_clients):
-                self._sync_clients.append(self.client)
-            if not any(client is self.client for client, _ in self._async_clients):
-                self._async_clients.append((self.client, None))
         self._client_loop = loop
         self._async_clients = [
-            (client, loop if client is self.client else owner)
+            (client, loop if client.sdk is self.client else owner)
             for client, owner in self._async_clients
         ]
         for previous in list(self._semaphores):
@@ -467,7 +433,7 @@ class GeminiBackend(LLMBackend):
             if owner is not None and owner is not loop and not owner.is_closed():
                 continue
             try:
-                await client.aio.aclose()
+                await client.aclose()
             except Exception:
                 logger.debug("client cleanup failed")
             else:
@@ -539,10 +505,7 @@ class GeminiBackend(LLMBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_options["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
             except OutputTruncatedError as exc:
                 if exc.usage is not None:
                     yield StreamDelta("usage", sequence, usage=exc.usage)
@@ -602,10 +565,7 @@ class GeminiBackend(LLMBackend):
                 except ModelWrappersError:
                     raise
                 except Exception as exc:
-                    mapped = _map_sdk_exception(exc, async_path=True)
-                    mapped.__cause__ = exc
-                    scrub_exception_chain(mapped, self._client_options["api_key"])
-                    raise mapped from exc
+                    raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
             except OutputTruncatedError as exc:
                 if exc.usage is not None:
                     yield StreamDelta("usage", sequence, usage=exc.usage)
@@ -648,10 +608,7 @@ class GeminiBackend(LLMBackend):
                     except ModelWrappersError:
                         raise
                     except Exception as exc:
-                        mapped = _map_sdk_exception(exc)
-                        mapped.__cause__ = exc
-                        scrub_exception_chain(mapped, self._client_options["api_key"])
-                        raise mapped from exc
+                        raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
                 except ModelWrappersError as exc:
                     delay = self._delay(exc, attempt)
                     if delay is None:
@@ -690,10 +647,7 @@ class GeminiBackend(LLMBackend):
                     except ModelWrappersError:
                         raise
                     except Exception as exc:
-                        mapped = _map_sdk_exception(exc, async_path=True)
-                        mapped.__cause__ = exc
-                        scrub_exception_chain(mapped, self._client_options["api_key"])
-                        raise mapped from exc
+                        raise _map_sdk_exception(exc, api_key=self._client_options["api_key"]) from exc
                 except ModelWrappersError as exc:
                     delay = self._delay(exc, attempt)
                     if delay is None:
