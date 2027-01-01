@@ -1,445 +1,445 @@
 {
   "c01": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.stdout": {
         "fixture": "c01/router.stdout",
-        "sha256": "c9699d3414eb4a741f12ea9f85714782d69eb0cfe8eed8887693c705ff851496"
+        "sha256": "be724c5dbc5f0a93951c1e0d25a48ec4dcda715b1ad0f3fc957516b4ff753c82"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.exit": {
         "fixture": "c01/router.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C01/router.argv": {
         "fixture": "c01/router.argv",
-        "sha256": "e5952a1b6d27680e1d42a6679f00f7e686ee2e4df6bdc4bcc0ea5a06ced248f5"
+        "sha256": "9e67f8380970bbb1373a67ffdbd0bd787ae941aff388c493d572f1d29727491a"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_receipt.json": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_receipt.json": {
         "fixture": "c01/c01_receipt.json",
-        "sha256": "4544bb73a04a1c0ec1a0f084c665caa5471cb8015aeeb91c691700c0cd40c220"
+        "sha256": "e3ad951ec0b7c08ccabd9caa9d47ad88647c92f38bb2958830ca8c3e73790699"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_receipt.json.run": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_receipt.json.run": {
         "fixture": "c01/c01_receipt.json.run",
         "sha256": "3a38b6f4d432b6d58d5d3358bb3c66e85b51bf74931a8791c3c7eed3fdec02e1"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_report.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_report.md": {
         "fixture": "c01/c01_report.md",
         "sha256": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_exit": {
         "fixture": "c01/c01_exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_stdout.log": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c01_stdout.log": {
         "fixture": "c01/c01_stdout.log",
-        "sha256": "cd34c122dcccd3ec9c90ea6153cbb070efaea683bb08e6ec2e0c9e0787957266"
+        "sha256": "67771c994c176ad4c4a08398ffeed6cb8c7dd6068b2372c47f32e8da0a0d4a22"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "c04": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.stdout": {
         "fixture": "c04/router.stdout",
-        "sha256": "831b0f08f63d474b8a9eed413a8c78b883a038e3b16ada240151ff8a11b46c9c"
+        "sha256": "d3e02106dc2515b9b365053bdb1c6a13417db642677fcd99d7c9bf4584be70ad"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.exit": {
         "fixture": "c04/router.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/C04/router.argv": {
         "fixture": "c04/router.argv",
-        "sha256": "fc331fb8f72874f5527e2a84aea9f7631248788abd30a167f917510d708145fb"
+        "sha256": "00925a69d54266e083fa09666c8dd871270a905baadf597131d536f5432886d3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_receipt.json": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_receipt.json": {
         "fixture": "c04/c04_receipt.json",
-        "sha256": "9dfe417c9c9787d5cf099231418e6087927e016f8079bcc444a448fec61b838a"
+        "sha256": "8945296d03a3796f48b5ae80cdd1f44acfc473355d437ba0c717ace99ef44d58"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_receipt.json.run": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_receipt.json.run": {
         "fixture": "c04/c04_receipt.json.run",
         "sha256": "5a868d5e90b504ea880be05133690c126a7c4cef7ce305d0a942508a188335c0"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_report.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_report.md": {
         "fixture": "c04/c04_report.md",
         "sha256": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_exit": {
         "fixture": "c04/c04_exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_stdout.log": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/c04_stdout.log": {
         "fixture": "c04/c04_stdout.log",
-        "sha256": "102ab6bb96261ddde8000a3910cd106b8971f566a69070ee51ada48fbad073de"
+        "sha256": "3c781419fe18525ca7d808b6a477ef4edfc575cc5d14d23b37d8475867e6df3c"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "k1": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.stdout": {
         "fixture": "k1/router.stdout",
-        "sha256": "a4e7685f38f07f645ab28250c92882500190f12d645931e921f4e85cc2f32eff"
+        "sha256": "3a275801ead8a003ff05c40cd2bb072e7d8804c13e357cf0cdfb556e56dcd272"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.exit": {
         "fixture": "k1/router.exit",
         "sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/K1/router.argv": {
         "fixture": "k1/router.argv",
-        "sha256": "11289a5fc812832ed6b0854e992813cf350817d9dafcd209241b2f5e02c84365"
+        "sha256": "70db068fcf5f5dc08d8d07499d3c8ca1893ccf84fddb9a71156854b9742a0507"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_receipt.json": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_receipt.json": {
         "fixture": "k1/k1_receipt.json",
-        "sha256": "9fc286d16a4b3b7cec4a32d2ebb7c4d399188809be54c45641f2023a25788949"
+        "sha256": "60818d4731374ec048a1118500541bfe7f44a9241acee0ff4de77e84d98d81ab"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_receipt.json.run": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_receipt.json.run": {
         "fixture": "k1/k1_receipt.json.run",
         "sha256": "937e01770468b1862f0155bde9e343ace1f06a935efe68e0e654d1b7148a1604"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_report.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_report.md": {
         "fixture": "k1/k1_report.md",
         "sha256": "0e17daca5f3e175f448bacace3bc0da47d0655a74c8dd0dc497a3afbdad95f1f"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_exit": {
         "fixture": "k1/k1_exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_stdout.log": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/k1_stdout.log": {
         "fixture": "k1/k1_stdout.log",
-        "sha256": "60877917dfd9bd446cc747f2068cad1851bf15d401b4f205a255cfeab3912d6d"
+        "sha256": "c1e475070a7b22bc47912d2b7f72fc9899c29152fb1c95c26ac2e0598f5d1d87"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n1": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.stdout": {
         "fixture": "n1/router.stdout",
         "sha256": "e19d03d786d848975f414e3fab03cb1aa6e3dc949ab9788c2f08e881103f6793"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.exit": {
         "fixture": "n1/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N1/router.argv": {
         "fixture": "n1/router.argv",
-        "sha256": "09dcb2b4a0955fe90a0fa4652cec98a82c86aafee51c54a76c04bd6bb29a970d"
+        "sha256": "7606c214eb60dc72645d5ddad8a848505cddb0576d777a0edbde4bbd4866c34c"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n2": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.stdout": {
         "fixture": "n2/router.stdout",
         "sha256": "59f7bfea505fe065301170f8983e7b225a4d4bb2effd6dc183a3f040fa95d98a"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.exit": {
         "fixture": "n2/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N2/router.argv": {
         "fixture": "n2/router.argv",
-        "sha256": "70f1dfdf84ff1ea70d473e4853dfb05abc687eafa3afb582bd4712ab03d30db8"
+        "sha256": "bf668596e178ceaa18fd3670df3cc90a59c175df00930b34fc0e8bd557c2cbe9"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/n2_receipt.json": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/n2_receipt.json": {
         "fixture": "n2/n2_receipt.json",
         "sha256": "d079ef048a6b039beb357e9d4f498f0d1b2550e983a3bb90155b07b41a1c2e23"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/n2_receipt.json.run": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/run/n2_receipt.json.run": {
         "fixture": "n2/n2_receipt.json.run",
         "sha256": "8b2a2f44c71c006f0b24f0bdd48f0e734d759a8996e0c5bbf8c60c2cee183246"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n3": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.stdout": {
         "fixture": "n3/router.stdout",
         "sha256": "1e4a1900399d958c9d0ec6e8d6d5a0cb19bcb45058fe3f43e857c85a6e3741f1"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.exit": {
         "fixture": "n3/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N3/router.argv": {
         "fixture": "n3/router.argv",
-        "sha256": "f0067e1ae05f1468a8fde0dfe3147bfb09170be15bdd2ede50812834135560a0"
+        "sha256": "16e03aaf327e5fa9e72346c836423db274d09f63fd38844827277c4dd49a3fb7"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n4": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.stdout": {
         "fixture": "n4/router.stdout",
         "sha256": "02d932b89a64643dd96911ff7ec8d3ec1d2844227e03e7bd10c3124c97e59823"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.exit": {
         "fixture": "n4/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N4/router.argv": {
         "fixture": "n4/router.argv",
-        "sha256": "efc2449e5601f3b4d5a0e112297adef0c4ee771eeb3b5d0cc59308c7b6aacce4"
+        "sha256": "c36e2a8d3d47177d89c0fd9ee67b1ec0be15acefcedce8f6a86fbef86071cb48"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n5": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.stdout": {
         "fixture": "n5/router.stdout",
         "sha256": "7749bfa9ec3a9f4439f0426dd39a9eb12c17877a56d15cf78b6250d402f99cb9"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.exit": {
         "fixture": "n5/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N5/router.argv": {
         "fixture": "n5/router.argv",
-        "sha256": "9f998d7f755cba983070c6ff8dbc5f0549e309c1e7c8e60448aa40671988fcb1"
+        "sha256": "7bbc39a194f50fc950afb86e1c4ffe07e7fcb3a6b510156c00afa7e51417afbc"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "n6": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
-    "workdir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/n6/state",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "workdir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/workdir",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/n6/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.stdout": {
         "fixture": "n6/router.stdout",
         "sha256": "50a8e54c03417534444e928e24140a6f36cae6680bd8aac3f98455ed0f103e90"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.exit": {
         "fixture": "n6/router.exit",
         "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/N6/router.argv": {
         "fixture": "n6/router.argv",
-        "sha256": "b95d340f8583fc2666632812bb8e27cc9dca8413f427ecf4b8d056eb50507bbd"
+        "sha256": "af8722a292723477c92cd79483f92b56e21df990c541bc9ce1098f4d6aa90f25"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "o1": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.stdout": {
         "fixture": "o1/router.stdout",
         "sha256": "10fdf57ea2f826f06b8ee96dec0003c6771f3e34654f967754ba7785d710b908"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.exit": {
         "fixture": "o1/router.exit",
         "sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O1/router.argv": {
         "fixture": "o1/router.argv",
-        "sha256": "8bc66447ff2f981ce942b6f85420a71d0523ebccec7764cafb81a05e10365bdb"
+        "sha256": "11ee904ed7dfafae084fcb3a8c969ed9188c50980f8aeb3f305ed2fe53ec8f26"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "o2": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.stdout": {
         "fixture": "o2/router.stdout",
         "sha256": "3f6c3de23ec318952ff27ca1a1eb169d825314e3c0a8078e8254036dd8515ae6"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.exit": {
         "fixture": "o2/router.exit",
         "sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O2/router.argv": {
         "fixture": "o2/router.argv",
-        "sha256": "2ce40f379febf7de0f08f44b8c24b636fd170b633db8d63aa9a18c83a7e3e974"
+        "sha256": "14e0041e67559025385d22b921800358f974acd0d616de9a91edd419df99128d"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "o3": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.stdout": {
         "fixture": "o3/router.stdout",
-        "sha256": "3ab8026ee642aa816eb320fe1e46016f1cbde638bb16b397dd223fd68f82ee37"
+        "sha256": "aa352f4c05082a367aa13a90019b771887f726e67b83497d8281baae982069e0"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.exit": {
         "fixture": "o3/router.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O3/router.argv": {
         "fixture": "o3/router.argv",
-        "sha256": "0af818809577ea854e5df6fac0b714d4e94fd717e898d666c18af421e3b2f580"
+        "sha256": "473e3ba74bb30e0baeb3b24489f257ddb4ec73c4fcccf983c39c3a71eefbc376"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "o4": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.stdout": {
         "fixture": "o4/router.stdout",
-        "sha256": "3ab8026ee642aa816eb320fe1e46016f1cbde638bb16b397dd223fd68f82ee37"
+        "sha256": "aa352f4c05082a367aa13a90019b771887f726e67b83497d8281baae982069e0"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.exit": {
         "fixture": "o4/router.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O4/router.argv": {
         "fixture": "o4/router.argv",
-        "sha256": "6d255afa43dbe528a2eb68218fcbbd6e3f288d9b68c1e677de16661af21be525"
+        "sha256": "5185dbb550d0361e9436bfc8134e71d431297492b4ad6cc535ac2c6d56115c78"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }
     }
   },
   "o5": {
-    "artifact_root": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
+    "artifact_root": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts",
     "workdir": null,
-    "state_dir": "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
+    "state_dir": "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/state",
     "files": {
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.stdout": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.stdout": {
         "fixture": "o5/router.stdout",
-        "sha256": "3ab8026ee642aa816eb320fe1e46016f1cbde638bb16b397dd223fd68f82ee37"
+        "sha256": "aa352f4c05082a367aa13a90019b771887f726e67b83497d8281baae982069e0"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.exit": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.exit": {
         "fixture": "o5/router.exit",
         "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.argv": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/artifacts/rows/O5/router.argv": {
         "fixture": "o5/router.argv",
-        "sha256": "ce43211b19a58d576b29389d63af26ae64d3d6c9821d051b64c8039880b00b12"
+        "sha256": "a6d613cf992f8f88137598866dd3c04c7eec2cf0b33efe301a68762595558990"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/inputs/prompt49.md": {
         "fixture": "prompt49.md",
         "sha256": "9149746ceec364812de72f27290d530015735cf45099ec21b91b469e0d485dc8"
       },
-      "/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
+      "/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_b/explicit/run-approvals.toml": {
         "fixture": "run-approvals_throwaway_0.23.0.toml",
         "sha256": "5f047427cd94c18682559685384cf0c9e72441fcfcf80775c3e669cf4a7512cf"
       }

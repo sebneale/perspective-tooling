@@ -339,7 +339,7 @@ run_result 0 CHECKPOINT 'live phase2b normalisation' "$CP" write "$S"
 status_result 0 CURRENT 'live current RESUME'
 hook "$INJECT" "$compact" 0 inject
 # fixture data derived from a live hub set (2026-09), identifiers anonymised; not a binding
-for retained in b2vtxf6b4 bm82e4oug 2853388 2853501 a3d3527 6b612c1 3e134e2 83a249e phase2b-pending FF-ONLY 'E0+H1d Seb'; do
+for retained in b2vtxf6b4 bm82e4oug 2853388 2853501 a3d3527 6b612c1 3e134e2 83a249e phase2b-pending FF-ONLY 'E0+H1d Ada'; do
   [[ "$out" == *"$retained"* ]] || bad "live inline content missing: $retained"
 done
 [[ "$out" == *'Next: E3 read-out: selection.candidates+other_development_readout'* ]] || bad 'live next action lost'
@@ -356,7 +356,7 @@ make_next() {
   # fixture data derived from a live hub set (2026-09), identifiers anonymised; not a binding
   cat > "$S/NEXT.md" <<EOF
 # Next session — plan-cycle fixture
-Status: OPEN — unconverged after 2 rounds (cycle-plan); outstanding: F-1; revision 3, awaiting Seb
+Status: OPEN — unconverged after 2 rounds (cycle-plan); outstanding: F-1; revision 3, awaiting Ada
 Stop: decision
 Root: $T/root
 Set: $S
@@ -372,7 +372,7 @@ Blocks: Review of F-1.
 /cycle-checkpoint resume set=$S
 /cycle-plan revise fixture root=$T/root rounds=2 supervisor=high primary=high codex=high helper=off next=$S/NEXT.md
 ## Next
-Resume at the existing cap only with Seb's addendum; a fresh commission keeps rounds=2.
+Resume at the existing cap only with Ada's addendum; a fresh commission keeps rounds=2.
 ## Preconditions
 R-1 must pass again; canonical $T/root clean at its containing record commit.
 Required worktree $T/wt at 83a249e; reconcile any unapplied commit first.
@@ -650,11 +650,11 @@ sed -i 's/^Cycle: plan-cycle$/Cycle: implementation-cycle/; s/^Identity: fixture
 run_result 0 CHECKPOINT 'implementation NEXT checkpoint' "$CP" write "$S"
 latest=${out##* }; latest_hash=$(sha256sum < "$S/$latest"); latest_hash=${latest_hash%% *}
 make_next
-sed -i 's/^Stop: decision/Stop: gate/; s/^### D-fixture-1/### SEB-GATE/' "$S/NEXT.md"
+sed -i 's/^Stop: decision/Stop: gate/; s/^### D-fixture-1/### ADA-GATE/' "$S/NEXT.md"
 sed -i '1c # Next session — implementation-cycle implementation-fixture' "$S/NEXT.md"
 sed -i 's|^supervisor=.*|supervisor=claude-opus-5/high primary=gpt-6.3-astra/medium reviewer=claude-opus-5/high helper=off|' "$S/NEXT.md"
 # fixture data derived from a live hub set (2026-09), identifiers anonymised; not a binding
-sed -i 's/^Status:.*/Status: OPEN — reviewed | execution: stopped at SEB-GATE (implementation-fixture)/; \|^/cycle-plan |d' "$S/NEXT.md"
+sed -i 's/^Status:.*/Status: OPEN — reviewed | execution: stopped at ADA-GATE (implementation-fixture)/; \|^/cycle-plan |d' "$S/NEXT.md"
 sed -i "s|^R-1 must.*|$T/root main 0123456789012345678901234567890123456789 as of 2026-09-18T00:00:00Z|; s|^Required worktree.*|$T/wt detached@012345678901 0123456789012345678901234567890123456789 as of 2026-09-18T00:00:00Z|" "$S/NEXT.md"
 sed -i "s|^Original arguments:.*|Original arguments: $S/commission.md phases=2b root=$T/root supervisor=high codex=medium reviewer=high helper=off|" "$S/NEXT.md"
 run_result 0 NEXT 'NEXT implementation-owned stopped set' "$CP" next "$S" "$T/root/.claude/cycle/next/implementation-fixture.md"

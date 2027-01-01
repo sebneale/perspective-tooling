@@ -3,7 +3,7 @@
 The supervisor captured the 1.15.2 files on 2026-12-04 at 11:13 UTC in attempt
 `capture2` (`$A`). The working directory was `$A`, with fresh `home`, `state` and
 `artifacts` directories. The interpreter at
-`/home/seb/.claude/skills/local-inference/.venv/bin/python` is a symlink to
+`/home/dev/.claude/skills/local-inference/.venv/bin/python` is a symlink to
 `/usr/bin/python3.14` (Python 3.14.4). Each invocation used `-P -B -m modelrouter`.
 
 The literal version line in `version_0.22.2.txt` is `0.22.2` followed by one LF.
@@ -12,12 +12,20 @@ The version gate parsed it with `"$CYCLE_PYTHON"`, set to `/usr/bin/python3.14`
 The production parser at `tier_route.py:243-245` strips whitespace and matches
 `(modelrouter )?X.Y.Z`, yielding `0.22.2`. DEV-1 (P4) requires no parser change.
 
+2026-12-31, cycles 2.11.1: in the paths of this document, the user name of the
+capture host is replaced by the made-up name `dev`, and in a comment of a quoted
+script the approver's name by `Ada`. The captured files hold neither name and
+are unchanged. These digests therefore belong to the original paths and bytes,
+and do not match a path or command as printed here: every
+`store.state_dir_sha256`, in the captures and below, and the digests of the
+`router.argv` files, transcripts and scripts that are not shipped.
+
 ## Capture commands and isolation
 
 For the clean environment below, the supervisor set the shell variable:
 
 ```bash
-MR_CAPTURE_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/seb/.local/bin:/home/seb/.local/bin
+MR_CAPTURE_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/dev/.local/bin:/home/dev/.local/bin
 ```
 
 `env -i` left `MODELROUTER_TIER_POLICY` absent, so the packaged policy applied.
@@ -26,8 +34,8 @@ bwrap mounts and namespaces as `capture_router`:
 
 ```bash
 bwrap --ro-bind / / \
-  --tmpfs /home/seb/.config/ai-keys --tmpfs /home/seb/.codex \
-  --tmpfs /home/seb/.claude/projects --tmpfs /home/seb/projects --tmpfs /mnt/nas \
+  --tmpfs /home/dev/.config/ai-keys --tmpfs /home/dev/.codex \
+  --tmpfs /home/dev/.claude/projects --tmpfs /home/dev/projects --tmpfs /mnt/nas \
   --bind "$A" "$A" --dev /dev --proc /proc --unshare-net --unshare-pid -- \
   /bin/sh -c '<checks>' >"$A/isolation.stdout" 2>"$A/isolation.stderr"
 echo $? >"$A/isolation.exit"
@@ -35,14 +43,14 @@ echo $? >"$A/isolation.exit"
 
 The checks tested that `/proc/<supervisor pid>` was absent, printed `/proc/1/comm`
 and the process count, and ran `ls -A` on each of the five tmpfs roots. They then ran
-`find /home/seb/projects -path "$A" -prune -o -type f -print | wc -l`, tested that the
+`find /home/dev/projects -path "$A" -prune -o -type f -print | wc -l`, tested that the
 sentinel path was absent and tested that `$A` was present.
 
 The supervisor PID was absent from the private `/proc`, and PID 1 was `bwrap`.
-`/home/seb/.config/ai-keys`, `/home/seb/.codex`, `/home/seb/.claude/projects`
-and `/mnt/nas` each had zero entries. The `/home/seb/projects` tmpfs had exactly
+`/home/dev/.config/ai-keys`, `/home/dev/.codex`, `/home/dev/.claude/projects`
+and `/mnt/nas` each had zero entries. The `/home/dev/projects` tmpfs had exactly
 one entry, `cycle-skills-scratch`, leading to the bind-mounted attempt directory.
-With `$A` pruned, `find` counted zero files elsewhere under `/home/seb/projects`.
+With `$A` pruned, `find` counted zero files elsewhere under `/home/dev/projects`.
 The sentinel file written outside `$A` was invisible, the attempt directory was
 visible, and the check exited 0.
 The isolation covered only the paths listed above. It did not cover the
@@ -50,7 +58,7 @@ modelrouter approvals file, which the router resolves through the passwd home
 directory (see the disclosure below).
 
 ```bash
-MR_CAPTURE_PY=/home/seb/.claude/skills/local-inference/.venv/bin/python
+MR_CAPTURE_PY=/home/dev/.claude/skills/local-inference/.venv/bin/python
 MR_CAPTURE_NAS=()
 if [ -e /mnt/nas ]; then
   MR_CAPTURE_NAS=(--tmpfs /mnt/nas)
@@ -58,8 +66,8 @@ fi
 
 capture_router() {
   bwrap --ro-bind / / \
-    --tmpfs /home/seb/.config/ai-keys --tmpfs /home/seb/.codex \
-    --tmpfs /home/seb/.claude/projects --tmpfs /home/seb/projects \
+    --tmpfs /home/dev/.config/ai-keys --tmpfs /home/dev/.codex \
+    --tmpfs /home/dev/.claude/projects --tmpfs /home/dev/projects \
     "${MR_CAPTURE_NAS[@]}" --bind "$A" "$A" --dev /dev --proc /proc \
     --unshare-net --unshare-pid -- \
     env -i PATH="$MR_CAPTURE_PATH" HOME="$A/home" \
@@ -84,7 +92,7 @@ if [ "$(cat "$A/version.exit")" = 0 ] && [ "$MR_VER" = 0.22.2 ]; then
     >"$A/explain_receipt.stdout" 2>"$A/explain_receipt.stderr"
   echo $? >"$A/explain_receipt.exit"
 else
-  # Neither explain runs. Freeze the version run and stop for Seb.
+  # Neither explain runs. Freeze the version run and stop for Ada.
   echo "version gate refused: exit=$(cat "$A/version.exit") parsed=$MR_VER" >"$A/STOP"
 fi
 ```
@@ -154,7 +162,7 @@ and receipt without hand editing.
 
 ## Replay observation (D-MR22-P6, provisional)
 
-`/home/seb/.local/bin/codex` resolves under the masked `/home/seb/.codex/` tree.
+`/home/dev/.local/bin/codex` resolves under the masked `/home/dev/.codex/` tree.
 The on-disk receipt lists `codex/gpt-6-luna` in `skips` with reason
 `"availability: not installed"`. Its shadow records `agrees` as `false`,
 `differs` as `["runner","model"]` and `would_select.destination` as
@@ -197,7 +205,8 @@ the approvals digest from the `summary` report. Neither digest is a
 credential. The fixtures are test data, and replay reads no approvals file.
 
 As plan item 1A requires, the commands above record the capture host's
-directory paths, which contain neither credentials nor file content.
+directory paths, apart from the replaced user name. They contain neither
+credentials nor file content.
 
 The embedded receipt in `refusal_extract_0.22.2.json` carries
 `store.state_dir_sha256`, the digest of the isolated capture's state-directory
@@ -233,15 +242,15 @@ of the 1.15.3 implementation set. Its `HEAD` records source commit
 
 The pre-check ran under the same mounts, private network and PID namespaces,
 and clean environment as the refusal. It exited 0. PID 1 was `bwrap` and
-the supervisor PID was absent. The tmpfs roots for `/home/seb/.config/ai-keys`,
-`/home/seb/.codex`, `/home/seb/.claude/projects` and `/mnt/nas` were empty.
-Under `/home/seb/projects`, the sole entry was `cycle-skills-scratch`, leading
+the supervisor PID was absent. The tmpfs roots for `/home/dev/.config/ai-keys`,
+`/home/dev/.codex`, `/home/dev/.claude/projects` and `/mnt/nas` were empty.
+Under `/home/dev/projects`, the sole entry was `cycle-skills-scratch`, leading
 to the visible attempt directory. Pruning that directory left zero non-directory
 entries. The sibling sentinel was invisible and the router's interpreter could
 not resolve `codex`.
 
 For D-C153-1 the pre-check independently tested directory identity with
-`test "$A/mrconf" -ef /home/seb/.config/modelrouter`, where `$A` is the attempt
+`test "$A/mrconf" -ef /home/dev/.config/modelrouter`, where `$A` is the attempt
 directory below. The read-only bind hid the approver's approvals. The listing in
 `isolation.stdout` contained exactly one approvals file, the throwaway
 `remote-approvals.toml`. Its in-sandbox SHA-256 was
@@ -264,23 +273,23 @@ invocation from `commands.trace` follows, with shell line breaks for readability
 
 ```bash
 bwrap --ro-bind / / \
-  --tmpfs /home/seb/.config/ai-keys --tmpfs /home/seb/.codex \
-  --tmpfs /home/seb/.claude/projects --tmpfs /home/seb/projects --tmpfs /mnt/nas \
-  --bind /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 \
-    /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 \
-  --ro-bind /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/mrconf /home/seb/.config/modelrouter \
+  --tmpfs /home/dev/.config/ai-keys --tmpfs /home/dev/.codex \
+  --tmpfs /home/dev/.claude/projects --tmpfs /home/dev/projects --tmpfs /mnt/nas \
+  --bind /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 \
+    /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 \
+  --ro-bind /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/mrconf /home/dev/.config/modelrouter \
   --dev /dev --proc /proc --unshare-net --unshare-pid \
-  --chdir /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 -- \
-  env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/seb/.local/bin \
-    HOME=/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/home \
-    MODELROUTER_STATE_DIR=/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/state \
+  --chdir /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1 -- \
+  env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/dev/.local/bin \
+    HOME=/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/home \
+    MODELROUTER_STATE_DIR=/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/state \
     LOCALAI_KEY_FILE=/dev/null PYTHONDONTWRITEBYTECODE=1 \
-    /home/seb/.claude/skills/local-inference/.venv/bin/python -B \
+    /home/dev/.claude/skills/local-inference/.venv/bin/python -B \
     -P -m modelrouter tier explain --tier extract-cheap --role extract \
     --data-class synthetic --shape agent --sandbox read-only --pinned-runner codex \
     --pinned-model gpt-6-luna --pinned-effort low \
-    --receipt /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/gitroot/refusal_extract_route_extract.json \
-    --artifact-root /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/gitroot
+    --receipt /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/gitroot/refusal_extract_route_extract.json \
+    --artifact-root /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/gitroot
 ```
 
 The headed transcripts record the working directory, source HEAD, interpreter,
@@ -323,21 +332,21 @@ and environment as the refusal above. Each exited 0. The expanded router argumen
 come from `commands.trace` and the three NUL-separated explain `.argv` files.
 
 ```bash
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier synthesise-mid --role plan-excluded --data-class synthetic --shape agent --sandbox read-only --effort high --harness --exclude-runner codex --pinned-runner claude --pinned-model claude-sonnet-5-5 --pinned-effort high \
-  --receipt /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_excluded_route_plan-excluded.json \
-  --artifact-root /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier synthesise-mid --role plan-excluded --data-class synthetic --shape agent --sandbox read-only --effort high --harness --exclude-runner codex --pinned-runner claude --pinned-model claude-sonnet-5-5 --pinned-effort high \
+  --receipt /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_excluded_route_plan-excluded.json \
+  --artifact-root /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
 
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter cooldown set codex/gpt-6.2-sol --for 1800
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter cooldown set codex/gpt-6.2-sol --for 1800
 
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier synthesise-mid --role plan-helper --data-class synthetic --shape agent --sandbox read-only --effort high --exclude-runner claude --pinned-runner codex --pinned-model gpt-6.2-sol --pinned-effort high \
-  --receipt /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_helper_route_plan-helper.json \
-  --artifact-root /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier synthesise-mid --role plan-helper --data-class synthetic --shape agent --sandbox read-only --effort high --exclude-runner claude --pinned-runner codex --pinned-model gpt-6.2-sol --pinned-effort high \
+  --receipt /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_helper_route_plan-helper.json \
+  --artifact-root /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
 
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter cooldown set claude/claude-fable-5-2 --for 1800
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter cooldown set claude/claude-fable-5-2 --for 1800
 
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier design-frontier --role plan-drafter --data-class synthetic --shape agent --sandbox read-only --harness --harness-only --exclude-runner codex --pinned-runner claude --pinned-model claude-fable-5-2 --pinned-effort high \
-  --receipt /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_drafter_route_plan-drafter.json \
-  --artifact-root /home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier design-frontier --role plan-drafter --data-class synthetic --shape agent --sandbox read-only --harness --harness-only --exclude-runner codex --pinned-runner claude --pinned-model claude-fable-5-2 --pinned-effort high \
+  --receipt /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts/plan_drafter_route_plan-drafter.json \
+  --artifact-root /home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-04_cycles_1_15_3_issues_59_61_implementation_plan_execution/capture1/artifacts
 ```
 
 Each transcript records the capture HEAD `131110859a3849aabd402cf26adadbfdb190e56e`.
@@ -430,7 +439,7 @@ was selected. That row exercises a non-CLI fallback rather than an empty selecti
 
 The supervisor captured T1 and T2 on 2026-12-05 at 20:26 UTC under the #65
 implementation set. The attempt directory, called `$A` below, was
-`/home/seb/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_t`.
+`/home/dev/projects/cycle-skills-scratch/implementation-cycle/2026-12-05_cycles_issue65_research_via_modelrouter_run_implementation_plan_execution/capture_t`.
 `$A/HEAD` records source commit `21c14883733a3d4f0e7e50e0eac923fdc3e51c3b`.
 The kit was `scripts/runcapture/capture_run.sh` at that commit. Its SHA-256
 `82772ce0eba55cf2e4493abbf16ab2025007a9f4a08eb7edb93273501d455be3`
@@ -444,10 +453,10 @@ and records `2026-12-05T20:26:42Z`.
 ### Tier isolation
 
 Both rows ran in tier mode under the 1.15.3 isolation. The sandbox mounted
-`/` read-only, with tmpfs at `/home/seb/.config/ai-keys`, `/home/seb/.codex`,
-`/home/seb/.claude/projects`, `/home/seb/projects` and `/mnt/nas`. It
+`/` read-only, with tmpfs at `/home/dev/.config/ai-keys`, `/home/dev/.codex`,
+`/home/dev/.claude/projects`, `/home/dev/projects` and `/mnt/nas`. It
 bind-mounted `$A` at the same path and read-only bound `$A/tier` over
-`/home/seb/.config/modelrouter`. It mounted `/dev` and `/proc` with
+`/home/dev/.config/modelrouter`. It mounted `/dev` and `/proc` with
 `--dev` and `--proc` and unshared the network and PID namespaces with
 `--unshare-net` and `--unshare-pid`. The clean environment used `env -i`
 with `PATH`, `HOME=$A/home`, `MODELROUTER_STATE_DIR=$A/state`,
@@ -478,8 +487,8 @@ Neither capture contains a real approvals digest.
 The NUL-separated `router.argv` files record the following invocations.
 
 ```bash
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter --version
-/home/seb/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier extract-cheap --data-class synthetic
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter --version
+/home/dev/.claude/skills/local-inference/.venv/bin/python -B -P -m modelrouter tier explain --tier extract-cheap --data-class synthetic
 ```
 
 T1 wrote `0.23.0` followed by LF to stdout, left stderr empty and exited 0.

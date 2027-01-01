@@ -168,7 +168,7 @@ for before, after, sections in (
     plan(before, after, 1, sections, 'authority', True)
     plan(after, before, 1, sections, 'authority', True)
 for label in ('- **Authority gates:** details', '* **Decisions** details'):
-    prefix = f'## A\n{label}\n**SEB** rules apply\n'
+    prefix = f'## A\n{label}\n**ADA** rules apply\n'
     plan(prefix+'old\n', prefix+'new\n', 2, 1, 'authority', True)
     for end in ('- **Other**:', '* **Next**.'):
         plan(prefix+end+'\n', prefix+end+'\nbody\n', 1, 1)

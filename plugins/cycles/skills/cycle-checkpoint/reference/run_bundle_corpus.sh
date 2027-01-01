@@ -229,7 +229,10 @@ copy "$V1" "$M"; printf 'owner: P%s\n' BA > "$M/skills/cycle-plan/reference/host
 expect 1 'BUNDLE OK 10 files manifest=* lint=1' 'host name in a bundle file' check --lint "$M"
 copy "$V1" "$M"; mkdir "$M/skills/cycle-plan/reference/fixtures"
 printf 'owner: P%s\n' BA > "$M/skills/cycle-plan/reference/fixtures/host.md"; rewrite "$M"
-expect 0 'BUNDLE OK 10 files manifest=* lint=0' 'fixtures are not linted for host names' check --lint "$M"
+expect 1 'BUNDLE OK 10 files manifest=* lint=1' 'host name in a fixture' check --lint "$M"
+copy "$V1" "$M"; mkdir "$M/skills/cycle-plan/reference/fixtures"
+printf 'argv\0/home/s%s/work\0' eb > "$M/skills/cycle-plan/reference/fixtures/host.argv"; rewrite "$M"
+expect 1 'BUNDLE OK 10 files manifest=* lint=1' 'host name in a binary fixture' check --lint "$M"
 copy "$V1" "$M"; printf -- '---\nname: cycle-plan\n---\nBody.\n' > "$M/skills/cycle-plan/SKILL.md"; rewrite "$M"
 expect 1 "$OK9 lint=1" 'skill without a description' check --lint "$M"
 copy "$V1" "$M"; printf -- '---\nname: other\ndescription: Fixture skill.\n---\nBody.\n' > "$M/skills/cycle-plan/SKILL.md"; rewrite "$M"
@@ -240,13 +243,13 @@ copy "$V1" "$M"; printf -- '---\nname: helper\n---\nBody.\n' > "$M/agents/helper
 expect 1 "$OK9 lint=1" 'agent without a description' check --lint "$M"
 # Every word the lint knows is caught, and only as a whole word. Each is put together here from
 # two halves, so that this file does not trip the lint it tests.
-for pair in S:eb SEB:-GATE pba:-scratch P:BA Soci:era fa:net; do
+for pair in S:eb s:eb S:EB S:EB-GATE p:ba-scratch P:BA Soci:era fa:net six:feet; do
   word="${pair%%:*}${pair#*:}"
   copy "$V1" "$M"; printf 'owner: %s\n' "$word" > "$M/skills/cycle-plan/reference/host.md"; rewrite "$M"
   expect 1 'BUNDLE OK 10 files manifest=* lint=1' "lint word ${pair%%:*}+${pair#*:}" check --lint "$M"
+  copy "$V1" "$M"; printf 'owner: x%sx\n' "$word" > "$M/skills/cycle-plan/reference/host.md"; rewrite "$M"
+  expect 0 'BUNDLE OK 10 files manifest=* lint=0' "lint word ${pair%%:*}+${pair#*:} inside a longer word" check --lint "$M"
 done
-copy "$V1" "$M"; printf 'owner: x%sx\n' "$word" > "$M/skills/cycle-plan/reference/host.md"; rewrite "$M"
-expect 0 'BUNDLE OK 10 files manifest=* lint=0' 'a lint word inside a longer word' check --lint "$M"
 copy "$V1" "$M"; mkdir "$M/skills/cycle-plan/reference/forge"
 printf 'Forge notes.\n' > "$M/skills/cycle-plan/reference/forge/api.md"; rewrite "$M"
 expect 1 'BUNDLE OK 10 files manifest=* lint=1' 'forge note without its verification line' check --lint "$M"

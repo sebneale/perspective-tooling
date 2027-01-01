@@ -220,13 +220,10 @@ def main():
                 p = root / r
                 hits += int(not p.is_file() or 'verified against:' not in '\n'.join(p.read_text().splitlines()[:3]))
         # Assemble the expression so the checker does not lint its own pattern literal.
-        pattern = '|'.join(('S' + 'eb', 'SEB' + '-GATE', 'pba' + '-scratch', 'P' + 'BA',
+        pattern = '|'.join(('S' + 'eb', 's' + 'eb', 'S' + 'EB', 'p' + 'ba-scratch', 'P' + 'BA', 'six' + 'feet',
                             'Soci' + 'era', 'fa' + 'net', r'git\.' + 'fa' + r'net\.world'))
         for r in allfiles:
-            if ('fixtures' in Path(r).parts or
-                Path(r).name == 'run_checkpoint_corpus.sh'):
-                continue
-            result = subprocess.run(['grep', '-nwE', pattern, str(root / r)], capture_output=True)
+            result = subprocess.run(['grep', '-anwE', pattern, str(root / r)], capture_output=True)
             if result.returncode not in (0, 1): raise ValueError('grep failed')
             hits += len(result.stdout.splitlines())
         # The default effort of the supervisor: both rows of the role table and each skill that names or checks it.

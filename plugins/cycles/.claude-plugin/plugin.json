@@ -1,5 +1,5 @@
 {
   "name": "cycles",
   "description": "Provides cycle-spec, cycle-plan, cycle-implement, cycle-review, cycle-docs, and cycle-checkpoint skills with compaction hooks.",
-  "version": "2.11.0"
+  "version": "2.11.1"
 }

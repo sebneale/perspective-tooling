@@ -1,5 +1,5 @@
 # Next session — plan-cycle $identity
-Status: OPEN — unconverged after 2 rounds (cycle-plan); outstanding: F-1; revision 3, awaiting Seb
+Status: OPEN — unconverged after 2 rounds (cycle-plan); outstanding: F-1; revision 3, awaiting Ada
 Stop: decision
 Root: $T/root
 Set: $S
@@ -15,7 +15,7 @@ Blocks: Review of F-1.
 /cycle-checkpoint resume set=$S
 /cycle-plan revise $identity root=$T/root rounds=2 supervisor=high primary=high codex=high helper=off next=$S/NEXT.md
 ## Next
-Resume at the existing cap only with Seb's addendum; a fresh commission keeps rounds=2.
+Resume at the existing cap only with Ada's addendum; a fresh commission keeps rounds=2.
 ## Preconditions
 R-1 must pass again; canonical $T/root clean at its containing record commit.
 Required worktree $T/wt at 83a249e; reconcile any unapplied commit first.

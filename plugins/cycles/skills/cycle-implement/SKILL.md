@@ -20,7 +20,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.11.0"
+  version: "2.11.1"
 ---
 
 # Implementation cycle — execution, independent review and close-out

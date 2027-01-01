@@ -68,7 +68,7 @@ class Set:
                          CYCLE_PYTHON=ANCHOR,CYCLE_RUN_PYTHON=str(self.shim),
                          CYCLE_RUN_CLASS='internal',CYCLE_RUN_LAUNCH='run',SENSITIVE_POLICY='',
                          CYCLE_FORGE_SERVER='https://private.forge.test',CYCLE_FORGE_OWNER='forgeowner',
-                         CYCLE_FORGE_USER='forgeuser',CYCLE_APPROVER='Seb',CYCLE_BRANCH='hidden-topic')
+                         CYCLE_FORGE_USER='forgeuser',CYCLE_APPROVER='Ada',CYCLE_BRANCH='hidden-topic')
         self.bind.update(zip(lane.KEYS,('on','claude-fetch','5','900')))
         self.freeze()
         self.script()
@@ -251,11 +251,11 @@ def generic_terms():
         equal(list(lane.path_terms(home/'projects/acme/hubvault',home)),['acme','hubvault'])
         ok('RT-GENERIC-HOME-RELATIVE')
 
-        roots = dict(CYCLE_SCRATCH_ROOT='/data/sixfeet-scratch/subharness',
+        roots = dict(CYCLE_SCRATCH_ROOT='/data/private-scratch/subharness',
                      CYCLE_HUB_ROOT=str(home/'projects/cycle-skills'))
         groups = lane.terms(s.folder,s.bind | roots)
         names = set(groups['binding'])
-        assert {'sixfeet-scratch','subharness'} <= names and 'data' not in names
+        assert {'private-scratch','subharness'} <= names and 'data' not in names
         equal(lane.question_text_check(question,groups),None)
         ok('RT-GENERIC-SUBHARNESS')
         assert 'cycle-skills' in names and 'projects' not in names
@@ -288,7 +288,7 @@ def questions():
               (0,'QUESTIONS OK n=1 sha='+sha[:12]))
         ok(name)
     for name,term in [('REPO','prj'),('REPO-PATH','repovault'),('HUB','hubvault'),('SCRATCH','scratchvault'),
-                      ('HOST','private.forge.test'),('OWNER','forgeowner'),('USER','forgeuser'),('APPROVER','seb'),
+                      ('HOST','private.forge.test'),('OWNER','forgeowner'),('USER','forgeuser'),('APPROVER','ada'),
                       ('BRANCH','hidden topic'),('SLUG','setslug')]:
         check('RQ-TERM-'+name,'binding',text='Discuss '+term)
     for name,term in [('PROFILE','Secret Group'),('NFKC','Ｓｅｃｒｅｔ Group'),('CASE','sECret gROUp'),
@@ -303,7 +303,10 @@ def questions():
     with (s.base/'terms.txt').open('a') as f:
         f.write('2021\n')
     check('RQ-TERM-YEAR','profile',year='2021-2024')
-    check('RQ-TERM-WHOLE',text='How is baseball played?')
+    # The approver's name is part of a longer word here. The case is empty without that.
+    whole = 'How is Canada governed?'
+    equal(s.bind['CYCLE_APPROVER'].lower() in whole.lower(),True)
+    check('RQ-TERM-WHOLE',text=whole)
     check('RQ-SERVES-IN-TEXT','pattern',text='D-RR-P2')
     check('RQ-SERVES-IN-TEXT-HINT','pattern',hint='D-RR-P2')
     check('RQ-SERVES-FORM','serves',serves='')
@@ -1105,7 +1108,7 @@ def gate_cases():
     log = TEMP/'role.log'
     log.write_bytes((HERE/'fixtures/explicit/real/c01/c01_stdout.log').read_bytes())
     args = ['bash',HERE/'gate.sh',log,'--sandbox','read-only','--model','gpt-6.2-astra',
-            '--workdir','/home/seb/projects/cycle-skills','--tier','medium']
+            '--workdir','/home/dev/projects/cycle-skills','--tier','medium']
     def ordinary():
         res = subprocess.run(args,text=True,capture_output=True)
         return res.returncode,res.stdout.strip()

@@ -1,6 +1,6 @@
 OpenAI Codex v0.174.0
 --------
-workdir: /home/seb/projects/cycle-skills
+workdir: /home/dev/projects/cycle-skills
 model: gpt-6.2-astra
 provider: openai
 approval: never
