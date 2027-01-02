@@ -686,6 +686,14 @@ def run(here, temp, done):
         blocks = {group: ['  - versions: none', note]} if name == 'S-POLICY-DIGEST' else None
         check(name, [f], [group], hold, [note + '\n'], blocks=blocks)
 
+    f = sample(temp, 'S-BAD-PINNED-EFFORT')
+    launch(f, 'task', ASTRA, RW, 'turbo')
+    obj = override_receipt('impl-primary', pin=selection(model=ASTRA), sandbox=RW)
+    obj['shadow']['pinned']['effort'] = 'turbo'
+    record(f, 'task', obj)
+    check(f.name, [f], [('impl-primary', POLICY, 'hold', 0, 0)], hold,
+          [f'  - {f}/task/codex: invalid pinned effort\n'])
+
     for name, reason in (('S-PROBES-SYMLINK', symlink_error), ('S-PROBES-FIFO', 'expected regular file')):
         f = sample(temp, name)
         launch(f, 'task', workdir='/probe')

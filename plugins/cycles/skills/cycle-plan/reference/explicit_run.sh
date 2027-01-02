@@ -10,9 +10,12 @@ if [[ -z ${CYCLE_PYTHON:-} ]]; then
       echo 'FAILURES unavailable'
     elif [[ $2 == check ]]; then
       printf 'RUN %s check/unavailable ver=- exit=- ms=? why=%s\n' "$id" "$1"
+    elif [[ $2 == reject ]]; then
+      printf 'RUN %s reject/unavailable why=%s\n' "$id" "$1"
     else
-      [[ $2 == reject ]] && state=reject/unavailable || state=refused/wrapper
-      printf 'RUN %s %s why=%s\n' "$id" "$state" "$1"
+      local command=-
+      case $2 in launch|wait|status|peek|check) command=$2 ;; esac
+      printf 'RUN %s refused/wrapper cmd=%s why=%s\n' "$id" "$command" "$1"
     fi
     exit 99
   }

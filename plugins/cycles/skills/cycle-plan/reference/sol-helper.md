@@ -165,7 +165,8 @@ The frozen prompt contains only the sustained findings and acceptance criteria
 `gate.sh --sandbox workspace-write --workdir <fix worktree> --model gpt-6.2-sol --tier medium`;
 canonical pre/post capture must be IDENTICAL. In either fix lane's worktree the
 supervisor runs `git add -A`, measures
-`git diff --cached --name-status <PR head>`, and freezes
+`git diff --cached --name-status <PR head>`, applies the fix-round name check in
+`cycle-review/reference/tier-procedures.md`, and freezes
 `git diff --cached --binary <PR head>` with its sha256 ledgered; every path
 outside the brief, including newly created untracked files, rejects the fix
 before application. For a Codex worker, log that with `explicit_run.sh reject "$S" <id> --why write-scope`. The supervisor then applies the full frozen patch,

@@ -13,6 +13,8 @@
 # does not reach the line. A signal arriving between a line's fork and the recording of its pid is not
 # contained; the group is signalled after its leader is reaped, with no guard against pid reuse; and orphaned
 # group members are assumed to be reaped (an unreaped zombie still counts as a member).
+# If a group member cannot be signalled because permission is denied (EPERM), the group check
+# can count it as gone.
 set -o pipefail
 export LC_ALL=C
 # A caller's exported pid must never reach fail() or the signal trap.

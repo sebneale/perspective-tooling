@@ -12,6 +12,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/local_lane.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/tier_route.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/capture.sh *)"
+  - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/exact_capture.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/gate.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/file_round.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/validate_review.sh *)"
@@ -20,7 +21,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.11.1"
+  version: "2.12.0"
 ---
 
 # Implementation cycle — execution, independent review and close-out
@@ -127,7 +128,7 @@ Item `item<k>`, attempt `a`, artifacts `$S/item<k>a<a>_*`; `test ! -e … &&` be
    `primary` for substantive implementation or Sol/medium `docs-helper`),
    `--sandbox workspace-write --workdir <worktree> --out item<k>a<a>_report.md`.
    Apply the prelaunch shadow rows and author line forms in [tier-routing.md](../cycle-plan/reference/tier-routing.md) for either lane.
-   Codex lane: ledger `launched <id> wait=run task=<harness task id> run=<12hex> pid=<pid|unknown>`, run `checkpoint.sh resume-set "$S" <block-file>` and invoke `cycle-checkpoint` (checkpoint-only; never wait for a `/compact`). Wait for task completion or use `explicit_run.sh wait` per codex-invocation.md. A long round is waited for, never killed. Stop for the approver on `held`.
+   Codex lane: ledger `launched <id> wait=run task=<harness task id> run=<12hex|unknown> pid=<pid|unknown>`, run `checkpoint.sh resume-set "$S" <block-file>` and invoke `cycle-checkpoint` (checkpoint-only; never wait for a `/compact`). Wait for task completion or use `explicit_run.sh wait` per codex-invocation.md. A long round is waited for, never killed. Stop for the approver on `held`.
    Claude lane: spawn the registered worker with the brief; on return, locate
    and verify its worktree before anything else.
 4. **Gate** the Codex lane only after ledgering `done/completed` under codex-invocation.md:
@@ -140,7 +141,7 @@ Item `item<k>`, attempt `a`, artifacts `$S/item<k>a<a>_*`; `test ! -e … &&` be
    assessor-origin is ledgered.
 5. **Measure the change set** (unconditionally, before any verdict). In the
    worktree: `git add -A`; ledger `item<k>a<a> tree <40hex>` from `git write-tree`; `git diff --cached --name-status <parent>` is the
-   measured change set and
+   measured change set. Apply the tracks.md name checks and stop on a match its grant does not cover. Otherwise make
    `git diff --cached --binary --no-ext-diff --no-textconv --no-color <parent> > $S/item<k>a<a>_changeset.patch`
    (ledger `item<k>a<a> changeset sha256 <64hex>`) its frozen content. Post-capture:
    `checkpoint.sh capture "$S" item<k>a<a>_post <canonical target> <record repo>` and

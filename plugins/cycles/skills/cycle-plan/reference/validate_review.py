@@ -15,7 +15,7 @@ label matches exactly one line, every line is matched by exactly one
 label. There is no count-only mode.
 
 Input modes are explicit and mutually exclusive: `--mode raw` (the
-Step-3 gate on the `-o` file) rejects any verbatim delimiter line;
+Step-3 gate on the run's output file (--out)) rejects any verbatim delimiter line;
 `--mode filed` (audit revalidation) requires exactly one and parses
 only the bytes below it. Auto-detection existed once and allowed a
 malformed prefix to be silently discarded — never again.

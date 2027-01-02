@@ -139,7 +139,7 @@ class Case:
         self.outputs.extend([p.stdout, p.stderr])
         log = self.base / 'calls'
         if token:
-            assert p.returncode == 99 and p.stdout == b'RUN fixture refused/wrapper why=screen\n', p.stdout
+            assert p.returncode == 99 and p.stdout == b'RUN fixture refused/wrapper cmd=launch why=screen\n', p.stdout
             assert not log.exists()
             assert (self.s / 'fixture_screen_verify.txt').read_text() == token+'\n'
         else:

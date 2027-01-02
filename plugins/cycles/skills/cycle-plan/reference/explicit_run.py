@@ -668,16 +668,17 @@ class Client:
         return subprocess.run(cmd,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
 
     def check_admissions(self, version):
+        failure = None, 'admissions', set()
         try:
             result = self.invoke(['admissions','--json','--proof-dir',str(self.folder)])
         except OSError:
-            return None, 'admissions'
+            return failure
         raw = result.stdout
         with set_guard(self.folder):
             with os.fdopen(os.open(self.file('admissions.json'), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as f:
                 f.write(raw)
         if result.returncode:
-            return None, 'admissions'
+            return failure
         try:
             report = json.loads(raw)
             if report['schema'] != 'cli-admissions-report/1' or report['router_version'] != version:
@@ -685,7 +686,7 @@ class Client:
             claude_counts = (self.bindings.get('CYCLE_RESEARCH_MODE') == 'on' and
                              self.bindings.get('CYCLE_RESEARCH_DEST') in ('claude-search','claude-fetch'))
             predictions = {}
-            hold = False
+            holds = set()
             for tool, shape, directory in [('claude','ro','fresh_dir'), ('codex','caller-ro','proof_dir'),
                                            ('codex','web-search','fresh_dir')]:
                 data = report['tools'][tool]
@@ -697,7 +698,7 @@ class Client:
                         or any(v is not None and not isinstance(v,str) for v in values)):
                     raise ValueError()
                 if contract != 'ok' and (tool == 'codex' or claude_counts):
-                    hold = True
+                    holds.add(tool)
                 if shape == 'web-search':
                     web = field('yes' if decision == 'run' else 'no')
                 else:
@@ -709,9 +710,9 @@ class Client:
                 return 'ADMIT ' + ' '.join(parts) + f' codexweb={web} ref=' + field(digest(raw)[:12])
 
             summary = line(32)
-            return summary if len(summary) < 160 else line(16), 'contract' if hold else None
+            return summary if len(summary) < 160 else line(16), 'contract' if holds else None, holds
         except (KeyError, ValueError, TypeError, RecursionError):
-            return None, 'admissions'
+            return failure
 
     def check(self):
         b = self.bindings
@@ -721,6 +722,7 @@ class Client:
         need(not os.path.lexists(self.file('admissions.json')), 'path')
         fresh = not path.exists()
         admit_line = None
+        holds = set()
         begin = time.monotonic()
         result = self.invoke(['--version'])
         self.version_exit = result.returncode
@@ -739,14 +741,15 @@ class Client:
                     or d.get('exit_code') != 2):
                 why = 'usage'
         if why is None:
-            admit_line, why = self.check_admissions(version)
+            admit_line, why, holds = self.check_admissions(version)
         if why is None and fresh:
             with set_guard(self.folder):
                 publish(path,dict(modelrouter_version=version,interpreter=b['CYCLE_RUN_PYTHON'],
                                       utc=datetime.datetime.now(datetime.UTC).isoformat()))
         ms = int(1000*(time.monotonic()-begin))
         code = self.print(f"check/{'unavailable' if why else 'ok'} ver={field(version)} exit={self.version_exit} ms={ms}"
-                          + (f' why={why}' if why else ''),99 if why else 0)
+                          + (f' why={why}' if why else '')
+                          + (' tool=' + ','.join(sorted(holds)) if holds else ''),99 if why else 0)
         if admit_line:
             print(admit_line)
         return code
@@ -1252,6 +1255,9 @@ def main():
         status = (f'check/unavailable ver=- exit={version_exit} ms=?'
                   if a.command == 'check' and (why != 'state' or version_exit != '-')
                   else 'reject/unavailable' if a.command == 'reject' else 'refused/wrapper')
+        if status == 'refused/wrapper':
+            command = a.command if a.command in ('launch','wait','status','peek','check') else '-'
+            status += f' cmd={command}'
         print(f'RUN {field(a.id)} {status} why={why}')
         return 99
 

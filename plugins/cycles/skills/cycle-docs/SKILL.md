@@ -7,7 +7,7 @@ when_to_use: User requests a standalone documentation audit, reconciliation, com
 disable-model-invocation: true
 metadata:
   bundle: cycles
-  version: "2.11.1"
+  version: "2.12.0"
 ---
 
 # Documentation sweep

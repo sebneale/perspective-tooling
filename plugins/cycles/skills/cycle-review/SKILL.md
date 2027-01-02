@@ -13,12 +13,13 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/tier_route.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/capture.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/exact_capture.sh *)"
+  - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/gate.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/file_round.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-plan/reference/validate_review.sh *)"
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.11.1"
+  version: "2.12.0"
 ---
 
 # Review cycle
@@ -57,9 +58,9 @@ export PLAN_REF="${CLAUDE_SKILL_DIR}/../cycle-plan/reference" REVIEW_REF="${CLAU
    fix-worktree path (codex-invocation.md configuration invariants; the profile's host preflight); inspection
    and record worktrees need no trust.
    When `CYCLE_LOCALAI` or `SENSITIVE_POLICY` is set, run `"$PLAN_REF/local_lane.sh" status "$S" preflight_local` here and ledger its line (with `CYCLE_LOCALAI_WAKE=on`, wake can take about nine minutes; allow 600 s or run in the background, local-lane.md); with `SENSITIVE_POLICY` set, register the set before any launch and screen every frozen brief or prompt before its launch (local-lane.md).
-2. Read the governing plan, explicit commission and binding decisions (or the
+2. At framing, before any source or patch read, apply the repository stop and both name checks in [tier-procedures.md](reference/tier-procedures.md). Follow [tracks.md](../cycle-plan/reference/tracks.md) on a match. Read the governing plan, explicit commission and binding decisions (or the
    user's stated purpose for a PR without a plan). Record plan path (or none) and `<C>` in `state.md`: `<C>` is the execution cycle whose `<C>_record.md` the PR delivers (none if no execution record); list acceptance criteria and apply [spec-use.md](../cycle-spec/reference/spec-use.md) to the reviewed head.
-3. **Classify the tier from the diff path/behaviour inventory** using the
+3. **Classify the tier from the names and the permitted diff only** (without a match, decide `docs-only` from the names first; otherwise use the filtered CHANGE-SET patch from framing) using the
    profile's tier table and [worker-routing.md](../cycle-plan/reference/worker-routing.md)
    triggers: `docs-only` / `routine` / `complex`. `tier=` may only raise it.
    A cycle-implement PR whose set manifest records any item `specialist` is
@@ -82,8 +83,8 @@ export PLAN_REF="${CLAUDE_SKILL_DIR}/../cycle-plan/reference" REVIEW_REF="${CLAU
    (verbatim), `pr.json` and `state.md` with the shared `## RESUME` schema. Write narrative in `$S/notes.md` under `## ` headings naming the phase, item or decision ID it concerns, newest last, with only an optional title line before the first heading. Reserve lines starting with `## ` for section headings. Indent quoted headings and blocks, inside a fence too, so no quoted line starts with `## `.
    At every tier, with or without tier routing, on a fresh set write `$S/repos.tsv` and ledger its hash as required by [hub-context.md](../cycle-plan/reference/hub-context.md) (“Resolve once”, step 4). On validated resume, verify the ledgered `repos.tsv` hash instead. The receipt is ledgered as `repos.tsv <sha256>`, and on resume `checkpoint.sh last "$S" 'repos.tsv '` returns it. Confirm that `$S/hub_context.md` ends with its frozen `## Bindings` block. For routing status and subsequent launch rows follow [tier-routing.md](../cycle-plan/reference/tier-routing.md) using this same map. Before the first source lookup or evidence batch, obtain routing status if enabled and always run `"$PLAN_REF/explicit_run.sh" check "$S" runcheck<k>` with the lowest unused k from 1 (fresh set: `runcheck1`) and ledger both printed lines (RUN and ADMIT) verbatim. On validated resume, run the check before the next launch with the next unused ID. With `run_status.json` present the client reuses it and repeats the version and admissions calls. Ledger both printed lines verbatim on every resume check. A changed or unreadable Codex contract holds. The Claude contract holds only with frozen research on and a Claude destination. Changed Claude help text does not stop a cycle that launches only Codex. For `Explicit run`, a profile error in the row or any `check` result other than `check/ok` (a `check/unavailable` line whatever its `why=`, a `refused/wrapper` line, a non-zero exit or no `RUN` line) holds the cycle at R-1 until repaired, with no fallback or addendum for this hold, and sessions publish the next-session hand-off before awaiting repair and use the frozen `CYCLE_RUN_PYTHON`, `CYCLE_RUN_CLASS` and `CYCLE_RUN_LAUNCH` bindings.
    `complex` only: freeze profile/map/inventory hashes and `record-branches.md`,
-   and inspect from a detached worktree at the head. Other tiers work from the
-   fetched objects (`git show`, `git diff <base>...<head>`); no inspection worktree
+   and inspect only allowed paths from a detached worktree at the head. Other tiers use fetched objects without an inspection worktree.
+   Only `docs-only` without a match reads the whole range unfiltered with `git show` and `git diff <base>...<head>`
    (record and receipt commits still use worktrees at every tier: closeout.md).
 
 ## 2. Evidence pack, then assess
@@ -111,8 +112,8 @@ and the criteria→evidence map. It never decides. The collector supplies hashes
 Sol uses `supervisor`/`none`/`excluded` in `## Files`.
 The checker hashes the head blobs. The supervisor reconciles Sol’s rows through the result line.
 
-The supervisor verifies every criterion against decisive anchors (open the
-files the map cites; read the full patch for `routine`/`complex`), reruns the
+After the repository stop and path checks, the supervisor reads only the diff permitted in step 3. Where filtered, use the frozen patch and withheld list of the current head for assessment and brief. Never open a withheld path.
+The supervisor verifies every criterion against decisive anchors (open only permitted files the map cites), reruns the
 profile's required local checks for changed code and runs any live probe the profile requires for the touched
 surfaces (tier-procedures.md, Live gate), checks documentation
 currency for the touched surfaces (a stale doc is a finding), and writes the working assessment in `$S/assessment.md`.
@@ -121,7 +122,7 @@ Give any observation to carry past the cycle its backlog line there. Reuse prior
 tests only with matching source, command and coverage evidence. Empty or
 unavailable remote checks are never success. A target with commits absent from
 the head is merge-simulated in scratch (`complex`) or checked with
-`git merge-tree` (other tiers); conflicts block.
+`git merge-tree` (other tiers). After a match, use the form in tier-procedures.md. Conflicts block.
 
 Before assessment, run the Sol check once using the JSON and brief names ledgered for this launch.
 The command shows the default names when neither file needed a correction.

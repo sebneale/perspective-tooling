@@ -119,6 +119,10 @@ applies to the search through REPO_PATH. For example, with REPO_PATH
 only when neither its written nor its resolved form lies inside any named
 checkout path; the read policy still binds its absolute forms.
 Express a read scope narrower than the repository as further exclusions in `pathspecs`.
+List every name withheld by the match in tier-procedures.md, including rename
+and copy destinations, as an exclusion in this brief's READ_SCOPE_AND_DENYLIST.
+For each name add `:(exclude,glob)<path>` to `pathspecs`, escaping each `\`,
+`*`, `?`, `[` and `]` in the repository-relative path with a backslash.
 In `searches`, freeze one entry per changed-symbol pattern in command order. Use fixed mode
 for a symbol beginning with `-` or containing regex metacharacters, otherwise regex mode.
 With searches, set `no_search_reason` to `null`. For every no-search fill, set `searches` to `[]`:
@@ -358,11 +362,10 @@ reference from the brief.
 For every Sol Git command, including patch reads, use
 `git -C <repo> --no-literal-pathspecs --no-lazy-fetch --no-replace-objects -c core.quotePath=true`
 before the subcommand, with `<repo>` rendered as above. A git command that reads
-HEAD_SHA's objects sees HEAD_SHA itself. The exclusion pathspecs are one
-`:(exclude)` pathspec for every exclusion in the brief's read scope and
-protected-data denylist, written as a directory or glob, such as
-`':(exclude)data/'` or `':(exclude,glob)**/.env*'`, never only the excluded
-files the range touches. Take every other line number only from git output for
+HEAD_SHA's objects sees HEAD_SHA itself. Follow the earlier definition of
+`pathspecs` for directory and glob forms. Cover every exclusion in the brief's
+read scope and protected-data denylist, never only the excluded files the range touches.
+Take every other line number only from git output for
 HEAD_SHA that prints it: an `@@` header of the range's diff hunks, counting
 lines within that hunk, or, in separate Sol execs,
 `git -C <repo> --no-literal-pathspecs --no-lazy-fetch --no-replace-objects -c core.quotePath=true grep -n <pattern> <HEAD_SHA> -- <pathspecs>`

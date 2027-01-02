@@ -39,7 +39,17 @@ scope for pr-review. Follow [tier-routing.md](tier-routing.md).
 
 - Freeze role, effort, sandbox, workdir and wait mode with the prompt. The wrapper resolves the model, validates the pairing and data class, and verifies applicable screening.
 - Start `helper-read` foreground in one 600,000 ms Bash call. Exit 124 invalidates the attempt. Its one retry runs in the background.
-- Start every remaining role with `run_in_background`. Read task output for at most 60 seconds for `RUN … started` or `RUN … done/…`. Ledger `launched <id> wait=run task=<harness task id> run=<12hex> pid=<pid|unknown>` within 160 bytes, even on immediate completion in a routed set.
+- Start every remaining role with `run_in_background`. Read task output for at most 60 seconds for `RUN … started` or `RUN … done/…`. Ledger `launched <id> wait=run task=<harness task id> run=<12hex|unknown> pid=<pid|unknown>` within 160 bytes, even on immediate completion in a routed set. If no line arrives within 60 seconds, ledger `run=unknown` and call `explicit_run.sh status "$S" <id>`. The printed state decides, not the observer code. Never launch again.
+
+  | `status` prints | Action |
+  |---|---|
+  | `running …`, also with `obs=21` or `obs=22` | Wait again. Ledger the `run=` value if it is not `-`. |
+  | `done/completed` | Ledger the line and gate as usual. The line has no `run=`, so `unknown` stays. |
+  | another `done/…`, or `quarantined` | Ledger the line and follow the failure table. `unknown` stays. |
+  | `held …` | Stop for the approver under the held rule. |
+  | `refused/wrapper …` | Follow the failure table. It is no proof that no worker runs. |
+  | no line | Call `status` once more. If there is still no line, stop for the approver. |
+
 - Wait for task completion or use `explicit_run.sh wait "$S" <id> --for <seconds>`, at most 540 seconds per Bash call or 1795 seconds per Monitor slice. Re-arm on `running`. Keep the one-line, 55-minute heartbeat and `Monitors: <task>=@S/<id>_exit:codex`. Waiting never signals the run.
 - On resume check the harness task first, then use `explicit_run.sh status "$S" <id>` as the last call before gating. Any `running` line means wait again, including before a run record appears or while the exit file is pending. Ledger the terminal `RUN … done/…` line verbatim, including `adm=` and `warn=`. Only `done/completed` proceeds to the gate. No line from status, wait or peek permits a replacement launch. Never reuse an ID.
 

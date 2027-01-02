@@ -154,7 +154,7 @@ except ClaimError as exc:
                     os.utime(beat, (1, 1))
                 if phase == "refused-peek":
                     (S / "hub_context.md").unlink()
-                    run([PLAN / "explicit_run.sh", "peek", S, "monitor1"], 99, "refused/wrapper")
+                    run([PLAN / "explicit_run.sh", "peek", S, "monitor1"], 99, "refused/wrapper cmd=peek")
                 cp("claim", *(flags if phase != "other" else []), session=OTHER, code=4, match=message)
             if phase == "stale":
                 (S / "monitor1_run_verdict.json").write_text("{}")

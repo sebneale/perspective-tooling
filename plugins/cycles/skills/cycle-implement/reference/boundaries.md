@@ -39,7 +39,7 @@ session: for the holder a repeat only prints `held`, and a set that was released
 the folder. A set that used the folder under 2.7.0 takes it too: a clean folder with a
 `--reason` that names its ledgered creation, a changed one with the approver's ruling.
 The launcher refuses a workspace-write run in a folder whose holder record does not name this
-set, also when the record is empty, linked or damaged (`refused/wrapper why=holder`).
+set, also when the record is empty, linked or damaged (`refused/wrapper cmd=launch why=holder`).
 
 | Line | Meaning and next step |
 |---|---|

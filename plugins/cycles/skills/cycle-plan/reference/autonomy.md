@@ -96,7 +96,7 @@ The next command is `/cycle-review <PR URL> action=merge …`, with precondition
 
 ## 3. Cost and recommendation second opinions
 
-For uncertainty about cost or a recommended option, the supervisor may take **one read-only Sol call per adjudication**, batching every unsure item: `ROLE=helper-read`, `TIER=medium`, foreground, bounded scope and exclusions. The answer is `CHEAP|EXPENSIVE — <id> — <anchors>` or an option recommendation with reasons. The supervisor opens decisive anchors and records `cost-opinion: <report path> <sha256>`. The opinion is evidence only; it never adjudicates, waives gates, approves or replaces independent review. Codex unavailable or `helper=off` → no opinion; uncertainty means EXPENSIVE.
+For uncertainty about cost or a recommended option, the supervisor may take **one read-only Sol call per adjudication**, batching every unsure item: `--role helper-read --tier medium`, foreground, bounded scope and exclusions. The answer is `CHEAP|EXPENSIVE — <id> — <anchors>` or an option recommendation with reasons. The supervisor opens decisive anchors and records `cost-opinion: <report path> <sha256>`. The opinion is evidence only; it never adjudicates, waives gates, approves or replaces independent review. Codex unavailable or `helper=off` → no opinion; uncertainty means EXPENSIVE.
 
 ## 4. Backlog filing
 

@@ -107,7 +107,8 @@ author-identity check of branch-pr-lifecycle.md (range: `<remote>/<branch>..<rec
 then `git push <remote> <record-sha>:refs/heads/<branch>` and verify the remote ref
 equals `<record-sha>`; factual record-only delta; refresh head CI/approvals; checkpoint. Before record commit AND merge request, `git fetch`
 head/base; stamp/re-simulate (docs-only/routine: `git merge-tree`), also moved
-base. Each filing commit ends with head, base, PR state,
+base. After a match, use the form in tier-procedures.md.
+Each filing commit ends with head, base, PR state,
 NEXT path, `checkpoint.sh capture "$S" --compare --expect-head <repo-id>=<sha> --diff-out <name> <before> <after>`.
 
 After merge read-back: forge.md checks in the selected mode. Table mode (frozen `<B>`/`<H>` from the pre-send

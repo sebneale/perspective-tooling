@@ -26,6 +26,11 @@ The helper prints one line and exits 0 with `match` when the hashes agree and
 both counts are zero. Otherwise it exits 1 with `mismatch`. Usage or environment
 errors exit 2 with empty stdout and one `ERROR <reason>` line on stderr.
 
+A commands file for `exact_capture.sh` is written by the supervisor in the set,
+outside every worktree. It holds only verification commands that the manifest,
+the plan or the profile names. Record its SHA-256 in the ledger before capture,
+because the script runs every line.
+
 For each item check, record the helper line in the capture header immediately
 before the run and again after the run immediately before the exit code.
 Before citing the capture, verify the command and HEAD, require both lines

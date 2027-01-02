@@ -62,7 +62,11 @@ A completed run can still have unusable output. When the supervisor voids such a
 | 23 | held |
 | 99 | check/unavailable, refused/wrapper, reject/unavailable, `ADMISSIONS unavailable` or `FAILURES unavailable` |
 
+A wrapper refusal prints `RUN <id> refused/wrapper cmd=<command> why=<reason>` (99). The command is `launch`, `wait`, `status`, `peek` or `check`. Any other command in this line prints as `-`. A `check/unavailable` line has no `cmd=`.
+
 Pre-call reasons include set (confinement or missing set inputs), bindings (incomplete frozen configuration), role, wait, prompt, screen, class, version, path, trust, risk and state. An existing admissions target refuses path before any router call. Check also reports usage, drift, admissions (invalid or failed report) or contract (start-up hold).
+
+On a fresh or resumed check, only `why=contract` adds a final field to the RUN line. It lists each tool that caused the hold once, in name order. The field is `tool=claude`, `tool=codex` or `tool=claude,codex`.
 
 In a claimed set, a writer requires the current owner session. A command refused at entry prints only `CLAIM refused …` and exits 4. A launcher displaced after its `started` announcement prints the refusal as its final line. A single `CLAIM busy` line exits 5. An invalid claim timing setting prints `FAIL` and exits 1.
 

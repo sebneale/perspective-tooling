@@ -35,6 +35,7 @@ required checks on a `git archive` extract of that commit, and freeze
 `git log --format=raw <base>..<fix-sha>`, before applying the small-correction rule or launching the required delta review. Checks taken
 on the uncommitted fix worktree are not evidence for the pushed head.
 
+The supervisor writes the commands file in the set, outside every worktree, and records its SHA-256 in the ledger before capture.
 Every supervisor check rerun that a cycle-review assessment cites as evidence,
 including fix-round checks, worktree reruns and cleanliness claims, must be captured
 with `$PLAN_REF/exact_capture.sh`, the running release's copy (a PR that changes the
@@ -78,7 +79,18 @@ disposition covering its changes. Worker termination: for a current-set Codex at
 `done/refused` terminates without an exit file. For another set's attempt that has
 `<id>_run_spawn.json`, that set's ledger records `RUN <id> done/…` or `RUN <id> quarantined`, its
 `<id>_run_verdict.json` or `<id>_run_quarantine.json` is present, and
-`explicit_run.sh peek "<that set>" <id>` reports `peek/settled`. For another set's attempt
+`explicit_run.sh peek "<that set>" <id>` reports `peek/settled`.
+For another set's attempt, conclude that no worker ran only when all four observations agree.
+That set's ledger contains `RUN <id> refused/wrapper cmd=launch why=<reason>`.
+`<id>_run_request.json` is absent. `<id>_run_spawn.json` is absent.
+`explicit_run.sh peek "<that set>" <id>` reports `peek/gone`.
+A request or spawn record rules out this case.
+Beside such a refusal and with no request or spawn record, an `<id>_stdout.log`, an
+`<id>_exit` or a recorded pid number shows an earlier launch outside explicit run and stops
+for the approver.
+A refused second launch can share an ID with
+a live first worker. An old refusal without `cmd=` stops for the approver.
+For another set's attempt
 launched before explicit run (no `<id>_run_request.json`, no `<id>_run_spawn.json` and no ledgered
 `RUN <id>` line), that set's recorded exit file is present and its recorded pid is no longer alive.
 `peek` is the only client call made into another set; never call `explicit_run.sh status`,
@@ -117,6 +129,7 @@ measurement, a missing creation line, unknown ownership or a non-worktree path s
 approver, as does such a path found as a leftover in a later round. Never add trust, borrow
 another lane's worktree or use `--skip-git-repo-check`.
 Both fix lanes run `git add -A`, measure `git diff --cached --name-status <PR head>`,
+apply the fix-round check below,
 and freeze `git diff --cached --binary <PR head>` with sha256. Every path outside
 the brief, including newly created untracked files, rejects the fix before
 exact-path application. For a Codex worker, log that with `explicit_run.sh reject "$S" <id> --why write-scope`.
@@ -249,7 +262,7 @@ rule above. A forge API listing, such as open PRs, is a forge read.
 `$Q = $S/snapshot<n>/` is review round `<n>`'s directory and `<a>` its launch attempt (cap 3, SKILL.md §3).
 [routine+complex] Produce `$Q/briefa<a>.md` by quoted substitution; before launch
 `grep -c '{{' $Q/briefa<a>.md` must print 0 and `test -e` must pass for every
-named path. Edits after freeze restart the round.
+path the reviewer may open, never a withheld path. Edits after freeze restart the round.
 [routine+complex] Fill READ_ONLY_WORKTREE_AND_HEAD with the inspection worktree's
 absolute path and full head SHA (`complex`), or with the literal text
 `none — fetched objects only: resulting changed files under <$Q>/source/
@@ -260,23 +273,56 @@ the tier has no inspection worktree (`routine`); write that fill on one line. Be
 `grep -c -F 'fetched objects only' $Q/briefa<a>.md` must print 1 and
 `grep -F 'fetched objects only' $Q/briefa<a>.md | grep -c -e '<\$Q>' -e '<head>' -e '<patch path>'`
 must print 0.
-On `routine`, match every changed path by its repository-relative path against
-the inlined denylist rows and read-scope exclusions in worker-routing.md's
+
+At framing, use the frozen read policy and read scope for exclusions.
+Check names only before the tier is known and before any source or patch read.
+Stop for the approver if the fetched repository itself, in its written or resolved form, equals or lies inside an exclusion.
+Match each repository-relative name from [tracks.md](../../cycle-plan/reference/tracks.md)
+against the exclusions in worker-routing.md's
 normal form for the fetched repository's top, in lexical and resolved forms.
-Name each matching path repository-relative and mark it withheld in the
-read-scope/protected-exclusions fill (the READ_SCOPE_AND_DENYLIST value);
-never materialize, open, hash, stat or test a withheld path. Produce the frozen
-CHANGE-SET patch with every Git exclusion pathspec of the list below, never only those for
-withheld paths, so every withheld path is excluded by construction. No withheld path's
-content may reach the reviewer or the supervisor's own patch read. Name the patch as
-filtered in the brief and list the withheld paths.
-Materialize every other path the PR changes, as it exists at the head (skip deletions, which the
-patch shows), with
+Also run `git diff --name-status -M -C --find-copies-harder -l0 -z <base>...<head>`.
+This reports names and status only. Match both names of each rename or copy,
+including an unchanged copy source. Withhold every match. If the old path is
+withheld, withhold the new path too. Git finds pairs by similarity and can
+miss a heavily rewritten file.
+
+Repeat the repository stop and both name checks for every new base or head,
+before any patch of that range is produced or read: a refresh, a fix round,
+a base move and the re-read before a merge. In a fix round, first check the
+staged fix against the PR head with the staged commands in tracks.md, before
+the fix patch is frozen or read. This holds with or without a Tracks row.
+Then replace the filtered patch and the withheld list. A name once withheld
+stays withheld in this set. Every later brief carries the current list.
+A later check stops again only for a name or repository that no numbered
+addendum of this set covers. Otherwise continue with the refreshed filtered
+patch and list.
+
+On a match at any tier, including `docs-only`, follow the stop in tracks.md
+if the profile's Tracks row is active, valid or not. If the set does not
+exist yet, create it first, so that the stop has a ledger and a hand-off.
+Without such a row, continue with the filtered patch and the withheld list.
+Without a match, keep the usual `docs-only` procedure. For all other reviews,
+immediately after matching, produce the filtered CHANGE-SET patch with every
+exclusion pathspec below, even for exclusions the PR does not touch. Add a
+separate `':(top,exclude,literal)<path>'` for each withheld name, including
+each withheld rename or copy destination. Freeze this patch in the set as
+soon as the set exists. In the brief, identify the filtered patch
+and list all withheld names repository-relative in READ_SCOPE_AND_DENYLIST.
+Neither supervisor nor reviewer may open, hash, stat or test a withheld path.
+No withheld content may reach either in any read.
+After a match every merge check uses `git merge-tree --write-tree --name-only <target> <head>`,
+which prints the tree ID, file names and conflict messages but no file
+content, and exits 1 on a conflict. The three-argument form prints content.
+In a scratch merge never open a conflicted withheld path.
+On `complex`, neither may open it in the inspection worktree either.
+Only on `routine`, materialize each changed path outside the withheld list
+as it exists at the head (skip deletions, which the patch shows), with
 `git -C <fetched repository> show <head>:<path> > $Q/source/<path>` after creating
 its parent directories under `$Q/source/`, and list every materialized file in
-`$Q/inputs.sha256`. The pre-launch `test -e` check covers only paths the brief
-gives the reviewer to open: materialized files, named set-root files, the patch
-and any worktree; never a withheld path. A reviewer needing other source raises
+`$Q/inputs.sha256`. The pre-launch `test -e` check covers only paths
+the brief gives the reviewer to open. Check named set-root files and the patch,
+plus materialized files on `routine` or the inspection worktree on `complex`.
+Never test a withheld path. A reviewer needing other source raises
 a finding naming the path; the supervisor adds it only in a new attempt (edits
 after freeze restart the round).
 Fill WORKTREE_SEARCH_RULE with `none` on `routine`. On `complex`, first check the
@@ -288,11 +334,12 @@ checks, taken against that worktree as the last step before freezing), recording
 the commands and results in `$Q/clean_roots.txt`; then write the negated filter
 literally for every other worktree search (one brace set for Grep, one `-g '!<row>'`
 per row for `rg`) from every inlined row and read-scope exclusion in
-worker-routing.md's normal form for the worktree root.
+worker-routing.md's normal form for the worktree root. Include withheld
+destinations in the clean-root checks and search exclusions too.
 Copy worker-routing.md's rule for rewriting exclusions to another search root into the same field.
-[routine+complex] In the READ_SCOPE_AND_DENYLIST value, list the exact Git exclusion pathspecs a
-Codex reviewer must carry, labelled as such, for every inlined denylist row and read-scope
-exclusion, whether or not the change touches it. Derive them from the normal form the withheld
+In READ_SCOPE_AND_DENYLIST, label and list the exact Git exclusion pathspecs
+the Codex reviewer must carry, including the literal pathspecs above.
+For every denylist row and read-scope exclusion, derive the glob pathspecs from the normal form the withheld
 match uses (worker-routing.md), for the fetched repository's top and each named checkout, in
 lexical and resolved forms: first expand any `{…}` into separate rows, and make an absolute
 row whose written or resolved form lies inside the fetched repository or a named checkout

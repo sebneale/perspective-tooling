@@ -126,7 +126,8 @@ def wrapper_group(here, temp):
         before = set(temp.rglob('*'))
         result = invoke(command, identifier)
         status = ('check/unavailable ver=- exit=- ms=?' if command == 'check'
-                  else 'reject/unavailable' if command == 'reject' else 'refused/wrapper')
+                  else 'reject/unavailable' if command == 'reject' else
+                  'refused/wrapper cmd=launch' if command == 'launch' else 'refused/wrapper cmd=-')
         expected = f'RUN {printed_id} {status} why={why}\n'.encode()
         check(case, result.returncode == 99 and result.stdout == expected
               and not result.stderr and set(temp.rglob('*')) == before and not log.exists())
@@ -134,6 +135,7 @@ def wrapper_group(here, temp):
     success('X-WRAP-ENV', CYCLE_PYTHON=str(stub))
     refusal('X-WRAP-NOSET', 'set')
     refusal('X-WRAP-NOSET-LAUNCH', 'set', command='launch')
+    refusal('X-WRAP-NOSET-UNKNOWN', 'set', command='unknown')
     refusal('X-WRAP-NOSET-REJECT', 'set', command='reject')
     refusal('X-WRAP-LONGID', 'set', identifier='a' * 33, printed_id='long')
 
@@ -208,6 +210,8 @@ class Set:
     def invoke(self, cmd, identifier='test', *opts, expect=None, wrapper=HERE/'explicit_run.sh'):
         result = subprocess.run([wrapper,cmd,self.folder,identifier,*opts],env=self.env,capture_output=True)
         value = result.stdout.decode().strip()
+        if cmd == 'check' and ' why=contract ' not in value:
+            assert 'tool=' not in value, value
         if expect is not None:
             assert result.returncode == expect,(cmd,value,result.stderr,expect)
         return value
@@ -218,7 +222,7 @@ class Set:
 
     def assert_pre_call_refusal(self, cmd, opts, why):
         before, calls = tree(self.home), self.calls()
-        assert self.invoke(cmd,'test',*opts,expect=99) == f'RUN test refused/wrapper why={why}'
+        assert self.invoke(cmd,'test',*opts,expect=99) == f'RUN test refused/wrapper cmd={cmd} why={why}'
         assert tree(self.home) == before and self.calls() == calls
 
     def client(self,id_,**kw):
@@ -569,7 +573,7 @@ def confine(temp):
                                         '--workdir',str(s.hub),'--out','result']),('wait',['--for','0']),('status',[]),('peek',[])]:
                 line=s.invoke(cmd,'trial',*opts,expect=99)
                 assert line==('RUN trial check/unavailable ver=- exit=- ms=? why=set' if cmd=='check'
-                              else 'RUN trial refused/wrapper why=set'),(label,cmd,line)
+                              else f'RUN trial refused/wrapper cmd={cmd} why=set'),(label,cmd,line)
             assert tree(s.home)==before and not s.calls()
         original.parent.chmod(0o755)
         del s.env['CYCLE_SCRATCH_ROOT']
@@ -600,7 +604,7 @@ def set_spelling(temp):
         assert log.read_bytes() == b'', 'fallback interpreter ran'
 
     def refused(s, cmd, opts, wrapper):
-        expected = ('check/unavailable ver=- exit=- ms=?' if cmd == 'check' else 'refused/wrapper')
+        expected = ('check/unavailable ver=- exit=- ms=?' if cmd == 'check' else f'refused/wrapper cmd={cmd}')
         assert s.invoke(cmd, 'test', *opts, expect=99, wrapper=wrapper) == f'RUN test {expected} why=set'
 
     for fallback in (False, True):
@@ -794,34 +798,48 @@ def check_group(temp):
 
 def admission_checks(temp):
     from synthetic_report import report
-    for tool, mode, dest in [('codex',None,None), ('claude',None,None), ('claude','off','claude-fetch'),
-                             ('claude','on','codex-search'), ('claude','on','claude-search'),
-                             ('claude','on','claude-fetch')]:
-        holds = tool == 'codex' or mode == 'on' and dest.startswith('claude')
+    for tools, mode, dest, holds in [
+            ('codex',None,None,'codex'), ('claude',None,None,''),
+            ('claude','off','claude-fetch',''), ('claude','on','codex-search',''),
+            ('claude','on','claude-search','claude'), ('claude','on','claude-fetch','claude'),
+            ('codex,claude','on','codex-search','codex'),
+            ('codex,claude','on','claude-search','claude,codex')]:
         for contract in ('changed','unreadable'):
             for resume in (False,True):
-                s = Set(temp,f'contract-{tool}-{mode}-{dest}-{contract}-{resume}')
+                s = Set(temp,f'contract-{tools}-{mode}-{dest}-{contract}-{resume}')
                 if mode:
                     s.bind.update(CYCLE_RESEARCH_MODE=mode,CYCLE_RESEARCH_DEST=dest)
                     s.freeze()
                 if resume:
                     s.checked()
                 r = report('0.26.0')
-                data = r['tools'][tool]
-                data['contract_full']['status'] = contract
-                if contract == 'unreadable':
-                    data['version'] = None
-                script(s.home, report=r)
+                for tool in tools.split(','):
+                    data = r['tools'][tool]
+                    data['contract_full']['status'] = contract
+                    if contract == 'unreadable':
+                        data['version'] = None
+                raw = json.dumps(r, indent=2) + '\n'
+                script(s.home, report_text=raw[:-1])
                 first, second = s.invoke('check',expect=99 if holds else 0).splitlines()
-                assert ('why=contract' in first) == holds
-                assert tool + '=' + (data['version'] or '-') + ':proved:release' in second
+                status = 'unavailable' if holds else 'ok'
+                suffix = f' why=contract tool={holds}' if holds else ''
+                assert re.fullmatch(rf'RUN test check/{status} ver=0\.26\.0 exit=0 ms=[0-9]+{suffix}', first), first
+                assert s.client('test').file('admissions.json').read_bytes() == raw.encode()
+                claude = r['tools']['claude']['version'] or '-'
+                codex = r['tools']['codex']['version'] or '-'
+                assert second == (f'ADMIT claude={claude}:proved:release codex={codex}:proved:release '
+                                  f'codexweb=yes ref={run.digest(raw.encode())[:12]}')
                 assert (s.folder/'run_status.json').exists() == (resume or not holds)
                 if holds and not resume:
                     s.assert_pre_call_refusal('launch',s.args('test'),'version')
     s = Set(temp,'report-invalid')
+    r = report('0.26.0')
+    codex = r['tools']['codex']
+    codex['contract_full']['status'] = 'changed'
+    codex['entry_points']['run']['web-search']['fresh_dir']['decision'] = 'invalid'
     for i, settings in enumerate([dict(report_text=''),dict(report_text='{'),dict(report={}),
                                   dict(report=report('0.25.0')),dict(report_exit=1),
-                                  dict(report=report('0.26.0') | {'schema':'bad'})]):
+                                  dict(report=report('0.26.0') | {'schema':'bad'}),dict(report=r)]):
         script(s.home, **settings)
         output = s.invoke('check',str(i),expect=99)
         assert output.endswith('why=admissions') and '\n' not in output
@@ -892,14 +910,14 @@ def state_group(temp):
             state.mkdir()
             state.chmod(0o770)
         for cmd,id_,opts in [('status','test',[]),('wait','test',['--for','0']),('check','test',[]),('launch','fresh',newargs)]:
-            assert s.invoke(cmd,id_,*opts,expect=99) == f'RUN {id_} refused/wrapper why=state'
+            assert s.invoke(cmd,id_,*opts,expect=99) == f'RUN {id_} refused/wrapper cmd={cmd} why=state'
         assert not list(other.iterdir()) and not list(state.iterdir())
     assert len(s.calls())==count
     state.chmod(0o700)
     if os.geteuid()==0:
         os.chown(state,65534,-1)
         try:
-            assert s.invoke('check',expect=99) == 'RUN test refused/wrapper why=state' and len(s.calls())==count
+            assert s.invoke('check',expect=99) == 'RUN test refused/wrapper cmd=check why=state' and len(s.calls())==count
         finally:
             os.chown(state,0,-1)
     alias=s.home/'alias'
@@ -911,27 +929,27 @@ def state_group(temp):
     for target in (state,state/'nested',s.scratch):
         s.bind['CYCLE_HUB_ROOT']=str(target)
         s.freeze()
-        assert s.invoke('check',expect=99) == 'RUN test refused/wrapper why=state'
+        assert s.invoke('check',expect=99) == 'RUN test refused/wrapper cmd=check why=state'
     s.bind['CYCLE_HUB_ROOT']=str(s.hub)
     s.freeze()
     (s.folder/'repos.tsv').write_text(f'project\t{state}\n')
-    assert s.invoke('check',expect=99) == 'RUN test refused/wrapper why=state'
+    assert s.invoke('check',expect=99) == 'RUN test refused/wrapper cmd=check why=state'
     (s.folder/'repos.tsv').write_text(f'project\t{s.hub}\n')
     s.wt.rmdir()
     s.wt.symlink_to(state)
-    assert s.invoke('check',expect=99) == 'RUN test refused/wrapper why=state'
+    assert s.invoke('check',expect=99) == 'RUN test refused/wrapper cmd=check why=state'
     assert len(s.calls())==count
     s.wt.unlink()
     s.wt.mkdir()
     for overlap in (s.folder,s.folder.parent):
         state.rmdir()
         state.symlink_to(overlap)
-        assert s.invoke('check',expect=99) == 'RUN test refused/wrapper why=state'
+        assert s.invoke('check',expect=99) == 'RUN test refused/wrapper cmd=check why=state'
         state.unlink()
         state.mkdir(mode=0o700)
     req['workdir']=str(state/'inside')
     run.publish(c.file('request.json'),req,True)
-    assert s.invoke('status',expect=99) == 'RUN test refused/wrapper why=state'
+    assert s.invoke('status',expect=99) == 'RUN test refused/wrapper cmd=status why=state'
     assert len(s.calls())==count
     ok('X-STATE-OVERLAP')
 
@@ -975,7 +993,7 @@ def dispatch(temp):
     for output in (record.name, args[-1]):
         if output != record.name:
             record.write_text('leftover record')
-        assert claimed.invoke('launch', 'test', *args[:-1], output, expect=99) == 'RUN test refused/wrapper why=path'
+        assert claimed.invoke('launch', 'test', *args[:-1], output, expect=99) == 'RUN test refused/wrapper cmd=launch why=path'
         assert claimed.calls() == calls and not claimed.client('test').file('request.json').exists()
     for n,(role,tier,sandbox,wait) in enumerate(CASES['dispatch']):
         id_=f'row{n}'
@@ -1020,13 +1038,13 @@ def dispatch(temp):
     for n,(role,tier,box,wait,why) in enumerate(CASES['invalid_dispatch']):
         id_=f'bad{n}'
         args=s.args(id_,role,tier,box,wait)
-        assert s.invoke('launch',id_,*args,expect=99)==f'RUN {id_} refused/wrapper why={why}'
+        assert s.invoke('launch',id_,*args,expect=99)==f'RUN {id_} refused/wrapper cmd=launch why={why}'
         assert len(s.calls())==count and not s.client(id_).file('request.json').exists()
     args=s.args('duplicate')
     with s.context.open('a') as f:
         f.write(f'CYCLE_HUB_ROOT={s.hub}\n')
     before=tree(s.home)
-    assert s.invoke('launch','duplicate',*args,expect=99)=='RUN duplicate refused/wrapper why=bindings'
+    assert s.invoke('launch','duplicate',*args,expect=99)=='RUN duplicate refused/wrapper cmd=launch why=bindings'
     assert tree(s.home)==before and len(s.calls())==count
     s.freeze()
     ok('X-DISPATCH-DUPLICATE-BINDING')
@@ -1947,7 +1965,18 @@ def review_text_cases():
             "For another set's attempt that has `<id>_run_spawn.json`, that set's ledger records",
             '`RUN <id> done/…` or `RUN <id> quarantined`',
             'its `<id>_run_verdict.json` or `<id>_run_quarantine.json` is present',
+            # Require the settled, refused-launch and pre-explicit-run cases to touch.
             '`explicit_run.sh peek "<that set>" <id>` reports `peek/settled`. '
+            "For another set's attempt, conclude that no worker ran only when all four observations agree. "
+            "That set's ledger contains `RUN <id> refused/wrapper cmd=launch why=<reason>`. "
+            "`<id>_run_request.json` is absent. `<id>_run_spawn.json` is absent. "
+            "`explicit_run.sh peek \"<that set>\" <id>` reports `peek/gone`. "
+            "A request or spawn record rules out this case. "
+            "Beside such a refusal and with no request or spawn record, an `<id>_stdout.log`, an "
+            "`<id>_exit` or a recorded pid number shows an earlier launch outside explicit run and stops "
+            "for the approver. "
+            "A refused second launch can share an ID with "
+            "a live first worker. An old refusal without `cmd=` stops for the approver. "
             "For another set's attempt launched before explicit run (no `<id>_run_request.json`,",
             'no `<id>_run_spawn.json` and no ledgered `RUN <id>` line),',
             "that set's recorded exit file is present",
@@ -1986,9 +2015,24 @@ def review_text_cases():
                 "ledgered `RUN <id>` line), that set's recorded exit file is present and its recorded pid is no "
                 'longer alive. `peek` is the only client call made into another set; never call '
                 '`explicit_run.sh status`, `wait` or `launch` there. Any other state stops for the approver.')
+    invalid = (
+        (' cmd=launch', ''),
+        ('cmd=launch', 'cmd=status'),
+        ("That set's ledger contains `RUN <id> refused/wrapper cmd=launch why=<reason>`.", ''),
+        ('`<id>_run_request.json` is absent.', ''),
+        ('`<id>_run_spawn.json` is absent.', ''),
+        ('`<id>_run_request.json` is absent.', '`<id>_run_request.json` is present.'),
+        ('`<id>_run_spawn.json` is absent.', '`<id>_run_spawn.json` is present.'),
+        ('`explicit_run.sh peek "<that set>" <id>` reports `peek/gone`.', ''),
+        ('`peek/gone`', '`peek/settled`'),
+        ('Beside such a refusal and with no request or spawn record, an `<id>_stdout.log`, an '
+         '`<id>_exit` or a recorded pid number shows an earlier launch outside explicit run and stops '
+         'for the approver. ', ''),
+    )
     removed = ('Require its exit file only when', "the run's own record shows the router started", 'before this release')
     check('X-REVIEW-TERMINATION', terminates(procedures) and not terminates(parent) and not terminates(item19a1)
           and not terminates(item19a2) and not terminates(item19a3)
+          and all(not terminates(procedures.replace(old, new)) for old, new in invalid)
           and "ran no worker" not in procedures and "refused before dispatch" not in procedures
           and "For another set's attempt with no `<id>_run_spawn.json`," not in procedures
           and all(phrase not in procedures for phrase in removed)
@@ -2267,7 +2311,7 @@ def spec_paths(temp):
                 if target == 'spec-cycle':
                     calls = s.calls()
                     result = s.invoke('launch', identifier, *args, expect=99)
-                    check(case, result == f'RUN {identifier} refused/wrapper why=path'
+                    check(case, result == f'RUN {identifier} refused/wrapper cmd=launch why=path'
                           and not s.client(identifier).file('request.json').exists() and calls == s.calls())
                 else:
                     result = s.invoke('launch', identifier, *args, expect=0)
@@ -2287,7 +2331,7 @@ def review_fix_path(temp):
     profile_path = s.home/'profile-worktree'
     profile_path.mkdir()
     args[where] = str(profile_path)
-    assert s.invoke('launch','profile',*args,expect=99) == 'RUN profile refused/wrapper why=path'
+    assert s.invoke('launch','profile',*args,expect=99) == 'RUN profile refused/wrapper cmd=launch why=path'
     assert len(s.calls()) == count
     s.wt = review/'wt/project'
     s.wt.mkdir(parents=True)
@@ -2300,7 +2344,7 @@ def review_fix_path(temp):
     for number, text in enumerate((f'{s.folder}-other\n', '', f'{s.folder}\nx\n')):
         record.write_text(text)
         assert (s.invoke('launch', f'taken{number}', *s.args(f'taken{number}', sandbox='workspace-write'), expect=99)
-                == f'RUN taken{number} refused/wrapper why=holder')
+                == f'RUN taken{number} refused/wrapper cmd=launch why=holder')
     record.unlink()
     record.symlink_to(s.folder/'absent')
     assert s.invoke('launch', 'linked', *s.args('linked', sandbox='workspace-write'), expect=99).endswith('why=holder')
@@ -2309,7 +2353,7 @@ def review_fix_path(temp):
     target.write_text(f'{s.folder}\n')
     record.symlink_to(target)
     assert (s.invoke('launch', 'linkedown', *s.args('linkedown', sandbox='workspace-write'), expect=99)
-            == 'RUN linkedown refused/wrapper why=holder')
+            == 'RUN linkedown refused/wrapper cmd=launch why=holder')
     assert len(s.calls()) == count
     target.unlink()
     assert 'done/completed' in s.invoke('launch', 'reads', *s.args('reads'), expect=0)

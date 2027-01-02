@@ -19,7 +19,7 @@ allowed-tools:
   - "Bash(${CLAUDE_SKILL_DIR}/../cycle-checkpoint/reference/checkpoint.sh *)"
 metadata:
   bundle: cycles
-  version: "2.11.1"
+  version: "2.12.0"
 ---
 
 # Plan cycle — implementation plan, review and adjudication
@@ -123,7 +123,7 @@ An **attempt** is one Codex invocation; a **round** is an attempt that passed ev
 
 1. **Snapshot**: `cp` the document to `$S/round<n>a<a>_document.md`; ledger its sha256. The canonical file does not change until this round's adjudication is applied.
 2. **Prompt**: build `$S/round<n>a<a>_prompt.md` from [`reference/second-opinion-prompt.md`](reference/second-opinion-prompt.md); `grep -c '{{'` must print 0 and every absolute path it cites must exist. Ledger `prompt-frozen` with the object labels and, for n ≥ 2, the `--prior` ID list.
-3. **Launch** the selected reviewer in the background with `explicit_run.sh launch "$S" round<n>a<a> --role primary --tier <selected tier> --sandbox read-only --workdir "$CYCLE_HUB_ROOT" --out round<n>a<a>_second_opinion.md`. Ledger `launched <id> wait=run task=<harness task id> run=<12hex> pid=<pid|unknown>`, run `checkpoint.sh resume-set "$S" <block-file>` and invoke `cycle-checkpoint` (checkpoint-only; never wait for a `/compact`). Follow the wait contract in codex-invocation.md. A long round is waited for, never killed.
+3. **Launch** the selected reviewer in the background with `explicit_run.sh launch "$S" round<n>a<a> --role primary --tier <selected tier> --sandbox read-only --workdir "$CYCLE_HUB_ROOT" --out round<n>a<a>_second_opinion.md`. Ledger `launched <id> wait=run task=<harness task id> run=<12hex|unknown> pid=<pid|unknown>`, run `checkpoint.sh resume-set "$S" <block-file>` and invoke `cycle-checkpoint` (checkpoint-only; never wait for a `/compact`). Follow the wait contract in codex-invocation.md. A long round is waited for, never killed.
 4. See [review-round.md](reference/review-round.md) for the read-only gate, bwrap disposition and validator; ledger one-line results and never adjudicate invalid attempts.
 
 ## Step 4 — adjudicate, apply, file

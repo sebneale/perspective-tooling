@@ -61,6 +61,10 @@ preflight after its working set exists. No worker launches before both steps.
    values correctly. Reference variables (`PLAN_REF`, `IMPL_REF`, `REVIEW_REF`,
    `CHECKPOINT_REF`) come from the invoking SKILL.md's export line. Read only the host
    preflight and policy sections applicable to this cycle.
+   Use a set's `env.sh` only for that set. Never source another set's file.
+   The supervisor writes `export PYTHONDONTWRITEBYTECODE=1` in the file.
+   The file is `$S/env.sh`. It is optional and holds the exports of this step
+   for this set. Without it, export `PYTHONDONTWRITEBYTECODE=1` in every shell too.
 
 | Binding | Meaning |
 |---|---|
@@ -152,13 +156,19 @@ Other characters are literal. A glob cannot contain whitespace, comma, pipe,
 a leading slash or a `..` component. Collect takes one branch glob.
 Hold lists additional paths whose changes require approver review.
 
-At preflight resolve the row once (reference implementation
-`resolve_row` in `track.py`). Accept keys in any order. For an unknown,
+At preflight resolve the row once. Accept keys in any order. For an unknown,
 repeated, missing required or invalid token, report the offending token as
 a profile error. Freeze `CYCLE_TRACK_MIN=full` and the other seven values
 empty. A valid row freezes all eight, including empty optional values.
 Off or missing freezes none. Presence of `CYCLE_TRACK_MIN` in the frozen
 `## Bindings` block is the sole activation test.
+
+For a valid row, cycle-plan, cycle-implement and cycle-review follow these
+steps at preflight. Cycle-docs freezes the values and runs no classifier.
+An invalid row, reported and frozen as above, correctly gives `why=invalid-row`.
+Cycle-review makes the call below after the name checks in tracks.md, with
+one changed path as the planned path, and leaves it out after a match.
+Never import `track.py`. Resolve the Tracks row by reading it under the grammar above and freeze the eight `CYCLE_TRACK_*` values. Then run `track.sh classify` with one planned path and the checklist. `why=no-row` or `why=invalid-row` means that the frozen values are missing or wrong.
 
 `track.sh candidate <S> --planned <file> --triggers <file> [--repo <id>]` reports follow-up eligibility (tracks.md).
 

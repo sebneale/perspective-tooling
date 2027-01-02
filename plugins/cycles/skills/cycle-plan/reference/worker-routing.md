@@ -212,7 +212,10 @@ after every item is ACCEPTED or dispositioned by the approver after ESCALATE
 and phase verification is green, launch one fresh `implementation-reviewer`
 (Fable, `high`) to find defects in the triggered behavior and its integration
 across items. The check covers the commits actually in
-`<phase base>..<phase head>` in each touched repository. Skip it at the
+`<phase base>..<phase head>` in each touched repository. Before the phase patch
+is frozen, do the name checks of [tracks.md](tracks.md) on that range. Stop on a
+match unless its grant covers the phase patch and its reviewer.
+Skip the phase bug check at the
 cycle's last commissioned phase: the delivered PR's `complex` review follows
 and covers the same diff. A phase with no `specialist` item gets none.
 

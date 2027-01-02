@@ -12,7 +12,11 @@ The delivery rules below apply only when the frozen `## Bindings` contains `CYCL
 
 Cycle-docs starts with the frozen row's minimum as its floor and runs no classifier. Hand over a `/cycle-review` command carrying `track=<recommended>` for the delivery PR under Resume and hand-off below. Cycle-review classifies and reviews that PR.
 
-For cycle-plan, cycle-implement and cycle-review, at framing use the planned-path classifier and supervisor checklist in [hub-context.md](hub-context.md). For review of an existing PR use its actual base and head.
+For cycle-plan, cycle-implement and cycle-review, at framing use the planned-path classifier and supervisor checklist in [hub-context.md](hub-context.md).
+
+Before a measured classification, do the repository stop and match the names from `git diff --no-renames --name-only -z <base>...<head>` against the exclusions. This lists both the old and the new path of a renamed file. If a name matches, do not run the classifier. Take the floor full and stop for the approver, naming the paths. The numbered addendum names the delivery route. Then continue with the filtered patch only. The repository stop, lexical and resolved match and rename and copy check in [tier-procedures.md](../../cycle-review/reference/tier-procedures.md) apply here to cycle-plan, cycle-implement and cycle-review. In cycle-implement do them in step 2.5, with or without a Tracks row, before the item patch is frozen or read. The item is only staged there, so use `git diff --cached --no-renames --name-only -z <parent>` and `git diff --cached --name-status -M -C --find-copies-harder -l0 -z <parent>`. In cycle-plan and cycle-implement a match is a stop only, and no filtered patch is made. Work on that path continues only when the commission or a numbered addendum grants it by name. Such a grant covers the item patch, the phase patch and their reviewers only when it says so. Otherwise stop before the patch is frozen. The same rule holds at each later reclassification. Without a match, nothing changes.
+
+For review of an existing PR use its actual base and head.
 
 Select the higher of the floor and the commissioned track. Without a request on a fresh commission, recommend and ask as described in Recommend and ask below. Record `TRACK commissioned=<c> floor=<f> effective=<e>` in the ledger and show it in the first message when raising a request (use the chosen value for an uncommissioned selection).
 
@@ -26,7 +30,7 @@ In the three cycles that run the classifier, reclassify on the measured change b
 
 Apply this only to a fresh commission of cycle-plan, cycle-implement, cycle-review or cycle-docs with frozen `CYCLE_TRACK_MIN` and no `track=`. Never question an explicit `track=`. Re-invocation and checkpoint resume keep the saved track and ask nothing (see Resume and hand-off below).
 
-Before framing, the supervisor recommends a runnable track at or above the floor. For cycle-docs, ask after workspace resolution freezes the bindings. Assess what is known from the request text, named paths or PR diff, the frozen `CYCLE_TRACK_FULL_PATHS` and `CYCLE_TRACK_STANDARD_PATHS` globs, the quick and standard size limits and whether the work is expensive to undo.
+Before framing, the supervisor recommends a runnable track at or above the floor. For cycle-docs, ask after workspace resolution freezes the bindings. Before reading a PR diff here, do the repository stop and the name checks from Framing and reclassification. After a match the floor is full, and only the names or the filtered patch may be used. Assess what is known from the request text, named paths or PR diff, the frozen `CYCLE_TRACK_FULL_PATHS` and `CYCLE_TRACK_STANDARD_PATHS` globs, the quick and standard size limits and whether the work is expensive to undo.
 
 Offer every runnable track at or above the floor. Include quick only when runnable and at or above the floor. If only one track remains, ask nothing, state the track in the first message and ledger `TRACK asked=single track=<t>`.
 
@@ -84,7 +88,7 @@ Quote each commission line with `> `, including headings and lines starting with
 
 At every effective track, cycle-review checks the current PR before any merge pre-send receipt or request, whoever opened it. Check the classifier route and parse the NUL-delimited records from `git diff --name-status -z <base>...<head>`. Compare both names of a rename. Hold for any of the following:
 
-- Classifier `route=hold`.
+- Classifier `route=hold`. After a name match the classifier does not run. The route named in the numbered addendum then takes its place, here and in the collect-base rule. Without a named route, hold.
 - A deletion or a move into an archive path. An archive path contains a directory named `archive`, `archives`, `archived` or `history`, or is a destination the documentation policy names as an archive.
 - An added, changed, renamed or deleted profile or policy path. These include every path under `.claude/cycle/` (including another host's profile), the bound profile and policy files, and the files named by the frozen profile's Write classification, Read denylist or Protected metadata roots rows. Only this profile and policy rule exempts paths under `.claude/cycle/next/` and the bound backlog index (`CYCLE_BACKLOG_INDEX`).
 - An added, changed, renamed or deleted path the supervisor matches against frozen `CYCLE_TRACK_HOLD` using the Tracks glob rules in hub-context.md. The classifier does not perform this comparison.

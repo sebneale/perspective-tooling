@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gate.sh — one-call completion + banner + hermeticity gate for a `codex exec` run.
+# gate.sh — one-call completion + banner + hermeticity gate for a Codex run through `explicit_run.sh`.
 #
 #   gate.sh <stdout.log> --sandbox read-only|workspace-write --workdir <abs path> --tier <expected tier>
 #           [--exit <exit file>] [--output <-o file>] [--model gpt-6.3-astra] [--approval never|on-request] [--probe]
@@ -15,8 +15,8 @@
 # sandbox helper's and the gate FAILs; on a review or item run the count is
 # reported and the caller inspects the log — a helper-origin line (outside any
 # exec output block) voids the attempt, an assessor-origin line (inside one)
-# is ledgered (spec codex_strict_approval_repin R-4). Under the approver-authorized
-# on-request fallback the count is informational (R-6).
+# is ledgered (spec codex_strict_approval_repin R-4).
+# With `--approval on-request` the count is informational (R-6).
 # Require the version header before the first banner delimiter.
 set -u
 log=""; sandbox=""; workdir=""; tier=""; exitf=""; outf=""; model="gpt-6.3-astra"; approval="never"; probe=0

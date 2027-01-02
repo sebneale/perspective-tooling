@@ -80,7 +80,9 @@ Codex search permit search only. Run public prompts read-only in throwaway workd
 Start `run "$S" <id>` in the background. Use `wait "$S" <id> --for <nonnegative seconds>`
 and `status "$S" <id>`. Keep research lines outside worker launch accounting.
 Before session hand-off, use wait or status until every live research run reaches a final line.
-Cycle-checkpoint’s `explicit_run.sh peek` does not see attempts under `$S/research/<id>`.
+`checkpoint.sh` scans outstanding research requests under `$S/research/rq*a*/`.
+When the directory name matches the request ID, it runs `explicit_run.sh peek "$S" research/<id>`.
+It counts a mismatch as outstanding without peeking.
 Nonempty environment or frozen SENSITIVE_POLICY refuses run and observers (including gate and
 fixture verification) with reason=sensitive-profile. Never use research on a sensitive profile.
 
